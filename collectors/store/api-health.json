@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-11-28T14:42:12.038Z",
+  "checked_at": "2026-11-30T17:40:28.805Z",
   "paid_calls": false,
   "summary": {
     "SKIPPED": 2,
@@ -19,7 +19,7 @@
     {
       "name": "Keyless sources",
       "state": "WORKING",
-      "detail": "14/14 source(s) answered in 29s; 2 returned data, 9 candidate(s) for Document360 over 7d; 8 gap(s) reported",
+      "detail": "14/14 source(s) answered in 32s; 2 returned data, 9 candidate(s) for Document360 over 7d; 6 gap(s) reported",
       "sources": [
         {
           "id": "googlenews_rss",
@@ -137,24 +137,14 @@
           "reason": "Reddit RSS HTTP 404"
         },
         {
-          "source": "x_syndication",
-          "brand_id": "document360",
-          "reason": "X syndication HTTP 429"
-        },
-        {
-          "source": "reddit_replica",
-          "brand_id": "document360",
-          "reason": "pullpush: HTTP 403"
-        },
-        {
           "source": "reddit_replica",
           "brand_id": "document360",
           "reason": "arctic-shift: HTTP 400"
         },
         {
-          "source": "reddit_replica",
+          "source": "x_syndication",
           "brand_id": "document360",
-          "reason": "no Reddit replica answered (both PullPush and Arctic Shift failed)"
+          "reason": "X syndication HTTP 429"
         },
         {
           "source": "gdelt_recent",
@@ -216,9 +206,9 @@
     {
       "name": "Claude (local runtime)",
       "state": "DEGRADED",
-      "detail": "sentiment classified on 183/16587 records (1%); queue files absent",
+      "detail": "sentiment classified on 183/16893 records (1%); queue files absent",
       "classified": 183,
-      "total": 16587,
+      "total": 16893,
       "pct": 1,
       "fix": "Run: npm run queue:sentiment, classify in Claude Code, then npm run apply:sentiment"
     },
