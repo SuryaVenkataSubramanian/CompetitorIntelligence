@@ -44,7 +44,10 @@ const payload = { meta, brands, ai, recommendations: recs };
 const all = Object.values(brands).flatMap(b => b.mentions);
 const ALIASES = JSON.parse(fs.readFileSync(P("config", "brands.json"), "utf8")).brands;
 
-t("all 7 configured products present", Object.keys(brands).length === 7, Object.keys(brands).join(","));
+{
+  const ORDER = JSON.parse(fs.readFileSync(P("config", "brands.json"), "utf8")).brand_order;
+  t(`all ${ORDER.length} configured products present`, ORDER.every(id => brands[id]) && Object.keys(brands).length === ORDER.length, Object.keys(brands).join(","));
+}
 // 8 channels: the 5 socials, blogs, web, and events/sponsorships.
 const EXPECTED_CHANNELS = ["linkedin", "x", "youtube", "instagram", "facebook", "blog", "web", "event"];
 t("all 8 channels defined",
@@ -787,9 +790,11 @@ setTimeout(async () => {
     "GitBook and Mintlify are better suited to developer documentation.";
   const bt = probe.brandsInText(ANSWER, { citations: [] });
   t("brand order in an LLM answer follows first appearance in the text",
-    bt.brands.document360.visible && bt.brands.document360.position === 1 &&
-    bt.brands.gitbook.position === 2 && bt.brands.mintlify.position === 3,
-    `d360=#${bt.brands.document360.position} gitbook=#${bt.brands.gitbook.position} mintlify=#${bt.brands.mintlify.position}`);
+    // Zendesk has been a tracked product since 2026-12-03, so it now ranks #1 here.
+    bt.brands.zendesk && bt.brands.zendesk.position === 1 &&
+    bt.brands.document360.visible && bt.brands.document360.position === 2 &&
+    bt.brands.gitbook.position === 3 && bt.brands.mintlify.position === 4,
+    `zendesk=#${bt.brands.zendesk && bt.brands.zendesk.position} d360=#${bt.brands.document360.position} gitbook=#${bt.brands.gitbook.position} mintlify=#${bt.brands.mintlify.position}`);
   t("every visible brand carries a quotable excerpt containing its own alias",
     Object.entries(bt.brands).filter(([, v]) => v.visible)
       .every(([id, v]) => v.evidence && v.evidence.toLowerCase().includes(String(v.matched_alias).toLowerCase())));

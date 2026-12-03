@@ -72,6 +72,7 @@ const ADAPTERS = [
   require("./adapters/gdelt"),
   require("./adapters/searxng"),
   require("./adapters/x-twitterapi"),
+  require("./adapters/browser-session"),
 ];
 
 function parseArgs(argv) {

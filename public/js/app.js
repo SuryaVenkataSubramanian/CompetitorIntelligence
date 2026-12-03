@@ -67,6 +67,7 @@ const favLetter = d => (d || "?").replace(/^www\./, "").charAt(0).toUpperCase();
  */
 const TABS = [
   { id: "mentions", label: "Mentions" },
+  { id: "daily", label: "Daily" },
   { id: "competitors", label: "New Competitors" },
   // Placed straight after New Competitors because it answers the question that
   // tab raises: now that we know who they are, where are they losing?
@@ -1250,6 +1251,7 @@ function render() {
   const viewCtx = () => ({ esc, DATA, fmtDate, fmtDateTime, render });
   const map = {
     mentions: viewMentions,
+    daily: () => window.D360Daily.view(viewCtx()),
     competitors: () => window.D360Views.viewCompetitors(viewCtx()),
     opportunities: () => window.D360Opportunities.view(viewCtx()),
     ai: viewAI,

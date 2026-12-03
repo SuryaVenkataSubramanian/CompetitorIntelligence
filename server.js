@@ -169,6 +169,7 @@ function buildData() {
     ai: readData("ai.json", { status: "not_measured" }),
     recommendations: readData("recommendations.json", { recommendations: [] }),
     competitors: mergedCompetitors(),
+    daily: readData("daily-latest.json", null),
   };
 }
 

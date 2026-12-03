@@ -48,10 +48,12 @@ function loose(s) {
     .toLowerCase();
 }
 
-function build({ limit = 0, rebuildAll = false } = {}) {
+function build({ limit = 0, rebuildAll = false, sinceDays = 0 } = {}) {
   const store = loadMentions();
   const pending = store.records.filter(
     r => isVerified(r) && (rebuildAll || !r.sentiment)
+      // --since-days: only what the collectors added recently (the daily run uses this)
+      && (!sinceDays || (r.first_seen && Date.now() - new Date(r.first_seen).getTime() <= sinceDays * 864e5))
   );
   const items = (limit > 0 ? pending.slice(0, limit) : pending).map(r => ({
     id: `${r.brand_id}::${r.channel}::${r.canonical_url}`,
@@ -150,9 +152,10 @@ if (require.main === module) {
   const cmd = process.argv[2];
   const limitArg = (process.argv.find(a => a.startsWith("--limit=")) || "").split("=")[1];
   const all = process.argv.includes("--all");
+  const sinceArg = (process.argv.find(a => a.startsWith("--since-days=")) || "").split("=")[1];
 
   if (cmd === "build") {
-    const r = build({ limit: parseInt(limitArg, 10) || 0, rebuildAll: all });
+    const r = build({ limit: parseInt(limitArg, 10) || 0, rebuildAll: all, sinceDays: parseFloat(sinceArg) || 0 });
     console.log(`\nQueued ${r.count} record(s) for Claude classification`);
     console.log(`  → ${r.queue}`);
     if (r.count === 0) console.log("  (nothing unclassified — use --all to reclassify everything)");
