@@ -34,7 +34,7 @@ const INBOX = path.join(STORE, "browser-inbox");
 const IST_MS = 5.5 * 3600e3;
 const today = new Date(Date.now() + IST_MS).toISOString().slice(0, 10);
 // coverage.json is deliberately absent: it belongs to refresh.yml (see ingest()).
-const PUBLISH_PATHS = ["data/", "collectors/store/mentions.json", "collectors/store/browser-coverage.json", "collectors/store/runs.json", "collectors/store/daily-runs.json"];
+const PUBLISH_PATHS = ["data/", "collectors/store/mentions.json", "collectors/store/browser-coverage.json", "collectors/store/runs.json", "collectors/store/daily-runs.json", "collectors/store/classification-audit.json"];
 
 function loadRuns() { try { return JSON.parse(fs.readFileSync(RUNS, "utf8")); } catch (_) { return { runs: [] }; } }
 function saveRun(run) {
