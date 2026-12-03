@@ -1,0 +1,52 @@
+{
+  "runs": [
+    {
+      "date": "2026-12-03",
+      "started_at": "2026-12-03T12:13:39.869Z",
+      "steps": [
+        {
+          "name": "ingest_browser",
+          "ok": true,
+          "at": "2026-12-03T12:28:11.527Z",
+          "detail": "    2026-12-03: 13 grounded item(s), 0 rejected as ungrounded, 14 submitted\n    13 verified / 13 unique candidates (10 dated, 11 live links, 2 unfetchable, 0 no-mention, 0 no-evidence, 0 non-article, 0 non-content)\n    → 13 candidates  [ok]  146958ms\n▸ Run totals: +12 new · 13 verified · 17094 records in store\n── This run, verified records by brand × channel ──",
+          "submitted": 14,
+          "summary": "13 grounded item(s), 0 rejected as ungrounded"
+        },
+        {
+          "name": "queue_sentiment",
+          "ok": true,
+          "at": "2026-12-03T12:28:11.831Z",
+          "detail": "96 new record(s) queued in collectors/store/pending-classification.json",
+          "queued": 96
+        },
+        {
+          "name": "apply_sentiment",
+          "ok": true,
+          "at": "2026-12-03T12:30:45.772Z",
+          "detail": "Applied 96 classification(s)"
+        },
+        {
+          "name": "build_data",
+          "ok": true,
+          "at": "2026-12-03T12:30:48.330Z",
+          "detail": "data/ rebuilt"
+        },
+        {
+          "name": "daily_analysis",
+          "ok": true,
+          "at": "2026-12-03T12:30:48.634Z",
+          "detail": "✓ data/daily-latest.json, data/daily/2026-12-03.{json,md}"
+        },
+        {
+          "name": "final_status_marker",
+          "ok": true,
+          "at": "2026-12-03T12:30:48.636Z",
+          "detail": "push attempt 1",
+          "skipped": true
+        }
+      ],
+      "status": "ok",
+      "updated_at": "2026-12-03T12:30:48.636Z"
+    }
+  ]
+}

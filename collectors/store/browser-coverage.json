@@ -1,0 +1,167 @@
+{
+  "started_at": "2026-12-03T12:25:42.321Z",
+  "finished_at": "2026-12-03T12:28:11.439Z",
+  "window_days": 7,
+  "brand_filter": null,
+  "serp_provider": {
+    "id": "serpapi",
+    "label": "SerpAPI (real Google, hosted)",
+    "note": "SerpAPI (Free Plan) — 250 search(es) left this month. Hosted, so it works from a serverless function where SearXNG cannot. Capped at 250 searches/month, cached 24h, with a reserve held back — a quota stop reports as not-checked rather than as an empty result.",
+    "degraded": false,
+    "capabilities": {
+      "provider": "serpapi",
+      "site_operator": true,
+      "qualifier_terms": true,
+      "date_filter": false,
+      "serves_channels": [
+        "web",
+        "blog",
+        "linkedin",
+        "x",
+        "video",
+        "event"
+      ],
+      "cannot_serve_channels": []
+    }
+  },
+  "adapters": [
+    {
+      "adapter": "browser_session",
+      "label": "Browser session (LinkedIn · X · Facebook · Google)",
+      "status": "ok",
+      "candidates": 13,
+      "requires": [
+        "the daily scheduled browser sweep"
+      ],
+      "coverage_limit": "First results page per brand per platform, once a day, from the user's logged-in Chrome; posts older than ~2 days are skipped. Not a firehose: lower-ranked posts, private groups and deleted posts are not seen. Reddit is blocked for the browser agent.",
+      "connection": null,
+      "ms": 146958
+    }
+  ],
+  "verification": {
+    "candidates": 13,
+    "unique": 13,
+    "fetched": 11,
+    "fetch_failed": 2,
+    "verified": 13,
+    "rejected_non_article": 0,
+    "rejected_non_content": 0,
+    "rejected_no_mention": 0,
+    "rejected_no_evidence": 0,
+    "dated": 10,
+    "built_but_unverified": 0,
+    "link_healthy": 11
+  },
+  "per_adapter": [
+    {
+      "adapter": "browser_session",
+      "candidates": 13,
+      "unique": 13,
+      "fetched": 11,
+      "fetch_failed": 2,
+      "verified": 13,
+      "rejected_non_article": 0,
+      "rejected_non_content": 0,
+      "rejected_no_mention": 0,
+      "rejected_no_evidence": 0,
+      "dated": 10,
+      "built_but_unverified": 0,
+      "link_healthy": 11
+    }
+  ],
+  "provider_stats": {},
+  "dedupe": {
+    "removed": 1,
+    "groups": [
+      {
+        "reason": "same normalised title (syndicated copy)",
+        "kept": "https://www.linkedin.com/feed/update/urn:li:activity:7533913627117006849/",
+        "removed": [
+          "https://x.com/document360/status/2128148243045650761"
+        ],
+        "sources": [
+          "browser_session"
+        ]
+      }
+    ]
+  },
+  "store": {
+    "added": 12,
+    "updated": 0,
+    "total": 17094,
+    "verified": 13
+  },
+  "this_run_by_brand_channel": {
+    "document360": {
+      "blog": 54,
+      "youtube": 61,
+      "web": 236,
+      "linkedin": 283,
+      "x": 41,
+      "event": 47,
+      "instagram": 14,
+      "facebook": 5
+    },
+    "mintlify": {
+      "blog": 112,
+      "web": 3574,
+      "youtube": 161,
+      "linkedin": 125,
+      "x": 95,
+      "event": 43
+    },
+    "gitbook": {
+      "youtube": 120,
+      "web": 5681,
+      "linkedin": 84,
+      "x": 44,
+      "blog": 4,
+      "event": 8
+    },
+    "confluence": {
+      "blog": 69,
+      "youtube": 210,
+      "web": 5132,
+      "linkedin": 52,
+      "x": 11,
+      "event": 1
+    },
+    "guru": {
+      "youtube": 4,
+      "web": 606,
+      "blog": 3,
+      "linkedin": 15,
+      "event": 3
+    },
+    "bloomfire": {
+      "blog": 16,
+      "youtube": 23,
+      "web": 10,
+      "linkedin": 63,
+      "event": 5,
+      "x": 6
+    },
+    "knowledgeowl": {
+      "web": 18,
+      "blog": 7,
+      "linkedin": 47,
+      "youtube": 1
+    },
+    "helpjuice": {},
+    "helpscout": {},
+    "zendesk": {},
+    "paligo": {},
+    "freshdesk": {},
+    "proprofs": {},
+    "madcapflare": {}
+  },
+  "gaps": [
+    {
+      "adapter": "browser_session",
+      "brand_id": "document360",
+      "reason": "browser google: customer-hosted knowledge base page (adlumin.document360.io) — product footprint, not a mention"
+    }
+  ],
+  "rejections": [],
+  "rejection_total": 0
+}
