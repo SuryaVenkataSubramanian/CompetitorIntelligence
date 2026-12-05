@@ -1,10 +1,11 @@
 {
-  "checked_at": "2026-12-04T06:31:50.634Z",
+  "checked_at": "2026-12-05T14:51:30.794Z",
   "paid_calls": false,
   "summary": {
     "SKIPPED": 2,
-    "DEGRADED": 3,
-    "BROKEN": 5
+    "WORKING": 1,
+    "BROKEN": 5,
+    "DEGRADED": 2
   },
   "sources": [
     {
@@ -17,8 +18,8 @@
     },
     {
       "name": "Keyless sources",
-      "state": "DEGRADED",
-      "detail": "13/14 source(s) answered in 46s; 3 returned data, 8 candidate(s) for Document360 over 7d; 5 gap(s) reported",
+      "state": "WORKING",
+      "detail": "14/14 source(s) answered in 30s; 2 returned data, 6 candidate(s) for Document360 over 7d; 6 gap(s) reported",
       "sources": [
         {
           "id": "googlenews_rss",
@@ -51,7 +52,7 @@
         {
           "id": "github_recent",
           "tier": "secondary",
-          "candidates": 3,
+          "candidates": 2,
           "ok": true,
           "error": null
         },
@@ -86,7 +87,7 @@
         {
           "id": "x_syndication",
           "tier": "secondary",
-          "candidates": 1,
+          "candidates": 0,
           "ok": true,
           "error": null
         },
@@ -108,8 +109,8 @@
           "id": "gdelt_recent",
           "tier": "bonus",
           "candidates": 0,
-          "ok": false,
-          "error": "exceeded its 45s budget"
+          "ok": true,
+          "error": null
         },
         {
           "id": "reddit_rss",
@@ -141,12 +142,18 @@
           "reason": "arctic-shift: HTTP 400"
         },
         {
+          "source": "x_syndication",
+          "brand_id": "document360",
+          "reason": "X syndication HTTP 429"
+        },
+        {
           "source": "gdelt_recent",
-          "reason": "exceeded its 45s budget"
+          "brand_id": "document360",
+          "reason": "GDELT HTTP 429"
         }
       ],
-      "total_candidates": 8,
-      "fix": "Failing: gdelt_recent. These need no key, so a failure is a network or markup change, not a billing problem."
+      "total_candidates": 6,
+      "fix": null
     },
     {
       "name": "SerpAPI",
@@ -199,9 +206,9 @@
     {
       "name": "Claude (local runtime)",
       "state": "DEGRADED",
-      "detail": "sentiment classified on 277/17120 records (2%); queue files absent",
-      "classified": 277,
-      "total": 17120,
+      "detail": "sentiment classified on 278/17165 records (2%); queue files absent",
+      "classified": 278,
+      "total": 17165,
       "pct": 2,
       "fix": "Run: npm run queue:sentiment, classify in Claude Code, then npm run apply:sentiment"
     },
