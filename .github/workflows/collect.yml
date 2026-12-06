@@ -169,5 +169,5 @@ jobs:
           RECORDS=$(node -e "try{console.log(require('./data/meta.json').integrity.verified_records)}catch(e){console.log('?')}")
           NEWDIR=$(node -e "try{console.log((require('./data/directory-listings.json').totals||{}).new||0)}catch(e){console.log(0)}")
           git commit -m "data: refresh ($RECORDS verified records, $NEWDIR new directory listings)" \
-                     -m "Automated collection. Vercel redeploys from this commit."
+                     -m "Automated collection. The daily sweep republishes the artifact from main."
           git push

@@ -77,15 +77,21 @@
           "detail": "✓ data/daily-latest.json, data/daily/2026-12-06.{json,md}"
         },
         {
-          "name": "final_status_marker",
+          "name": "secret_scan",
           "ok": true,
-          "at": "2026-12-06T15:25:39.539Z",
-          "detail": "push attempt 1",
-          "skipped": true
+          "at": "2026-12-06T15:25:42.528Z",
+          "detail": "no .env value in any staged file"
+        },
+        {
+          "name": "git_push",
+          "ok": true,
+          "at": "2026-12-06T15:26:14.601Z",
+          "detail": "pushed on attempt 1 — Vercel redeploys from main"
         }
       ],
       "status": "ok",
-      "updated_at": "2026-12-06T15:25:39.539Z"
+      "updated_at": "2026-12-06T15:26:14.601Z",
+      "finished_at": "2026-12-06T15:26:14.604Z"
     }
   ]
 }

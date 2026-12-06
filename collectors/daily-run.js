@@ -171,7 +171,7 @@ function publish() {
     const cm = git("commit", "-m", `data: daily browser sweep ${today} (${recs} records)`, "-m", "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>");
     if (!cm.ok) { record(run, "git_commit", false, cm.out); return finish(run); }
     const push = git("push");
-    if (push.ok) { record(run, "git_push", true, `pushed on attempt ${attempt} — Vercel redeploys from main`); return finish(run); }
+    if (push.ok) { record(run, "git_push", true, `pushed on attempt ${attempt} — republish the artifact with npm run artifact:export`); return finish(run); }
 
     // Race with refresh.yml: rebase our single commit onto theirs is not possible
     // for mentions.json, so take theirs and re-ingest ours on top.

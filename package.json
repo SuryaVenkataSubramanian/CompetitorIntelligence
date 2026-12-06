@@ -6,6 +6,7 @@
   "scripts": {
     "test": "node test/smoke.js",
     "start": "node server.js",
+    "artifact:export": "node scripts/export-artifact.js",
     "collect": "node collectors/collect.js --days=365",
     "collect:90": "node collectors/collect.js --days=90",
     "reverify:legacy": "node collectors/reverify-legacy.js",

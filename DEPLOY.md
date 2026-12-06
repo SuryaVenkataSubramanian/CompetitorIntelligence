@@ -1,5 +1,15 @@
 # Deploying
 
+> **Where the dashboard lives now (since 6 Dec 2026).** The Vercel deployment
+> (competitorintelligence-sand.vercel.app) was retired and its project deleted,
+> so that address serves nothing. The dashboard is a private Claude artifact:
+> https://claude.ai/artifact/C1H3NSj1VLmoAbcfPad7MH. `npm run artifact:export`
+> writes the artifact copy (the same page and the same numbers: every GET
+> endpoint is answered by `server.js` at export time and saved as a file), and
+> the daily sweep republishes it after it pushes new data. Live actions
+> (Refresh sweeps, AI probes, webhooks, digests) still run locally with
+> `npm start`. The Vercel notes below are kept for the record.
+
 Two pieces, because they need different things:
 
 | | Where | Why |

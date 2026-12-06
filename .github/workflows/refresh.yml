@@ -132,5 +132,5 @@ jobs:
           NEWEST=$(node -e "try{console.log(require('./data/refresh-receipt.json').newest_after||'?')}catch(e){console.log('?')}")
           RECORDS=$(node -e "try{console.log(require('./data/meta.json').integrity.verified_records)}catch(e){console.log('?')}")
           git commit -m "data: refresh (newest $NEWEST, $RECORDS records)" \
-                     -m "Automated 2-hourly incremental. Vercel redeploys from this commit."
+                     -m "Automated 2-hourly incremental. The daily sweep republishes the artifact from main."
           git push
