@@ -7,7 +7,7 @@ visible only to a logged-in browser — then classifies, analyses and publishes.
 ```
 prepare ─▶ browser sweep (Claude in Chrome) ─▶ ingest ─▶ sentiment (Claude) ─▶ publish ─▶ report
  git sync     56 read-only searches            verify      grounded quotes        build, analyse,
-                                                gate                                commit, push → Vercel
+                                                gate                                commit, push → artifact (npm run artifact:export)
 ```
 
 The 2-hourly GitHub Action keeps running the API collectors (blogs, YouTube, HN,
