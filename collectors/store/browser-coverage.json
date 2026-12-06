@@ -1,12 +1,12 @@
 {
-  "started_at": "2026-12-03T12:25:42.321Z",
-  "finished_at": "2026-12-03T12:28:11.439Z",
-  "window_days": 7,
+  "started_at": "2026-12-06T15:13:54.868Z",
+  "finished_at": "2026-12-06T15:19:49.891Z",
+  "window_days": 30,
   "brand_filter": null,
   "serp_provider": {
     "id": "serpapi",
     "label": "SerpAPI (real Google, hosted)",
-    "note": "SerpAPI (Free Plan) — 250 search(es) left this month. Hosted, so it works from a serverless function where SearXNG cannot. Capped at 250 searches/month, cached 24h, with a reserve held back — a quota stop reports as not-checked rather than as an empty result.",
+    "note": "SerpAPI (Free Plan) — 236 search(es) left this month. Hosted, so it works from a serverless function where SearXNG cannot. Capped at 250 searches/month, cached 24h, with a reserve held back — a quota stop reports as not-checked rather than as an empty result.",
     "degraded": false,
     "capabilities": {
       "provider": "serpapi",
@@ -29,55 +29,1235 @@
       "adapter": "browser_session",
       "label": "Browser session (LinkedIn · X · Facebook · Google)",
       "status": "ok",
-      "candidates": 13,
+      "candidates": 1920,
       "requires": [
         "the daily scheduled browser sweep"
       ],
-      "coverage_limit": "First results page per brand per platform, once a day, from the user's logged-in Chrome; posts older than ~2 days are skipped. Not a firehose: lower-ranked posts, private groups and deleted posts are not seen. Reddit is blocked for the browser agent.",
+      "coverage_limit": "Read from the user's logged-in Chrome. LinkedIn: the full date-sorted content search, scrolled to the end of the window (past-week / past-month). X: the live search scrolled ~10 screens. Google: the first ~20 results per brand. Not a firehose: lower-ranked posts, private groups and deleted posts are not seen. Reddit is blocked for the browser agent.",
       "connection": null,
-      "ms": 146958
+      "ms": 353062
     }
   ],
   "verification": {
-    "candidates": 13,
-    "unique": 13,
-    "fetched": 11,
-    "fetch_failed": 2,
-    "verified": 13,
-    "rejected_non_article": 0,
-    "rejected_non_content": 0,
-    "rejected_no_mention": 0,
+    "candidates": 1920,
+    "unique": 1555,
+    "fetched": 1471,
+    "fetch_failed": 84,
+    "verified": 1242,
+    "rejected_non_article": 2,
+    "rejected_non_content": 16,
+    "rejected_no_mention": 313,
     "rejected_no_evidence": 0,
-    "dated": 10,
+    "dated": 1084,
     "built_but_unverified": 0,
-    "link_healthy": 11
+    "link_healthy": 1177
   },
   "per_adapter": [
     {
       "adapter": "browser_session",
-      "candidates": 13,
-      "unique": 13,
-      "fetched": 11,
-      "fetch_failed": 2,
-      "verified": 13,
-      "rejected_non_article": 0,
-      "rejected_non_content": 0,
-      "rejected_no_mention": 0,
+      "candidates": 1920,
+      "unique": 1555,
+      "fetched": 1471,
+      "fetch_failed": 84,
+      "verified": 1242,
+      "rejected_non_article": 2,
+      "rejected_non_content": 16,
+      "rejected_no_mention": 313,
       "rejected_no_evidence": 0,
-      "dated": 10,
+      "dated": 1084,
       "built_but_unverified": 0,
-      "link_healthy": 11
+      "link_healthy": 1177
     }
   ],
   "provider_stats": {},
   "dedupe": {
-    "removed": 1,
+    "removed": 128,
     "groups": [
+      {
+        "reason": "same canonical URL",
+        "kept": "https://ferndesk.com/blog/mintlify-pricing",
+        "removed": [
+          "https://ferndesk.com/blog/mintlify-pricing"
+        ],
+        "sources": [
+          "legacy-reverified",
+          "browser_session"
+        ]
+      },
+      {
+        "reason": "same canonical URL",
+        "kept": "https://stonly.com/blog/document360-alternatives",
+        "removed": [
+          "https://stonly.com/blog/document360-alternatives/"
+        ],
+        "sources": [
+          "searxng",
+          "browser_session"
+        ]
+      },
+      {
+        "reason": "same canonical URL",
+        "kept": "https://docs.document360.com/docs/ai-writing-agent",
+        "removed": [
+          "https://docs.document360.com/docs/ai-writing-agent"
+        ],
+        "sources": [
+          "searxng",
+          "browser_session"
+        ]
+      },
+      {
+        "reason": "same canonical URL",
+        "kept": "https://www.mintlify.com/blog/setup-md",
+        "removed": [
+          "https://www.mintlify.com/blog/setup-md"
+        ],
+        "sources": [
+          "blogfeed",
+          "browser_session"
+        ]
+      },
+      {
+        "reason": "same canonical URL",
+        "kept": "https://www.youtube.com/shorts/olnTLcr1Ibk",
+        "removed": [
+          "https://www.youtube.com/shorts/olnTLcr1Ibk"
+        ],
+        "sources": [
+          "youtube",
+          "browser_session"
+        ]
+      },
+      {
+        "reason": "same canonical URL",
+        "kept": "https://document360.com/blog/technical-documentation/",
+        "removed": [
+          "https://document360.com/blog/technical-documentation"
+        ],
+        "sources": [
+          "blogfeed",
+          "browser_session"
+        ]
+      },
+      {
+        "reason": "same canonical URL",
+        "kept": "https://www.linkedin.com/feed/update/urn:li:activity:7533913627117006849/",
+        "removed": [
+          "https://www.linkedin.com/feed/update/urn:li:activity:7533913627117006849/"
+        ],
+        "sources": [
+          "browser_session"
+        ]
+      },
+      {
+        "reason": "same canonical URL",
+        "kept": "https://x.com/SongXuejiang/status/2127954145080737917",
+        "removed": [
+          "https://x.com/SongXuejiang/status/2127954145080737917"
+        ],
+        "sources": [
+          "browser_session"
+        ]
+      },
+      {
+        "reason": "same canonical URL",
+        "kept": "https://x.com/document360/status/2127764860633325580",
+        "removed": [
+          "https://x.com/document360/status/2127764860633325580"
+        ],
+        "sources": [
+          "browser_session"
+        ]
+      },
+      {
+        "reason": "same canonical URL",
+        "kept": "https://www.instagram.com/p/Dgc3yqho8RO",
+        "removed": [
+          "https://www.instagram.com/p/Dgc3yqho8RO"
+        ],
+        "sources": [
+          "browser_session"
+        ]
+      },
+      {
+        "reason": "same canonical URL",
+        "kept": "https://knowledge-base.software/best-knowledge-base-software",
+        "removed": [
+          "https://knowledge-base.software/best-knowledge-base-software"
+        ],
+        "sources": [
+          "browser_session"
+        ]
+      },
+      {
+        "reason": "same canonical URL",
+        "kept": "https://www.instagram.com/p/Dgc6HNIDiCc",
+        "removed": [
+          "https://www.instagram.com/p/Dgc6HNIDiCc"
+        ],
+        "sources": [
+          "browser_session"
+        ]
+      },
+      {
+        "reason": "same canonical URL",
+        "kept": "https://write.as/ndbzdkzobfa4h",
+        "removed": [
+          "https://write.as/ndbzdkzobfa4h"
+        ],
+        "sources": [
+          "browser_session"
+        ]
+      },
+      {
+        "reason": "same canonical URL",
+        "kept": "https://genai.works/applications/ai-visibility",
+        "removed": [
+          "https://genai.works/applications/ai-visibility"
+        ],
+        "sources": [
+          "browser_session"
+        ]
+      },
+      {
+        "reason": "same canonical URL",
+        "kept": "https://www.facebook.com/ScribeHow/posts/i-was-mind-blown-when-i-saw-how-easy-scribe-makes-documenting-and-sharing-knowle/1486873100302393",
+        "removed": [
+          "https://www.facebook.com/ScribeHow/posts/i-was-mind-blown-when-i-saw-how-easy-scribe-makes-documenting-and-sharing-knowle/1486873100302393"
+        ],
+        "sources": [
+          "browser_session"
+        ]
+      },
+      {
+        "reason": "same canonical URL",
+        "kept": "https://faun.dev/toolbox/category/customer-help-center-platforms",
+        "removed": [
+          "https://faun.dev/toolbox/category/customer-help-center-platforms"
+        ],
+        "sources": [
+          "browser_session"
+        ]
+      },
+      {
+        "reason": "same canonical URL",
+        "kept": "https://llmrank.fyi/developer/documentation",
+        "removed": [
+          "https://llmrank.fyi/developer/documentation"
+        ],
+        "sources": [
+          "browser_session"
+        ]
+      },
+      {
+        "reason": "same canonical URL",
+        "kept": "https://docs.cyberark.com/manage/latest/en/manage-space/secure-accounts/secure-accounts",
+        "removed": [
+          "https://docs.cyberark.com/manage/latest/en/manage-space/secure-accounts/secure-accounts"
+        ],
+        "sources": [
+          "browser_session"
+        ]
+      },
+      {
+        "reason": "same normalised title (syndicated copy)",
+        "kept": "https://www.linkedin.com/feed/update/urn:li:share:7525427592162742273/",
+        "removed": [
+          "https://www.youtube.com/watch?v=zeysQHndef4"
+        ],
+        "sources": [
+          "youtube_week",
+          "browser_session"
+        ]
+      },
       {
         "reason": "same normalised title (syndicated copy)",
         "kept": "https://www.linkedin.com/feed/update/urn:li:activity:7533913627117006849/",
         "removed": [
-          "https://x.com/document360/status/2128148243045650761"
+          "https://x.com/document360/status/2128148243045650761",
+          "https://www.linkedin.com/feed/update/urn:li:ugcPost:7533913626026606593/"
+        ],
+        "sources": [
+          "browser_session"
+        ]
+      },
+      {
+        "reason": "same normalised title (syndicated copy)",
+        "kept": "https://x.com/document360/status/2127764860633325580",
+        "removed": [
+          "https://www.linkedin.com/feed/update/urn:li:share:7533530502289580033/"
+        ],
+        "sources": [
+          "browser_session"
+        ]
+      },
+      {
+        "reason": "same normalised title (syndicated copy)",
+        "kept": "https://www.youtube.com/watch",
+        "removed": [
+          "https://www.youtube.com/watch?v=WWJ8XtX8e88"
+        ],
+        "sources": [
+          "youtube_week",
+          "browser_session"
+        ]
+      },
+      {
+        "reason": "same normalised title (syndicated copy)",
+        "kept": "https://x.com/EveryDevAi/status/2127240451011023052",
+        "removed": [
+          "https://www.linkedin.com/feed/update/urn:li:share:7533006156034703360/"
+        ],
+        "sources": [
+          "browser_session"
+        ]
+      },
+      {
+        "reason": "same normalised title (syndicated copy)",
+        "kept": "https://www.linkedin.com/feed/update/urn:li:share:7532042095168032768/",
+        "removed": [
+          "https://www.linkedin.com/feed/update/urn:li:share:7531709119104425992/",
+          "https://www.linkedin.com/feed/update/urn:li:share:7531672690882035712/"
+        ],
+        "sources": [
+          "browser_session"
+        ]
+      },
+      {
+        "reason": "same normalised title (syndicated copy)",
+        "kept": "https://x.com/document360/status/2127433213496995971",
+        "removed": [
+          "https://www.linkedin.com/feed/update/urn:li:share:7533198563229532160/"
+        ],
+        "sources": [
+          "browser_session"
+        ]
+      },
+      {
+        "reason": "same normalised title (syndicated copy)",
+        "kept": "https://x.com/document360/status/2126311795019399604",
+        "removed": [
+          "https://www.linkedin.com/feed/update/urn:li:ugcPost:7532077108676886528/"
+        ],
+        "sources": [
+          "browser_session"
+        ]
+      },
+      {
+        "reason": "same normalised title (syndicated copy)",
+        "kept": "https://x.com/document360/status/2125985551111352522",
+        "removed": [
+          "https://www.linkedin.com/feed/update/urn:li:share:7531751040959012864/"
+        ],
+        "sources": [
+          "browser_session"
+        ]
+      },
+      {
+        "reason": "same normalised title (syndicated copy)",
+        "kept": "https://www.linkedin.com/feed/update/urn:li:share:7530673222862831616/",
+        "removed": [
+          "https://www.linkedin.com/feed/update/urn:li:ugcPost:7530615548372709376/"
+        ],
+        "sources": [
+          "browser_session"
+        ]
+      },
+      {
+        "reason": "same normalised title (syndicated copy)",
+        "kept": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7531603756828819457/",
+        "removed": [
+          "https://x.com/document360/status/2125847027011436743"
+        ],
+        "sources": [
+          "browser_session"
+        ]
+      },
+      {
+        "reason": "same normalised title (syndicated copy)",
+        "kept": "https://www.linkedin.com/feed/update/urn:li:share:7528335648467087360/",
+        "removed": [
+          "https://www.linkedin.com/feed/update/urn:li:ugcPost:7528070578805809152/"
+        ],
+        "sources": [
+          "browser_session"
+        ]
+      },
+      {
+        "reason": "same normalised title (syndicated copy)",
+        "kept": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7524429172560310272/",
+        "removed": [
+          "https://x.com/document360/status/2119780797158916145"
+        ],
+        "sources": [
+          "browser_session"
+        ]
+      },
+      {
+        "reason": "same normalised title (syndicated copy)",
+        "kept": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7533688875534393345/",
+        "removed": [
+          "https://x.com/matdegaulle/status/2128140958969540635"
+        ],
+        "sources": [
+          "browser_session"
+        ]
+      },
+      {
+        "reason": "same normalised title (syndicated copy)",
+        "kept": "https://www.linkedin.com/feed/update/urn:li:share:7533415257818636288/",
+        "removed": [
+          "https://x.com/GargEtisha/status/2127554409211285997"
+        ],
+        "sources": [
+          "browser_session"
+        ]
+      },
+      {
+        "reason": "same normalised title (syndicated copy)",
+        "kept": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7533224863550033921/",
+        "removed": [
+          "https://x.com/mintlify/status/2127457664586457334"
+        ],
+        "sources": [
+          "browser_session"
+        ]
+      },
+      {
+        "reason": "same normalised title (syndicated copy)",
+        "kept": "https://www.linkedin.com/feed/update/urn:li:share:7531047837208313856/",
+        "removed": [
+          "https://www.linkedin.com/feed/update/urn:li:share:7531048169103675393/"
+        ],
+        "sources": [
+          "browser_session"
+        ]
+      },
+      {
+        "reason": "same normalised title (syndicated copy)",
+        "kept": "https://x.com/pk_iv/status/2123507784134381848",
+        "removed": [
+          "https://www.linkedin.com/feed/update/urn:li:ugcPost:7529269510189662208/"
+        ],
+        "sources": [
+          "browser_session"
+        ]
+      },
+      {
+        "reason": "same normalised title (syndicated copy)",
+        "kept": "https://x.com/GitBookIO/status/2127795300966220049",
+        "removed": [
+          "https://www.linkedin.com/feed/update/urn:li:ugcPost:7533558805666660353/"
+        ],
+        "sources": [
+          "browser_session"
+        ]
+      },
+      {
+        "reason": "same normalised title (syndicated copy)",
+        "kept": "https://www.linkedin.com/feed/update/urn:li:share:7533371086130946048/",
+        "removed": [
+          "https://www.linkedin.com/feed/update/urn:li:share:7531930335836745728/",
+          "https://www.linkedin.com/feed/update/urn:li:share:7529682586001002497/",
+          "https://www.linkedin.com/feed/update/urn:li:share:7529783652969549824/",
+          "https://www.linkedin.com/feed/update/urn:li:share:7529575306240679936/",
+          "https://www.linkedin.com/feed/update/urn:li:share:7529361893526970368/"
+        ],
+        "sources": [
+          "browser_session"
+        ]
+      },
+      {
+        "reason": "same normalised title (syndicated copy)",
+        "kept": "https://www.linkedin.com/feed/update/urn:li:share:7532705535301935104/",
+        "removed": [
+          "https://www.linkedin.com/feed/update/urn:li:share:7532699162849751040/"
+        ],
+        "sources": [
+          "browser_session"
+        ]
+      },
+      {
+        "reason": "same normalised title (syndicated copy)",
+        "kept": "https://www.linkedin.com/feed/update/urn:li:share:7529799185236213760/",
+        "removed": [
+          "https://www.linkedin.com/feed/update/urn:li:share:7531576904521273346/",
+          "https://www.linkedin.com/feed/update/urn:li:share:7530553067046359040/"
+        ],
+        "sources": [
+          "browser_session"
+        ]
+      },
+      {
+        "reason": "same normalised title (syndicated copy)",
+        "kept": "https://www.linkedin.com/feed/update/urn:li:share:7531266367149367296/",
+        "removed": [
+          "https://x.com/MarsBased/status/2125500746397352440"
+        ],
+        "sources": [
+          "browser_session"
+        ]
+      },
+      {
+        "reason": "same normalised title (syndicated copy)",
+        "kept": "https://www.linkedin.com/feed/update/urn:li:share:7531239136804954112/",
+        "removed": [
+          "https://www.linkedin.com/feed/update/urn:li:share:7531237743188910080/"
+        ],
+        "sources": [
+          "browser_session"
+        ]
+      },
+      {
+        "reason": "same normalised title (syndicated copy)",
+        "kept": "https://www.linkedin.com/feed/update/urn:li:share:7529620056930963457/",
+        "removed": [
+          "https://www.linkedin.com/feed/update/urn:li:share:7529739946216030208/",
+          "https://www.linkedin.com/feed/update/urn:li:share:7529656111600365570/"
+        ],
+        "sources": [
+          "browser_session"
+        ]
+      },
+      {
+        "reason": "same normalised title (syndicated copy)",
+        "kept": "https://www.linkedin.com/feed/update/urn:li:share:7529433286943797248/",
+        "removed": [
+          "https://www.linkedin.com/feed/update/urn:li:share:7529067191540035584/"
+        ],
+        "sources": [
+          "browser_session"
+        ]
+      },
+      {
+        "reason": "same normalised title (syndicated copy)",
+        "kept": "https://www.linkedin.com/feed/update/urn:li:share:7533006156034703360/",
+        "removed": [
+          "https://x.com/EveryDevAi/status/2127240451011023052"
+        ],
+        "sources": [
+          "browser_session"
+        ]
+      },
+      {
+        "reason": "same normalised title (syndicated copy)",
+        "kept": "https://www.linkedin.com/feed/update/urn:li:share:7531955135267385344/",
+        "removed": [
+          "https://www.linkedin.com/feed/update/urn:li:share:7532322629639385088/"
+        ],
+        "sources": [
+          "browser_session"
+        ]
+      },
+      {
+        "reason": "same normalised title (syndicated copy)",
+        "kept": "https://www.linkedin.com/feed/update/urn:li:share:7531561488176590848/",
+        "removed": [
+          "https://www.linkedin.com/feed/update/urn:li:share:7530233859892776960/"
+        ],
+        "sources": [
+          "browser_session"
+        ]
+      },
+      {
+        "reason": "same normalised title (syndicated copy)",
+        "kept": "https://www.linkedin.com/feed/update/urn:li:share:7528633000138506240/",
+        "removed": [
+          "https://www.linkedin.com/feed/update/urn:li:share:7524085914491539456/"
+        ],
+        "sources": [
+          "browser_session"
+        ]
+      },
+      {
+        "reason": "same normalised title (syndicated copy)",
+        "kept": "https://www.linkedin.com/feed/update/urn:li:share:7528499178814062592/",
+        "removed": [
+          "https://www.linkedin.com/feed/update/urn:li:share:7528497608772833280/"
+        ],
+        "sources": [
+          "browser_session"
+        ]
+      },
+      {
+        "reason": "same normalised title (syndicated copy)",
+        "kept": "https://www.linkedin.com/feed/update/urn:li:share:7527898364491956224/",
+        "removed": [
+          "https://www.linkedin.com/feed/update/urn:li:share:7527898254479495168/"
+        ],
+        "sources": [
+          "browser_session"
+        ]
+      },
+      {
+        "reason": "same normalised title (syndicated copy)",
+        "kept": "https://www.linkedin.com/feed/update/urn:li:share:7525830446316847104/",
+        "removed": [
+          "https://www.linkedin.com/feed/update/urn:li:share:7525803828395552768/",
+          "https://www.linkedin.com/feed/update/urn:li:share:7525799149116526592/"
+        ],
+        "sources": [
+          "browser_session"
+        ]
+      },
+      {
+        "reason": "same normalised title (syndicated copy)",
+        "kept": "https://www.linkedin.com/feed/update/urn:li:share:7530487854553075712/",
+        "removed": [
+          "https://www.linkedin.com/feed/update/urn:li:share:7530484962421178368/",
+          "https://www.linkedin.com/feed/update/urn:li:share:7530480807807782912/",
+          "https://www.linkedin.com/feed/update/urn:li:share:7529905162421932032/"
+        ],
+        "sources": [
+          "browser_session"
+        ]
+      },
+      {
+        "reason": "same normalised title (syndicated copy)",
+        "kept": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7524536051995099136/",
+        "removed": [
+          "https://www.linkedin.com/feed/update/urn:li:ugcPost:7524537897425764353/"
+        ],
+        "sources": [
+          "browser_session"
+        ]
+      },
+      {
+        "reason": "same normalised title (syndicated copy)",
+        "kept": "https://x.com/VectorPrivacy/status/2128323506568089708",
+        "removed": [
+          "https://x.com/VectorPrivacy/status/2126368764027719952",
+          "https://x.com/VectorPrivacy/status/2123812103966674948"
+        ],
+        "sources": [
+          "browser_session"
+        ]
+      },
+      {
+        "reason": "same normalised title (syndicated copy)",
+        "kept": "https://x.com/UseChatflow/status/2125958023839629462",
+        "removed": [
+          "https://x.com/UseChatflow/status/2125940446073663662"
+        ],
+        "sources": [
+          "browser_session"
+        ]
+      },
+      {
+        "reason": "same normalised title (syndicated copy)",
+        "kept": "https://x.com/unfilteredranjn/status/2125387825470484896",
+        "removed": [
+          "https://x.com/csaba_kissi/status/2125233875362234650"
+        ],
+        "sources": [
+          "browser_session"
+        ]
+      },
+      {
+        "reason": "same normalised title (syndicated copy)",
+        "kept": "https://x.com/tradexyz/status/2118105239073009960",
+        "removed": [
+          "https://x.com/unitxyz/status/2118217727978488252"
+        ],
+        "sources": [
+          "browser_session"
+        ]
+      },
+      {
+        "reason": "content similarity 100%",
+        "kept": "https://www.linkedin.com/feed/update/urn:li:share:7533533052640137216/",
+        "removed": [
+          "https://www.linkedin.com/feed/update/urn:li:ugcPost:7531272167217487872/"
+        ],
+        "sources": [
+          "browser_session"
+        ]
+      },
+      {
+        "reason": "content similarity 100%",
+        "kept": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7531663243099152384/",
+        "removed": [
+          "https://www.linkedin.com/feed/update/urn:li:ugcPost:7528737232094945280/"
+        ],
+        "sources": [
+          "browser_session"
+        ]
+      },
+      {
+        "reason": "content similarity 100%",
+        "kept": "https://www.linkedin.com/feed/update/urn:li:share:7528715682541199361/",
+        "removed": [
+          "https://www.linkedin.com/posts/sumitbatra17_is-document360-the-right-help-authoring-tool-activity-7528715683187097600-kVr8"
+        ],
+        "sources": [
+          "browser_session"
+        ]
+      },
+      {
+        "reason": "content similarity 69%",
+        "kept": "https://www.linkedin.com/feed/update/urn:li:share:7528981040707829760/",
+        "removed": [
+          "https://www.linkedin.com/feed/update/urn:li:share:7529276213639520256/"
+        ],
+        "sources": [
+          "browser_session"
+        ]
+      },
+      {
+        "reason": "content similarity 100%",
+        "kept": "https://x.com/faizan10114/status/2128303480612012234",
+        "removed": [
+          "https://x.com/techpoto/status/2128216824076812408"
+        ],
+        "sources": [
+          "browser_session"
+        ]
+      },
+      {
+        "reason": "content similarity 100%",
+        "kept": "https://x.com/faizan10114/status/2128303480612012234",
+        "removed": [
+          "https://x.com/prismor_dev/status/2128206536904442278"
+        ],
+        "sources": [
+          "browser_session"
+        ]
+      },
+      {
+        "reason": "content similarity 100%",
+        "kept": "https://x.com/faizan10114/status/2128303480612012234",
+        "removed": [
+          "https://x.com/handotdev/status/2128205685615981019"
+        ],
+        "sources": [
+          "browser_session"
+        ]
+      },
+      {
+        "reason": "content similarity 90%",
+        "kept": "https://x.com/tonychang430/status/2128195011401429243",
+        "removed": [
+          "https://x.com/faizan10114/status/2128303480612012234"
+        ],
+        "sources": [
+          "browser_session"
+        ]
+      },
+      {
+        "reason": "content similarity 100%",
+        "kept": "https://x.com/faizan10114/status/2128303480612012234",
+        "removed": [
+          "https://x.com/dvirsegev/status/2128249742388039875"
+        ],
+        "sources": [
+          "browser_session"
+        ]
+      },
+      {
+        "reason": "content similarity 88%",
+        "kept": "https://x.com/zenorocha/status/2127059352473555018",
+        "removed": [
+          "https://x.com/thisisaxon/status/2127154980901851480"
+        ],
+        "sources": [
+          "browser_session"
+        ]
+      },
+      {
+        "reason": "content similarity 100%",
+        "kept": "https://x.com/Shadowfetch/status/2127052690887000343",
+        "removed": [
+          "https://x.com/ConorBronsdon/status/2126814393707241882"
+        ],
+        "sources": [
+          "browser_session"
+        ]
+      },
+      {
+        "reason": "content similarity 100%",
+        "kept": "https://x.com/libracoder/status/2126775055036346623",
+        "removed": [
+          "https://x.com/albrxt/status/2126725745397420524"
+        ],
+        "sources": [
+          "browser_session"
+        ]
+      },
+      {
+        "reason": "content similarity 100%",
+        "kept": "https://x.com/instabox_sh/status/2126426799638823228",
+        "removed": [
+          "https://x.com/libracoder/status/2126775055036346623"
+        ],
+        "sources": [
+          "browser_session"
+        ]
+      },
+      {
+        "reason": "content similarity 100%",
+        "kept": "https://x.com/GitTested/status/2127482035103011240",
+        "removed": [
+          "https://x.com/deeponailabs/status/2127461575472943139"
+        ],
+        "sources": [
+          "browser_session"
+        ]
+      },
+      {
+        "reason": "content similarity 87%",
+        "kept": "https://x.com/FarbodMemarian_/status/2123630249707720745",
+        "removed": [
+          "https://x.com/ethan_kinnan/status/2123635388900364669"
+        ],
+        "sources": [
+          "browser_session"
+        ]
+      },
+      {
+        "reason": "content similarity 100%",
+        "kept": "https://www.linkedin.com/feed/update/urn:li:share:7534224716589355008/",
+        "removed": [
+          "https://www.linkedin.com/feed/update/urn:li:share:7531640207641640961/"
+        ],
+        "sources": [
+          "browser_session"
+        ]
+      },
+      {
+        "reason": "content similarity 91%",
+        "kept": "https://www.linkedin.com/feed/update/urn:li:share:7529799185236213760/",
+        "removed": [
+          "https://www.linkedin.com/feed/update/urn:li:share:7533371086130946048/"
+        ],
+        "sources": [
+          "browser_session"
+        ]
+      },
+      {
+        "reason": "content similarity 98%",
+        "kept": "https://www.linkedin.com/feed/update/urn:li:share:7529620056930963457/",
+        "removed": [
+          "https://www.linkedin.com/feed/update/urn:li:share:7533371086130946048/"
+        ],
+        "sources": [
+          "browser_session"
+        ]
+      },
+      {
+        "reason": "content similarity 93%",
+        "kept": "https://www.linkedin.com/feed/update/urn:li:share:7529799185236213760/",
+        "removed": [
+          "https://www.linkedin.com/feed/update/urn:li:share:7529620056930963457/"
+        ],
+        "sources": [
+          "browser_session"
+        ]
+      },
+      {
+        "reason": "content similarity 100%",
+        "kept": "https://www.linkedin.com/feed/update/urn:li:share:7534242831750696961/",
+        "removed": [
+          "https://www.linkedin.com/feed/update/urn:li:share:7534241049444044801/"
+        ],
+        "sources": [
+          "browser_session"
+        ]
+      },
+      {
+        "reason": "content similarity 100%",
+        "kept": "https://www.linkedin.com/feed/update/urn:li:activity:7534162114689564675/",
+        "removed": [
+          "https://www.linkedin.com/feed/update/urn:li:share:7534162112957292544/"
+        ],
+        "sources": [
+          "browser_session"
+        ]
+      },
+      {
+        "reason": "content similarity 100%",
+        "kept": "https://www.linkedin.com/feed/update/urn:li:activity:7534106702162518016/",
+        "removed": [
+          "https://www.linkedin.com/feed/update/urn:li:share:7534106701420032000/"
+        ],
+        "sources": [
+          "browser_session"
+        ]
+      },
+      {
+        "reason": "content similarity 67%",
+        "kept": "https://x.com/orihimexweb3/status/2126032464057712887",
+        "removed": [
+          "https://x.com/durojaiyeadeba3/status/2126221426076111004"
+        ],
+        "sources": [
+          "browser_session"
+        ]
+      },
+      {
+        "reason": "content similarity 100%",
+        "kept": "https://x.com/legoffseb/status/2127871112620945650",
+        "removed": [
+          "https://x.com/legoffseb/status/2127815898362761240"
+        ],
+        "sources": [
+          "browser_session"
+        ]
+      },
+      {
+        "reason": "content similarity 100%",
+        "kept": "https://x.com/legoffseb/status/2127871112620945650",
+        "removed": [
+          "https://x.com/legoffseb/status/2127815667156169058"
+        ],
+        "sources": [
+          "browser_session"
+        ]
+      },
+      {
+        "reason": "content similarity 100%",
+        "kept": "https://www.linkedin.com/posts/knowledgeowl_ai-for-good-four-knowledgeowl-features-to-activity-7529255745310056448-dNKG",
+        "removed": [
+          "https://www.linkedin.com/feed/update/urn:li:share:7529255742298808321/"
+        ],
+        "sources": [
+          "browser_session"
+        ]
+      },
+      {
+        "reason": "content similarity 71%",
+        "kept": "https://x.com/BenjaminLoki/status/2127695321870250240",
+        "removed": [
+          "https://x.com/addisonschultz/status/2127679334869520459"
+        ],
+        "sources": [
+          "browser_session"
+        ]
+      },
+      {
+        "reason": "content similarity 100%",
+        "kept": "https://x.com/GitBookIO/status/2127680811897938149",
+        "removed": [
+          "https://x.com/GitBookIO/status/2127680811046510795"
+        ],
+        "sources": [
+          "browser_session"
+        ]
+      },
+      {
+        "reason": "content similarity 75%",
+        "kept": "https://x.com/GitBookIO/status/2127680806906658821",
+        "removed": [
+          "https://x.com/GitBookIO/status/2127680811897938149"
+        ],
+        "sources": [
+          "browser_session"
+        ]
+      },
+      {
+        "reason": "content similarity 100%",
+        "kept": "https://x.com/GitBookIO/status/2127680811897938149",
+        "removed": [
+          "https://x.com/GitBookIO/status/2127680810090111377"
+        ],
+        "sources": [
+          "browser_session"
+        ]
+      },
+      {
+        "reason": "content similarity 100%",
+        "kept": "https://x.com/SeasonsDEFI/status/2124477532645028322",
+        "removed": [
+          "https://x.com/SeasonsDEFI/status/2124477295335284970"
+        ],
+        "sources": [
+          "browser_session"
+        ]
+      },
+      {
+        "reason": "content similarity 76%",
+        "kept": "https://x.com/GitBookIO/status/2127795471179763908",
+        "removed": [
+          "https://x.com/GitBookIO/status/2127795300966220049"
+        ],
+        "sources": [
+          "browser_session"
+        ]
+      },
+      {
+        "reason": "content similarity 56%",
+        "kept": "https://x.com/BtcAndres/status/2118703645193617515",
+        "removed": [
+          "https://x.com/XBToshi/status/2118632036890185994"
+        ],
+        "sources": [
+          "browser_session"
+        ]
+      },
+      {
+        "reason": "content similarity 100%",
+        "kept": "https://www.linkedin.com/posts/rahulyadav_governed-context-paligo-activity-7525950711876980738-eEOF",
+        "removed": [
+          "https://www.linkedin.com/feed/update/urn:li:share:7525950711000645634/"
+        ],
+        "sources": [
+          "browser_session"
+        ]
+      },
+      {
+        "reason": "content similarity 100%",
+        "kept": "https://www.linkedin.com/feed/update/urn:li:share:7531058571984289792/",
+        "removed": [
+          "https://www.linkedin.com/feed/update/urn:li:activity:7531423637497597953/"
+        ],
+        "sources": [
+          "browser_session"
+        ]
+      },
+      {
+        "reason": "content similarity 100%",
+        "kept": "https://www.linkedin.com/feed/update/urn:li:activity:7529091330925543424/",
+        "removed": [
+          "https://www.linkedin.com/feed/update/urn:li:share:7529091329797079040/"
+        ],
+        "sources": [
+          "browser_session"
+        ]
+      },
+      {
+        "reason": "content similarity 100%",
+        "kept": "https://www.linkedin.com/feed/update/urn:li:share:7533832204716535810/",
+        "removed": [
+          "https://www.linkedin.com/feed/update/urn:li:share:7533823290520432640/"
+        ],
+        "sources": [
+          "browser_session"
+        ]
+      },
+      {
+        "reason": "content similarity 100%",
+        "kept": "https://www.linkedin.com/feed/update/urn:li:share:7528574686084034561/",
+        "removed": [
+          "https://www.linkedin.com/feed/update/urn:li:share:7528502943407583232/"
+        ],
+        "sources": [
+          "browser_session"
+        ]
+      },
+      {
+        "reason": "content similarity 100%",
+        "kept": "https://www.linkedin.com/feed/update/urn:li:share:7528484735153700864/",
+        "removed": [
+          "https://www.linkedin.com/feed/update/urn:li:share:7526583035241123840/"
+        ],
+        "sources": [
+          "browser_session"
+        ]
+      },
+      {
+        "reason": "content similarity 100%",
+        "kept": "https://www.linkedin.com/feed/update/urn:li:activity:7524092752834338817/",
+        "removed": [
+          "https://www.linkedin.com/feed/update/urn:li:share:7524092751559249920/"
+        ],
+        "sources": [
+          "browser_session"
+        ]
+      },
+      {
+        "reason": "content similarity 100%",
+        "kept": "https://www.linkedin.com/feed/update/urn:li:share:7530487854553075712/",
+        "removed": [
+          "https://www.linkedin.com/feed/update/urn:li:share:7530486483250475008/"
+        ],
+        "sources": [
+          "browser_session"
+        ]
+      },
+      {
+        "reason": "content similarity 100%",
+        "kept": "https://www.linkedin.com/feed/update/urn:li:share:7530487854553075712/",
+        "removed": [
+          "https://www.linkedin.com/feed/update/urn:li:share:7530481554704199680/"
+        ],
+        "sources": [
+          "browser_session"
+        ]
+      },
+      {
+        "reason": "content similarity 100%",
+        "kept": "https://www.linkedin.com/feed/update/urn:li:share:7528574686084034561/",
+        "removed": [
+          "https://www.linkedin.com/feed/update/urn:li:share:7528502943407583232/"
+        ],
+        "sources": [
+          "browser_session"
+        ]
+      },
+      {
+        "reason": "content similarity 100%",
+        "kept": "https://www.linkedin.com/feed/update/urn:li:share:7528484735153700864/",
+        "removed": [
+          "https://www.linkedin.com/feed/update/urn:li:share:7526583035241123840/"
+        ],
+        "sources": [
+          "browser_session"
+        ]
+      },
+      {
+        "reason": "content similarity 80%",
+        "kept": "https://www.linkedin.com/feed/update/urn:li:activity:7533894191592923136/",
+        "removed": [
+          "https://www.linkedin.com/feed/update/urn:li:share:7533894189932187649/"
+        ],
+        "sources": [
+          "browser_session"
+        ]
+      },
+      {
+        "reason": "content similarity 92%",
+        "kept": "https://www.linkedin.com/posts/madcap-software_choose-documentation-software-5-criteria-activity-7529601716347092992-4oqL",
+        "removed": [
+          "https://www.linkedin.com/feed/update/urn:li:share:7531002442549739520/"
+        ],
+        "sources": [
+          "browser_session"
+        ]
+      },
+      {
+        "reason": "content similarity 85%",
+        "kept": "https://www.linkedin.com/feed/update/urn:li:share:7527918366737633280/",
+        "removed": [
+          "https://www.linkedin.com/feed/update/urn:li:share:7527918232700301312/"
+        ],
+        "sources": [
+          "browser_session"
+        ]
+      },
+      {
+        "reason": "content similarity 100%",
+        "kept": "https://www.linkedin.com/feed/update/urn:li:activity:7527023692401324032/",
+        "removed": [
+          "https://www.linkedin.com/feed/update/urn:li:share:7527023691759661057/"
+        ],
+        "sources": [
+          "browser_session"
+        ]
+      },
+      {
+        "reason": "content similarity 71%",
+        "kept": "https://x.com/rizaardiyanto/status/2124881334380507382",
+        "removed": [
+          "https://x.com/rizaardiyanto/status/2124881235877208143"
+        ],
+        "sources": [
+          "browser_session"
+        ]
+      },
+      {
+        "reason": "content similarity 100%",
+        "kept": "https://x.com/n7wb1l/status/2117898993414046074",
+        "removed": [
+          "https://x.com/n7wb1l/status/2117898969577644281"
+        ],
+        "sources": [
+          "browser_session"
+        ]
+      },
+      {
+        "reason": "content similarity 100%",
+        "kept": "https://x.com/n7wb1l/status/2117898993414046074",
+        "removed": [
+          "https://x.com/n7wb1l/status/2117898636579463358"
+        ],
+        "sources": [
+          "browser_session"
+        ]
+      },
+      {
+        "reason": "content similarity 100%",
+        "kept": "https://x.com/Bharambe2Kiran/status/2124858092206866759",
+        "removed": [
+          "https://x.com/JasonKHood/status/2121435902014865410"
+        ],
+        "sources": [
+          "browser_session"
+        ]
+      },
+      {
+        "reason": "content similarity 100%",
+        "kept": "https://x.com/Bharambe2Kiran/status/2124858092206866759",
+        "removed": [
+          "https://x.com/Dhruvkumar16797/status/2121248928029089906"
+        ],
+        "sources": [
+          "browser_session"
+        ]
+      },
+      {
+        "reason": "content similarity 100%",
+        "kept": "https://x.com/Bharambe2Kiran/status/2124858092206866759",
+        "removed": [
+          "https://x.com/aiwithaman/status/2122335716327993810"
+        ],
+        "sources": [
+          "browser_session"
+        ]
+      },
+      {
+        "reason": "content similarity 100%",
+        "kept": "https://x.com/Bharambe2Kiran/status/2124858092206866759",
+        "removed": [
+          "https://x.com/sadhna6389/status/2122215907967848887"
+        ],
+        "sources": [
+          "browser_session"
+        ]
+      },
+      {
+        "reason": "content similarity 100%",
+        "kept": "https://x.com/Bharambe2Kiran/status/2124858092206866759",
+        "removed": [
+          "https://x.com/aiwithaman/status/2122335716327993810"
+        ],
+        "sources": [
+          "browser_session"
+        ]
+      },
+      {
+        "reason": "content similarity 100%",
+        "kept": "https://x.com/Bharambe2Kiran/status/2124858092206866759",
+        "removed": [
+          "https://x.com/sadhna6389/status/2122215907967848887"
+        ],
+        "sources": [
+          "browser_session"
+        ]
+      },
+      {
+        "reason": "content similarity 100%",
+        "kept": "https://x.com/Bharambe2Kiran/status/2124858092206866759",
+        "removed": [
+          "https://x.com/JasonKHood/status/2121435902014865410"
+        ],
+        "sources": [
+          "browser_session"
+        ]
+      },
+      {
+        "reason": "content similarity 100%",
+        "kept": "https://x.com/Bharambe2Kiran/status/2124858092206866759",
+        "removed": [
+          "https://x.com/Dhruvkumar16797/status/2121248928029089906"
+        ],
+        "sources": [
+          "browser_session"
+        ]
+      },
+      {
+        "reason": "content similarity 58%",
+        "kept": "https://www.facebook.com/Classera/posts/from-lesson-to-a-complete-exam-in-fewer-steps-the-advanced-auto-generated-exam-b/1838028914992359",
+        "removed": [
+          "https://www.facebook.com/mmpublications/posts/assessment-gives-you-valuable-information-about-your-students-accessing-and-mana/1815002070629171"
         ],
         "sources": [
           "browser_session"
@@ -86,82 +1266,2366 @@
     ]
   },
   "store": {
-    "added": 12,
+    "added": 1116,
     "updated": 0,
-    "total": 17094,
-    "verified": 13
+    "total": 18286,
+    "verified": 1242
   },
   "this_run_by_brand_channel": {
     "document360": {
-      "blog": 54,
-      "youtube": 61,
-      "web": 236,
-      "linkedin": 283,
-      "x": 41,
+      "blog": 56,
+      "youtube": 64,
+      "web": 254,
+      "linkedin": 350,
+      "x": 50,
       "event": 47,
-      "instagram": 14,
-      "facebook": 5
+      "instagram": 23,
+      "facebook": 6
     },
     "mintlify": {
-      "blog": 112,
-      "web": 3574,
-      "youtube": 161,
-      "linkedin": 125,
-      "x": 95,
-      "event": 43
+      "blog": 111,
+      "web": 3586,
+      "youtube": 184,
+      "linkedin": 189,
+      "x": 159,
+      "event": 43,
+      "instagram": 10
     },
     "gitbook": {
-      "youtube": 120,
-      "web": 5681,
-      "linkedin": 84,
-      "x": 44,
+      "youtube": 125,
+      "web": 5688,
+      "linkedin": 184,
+      "x": 123,
       "blog": 4,
-      "event": 8
+      "event": 8,
+      "instagram": 9,
+      "facebook": 1
     },
     "confluence": {
-      "blog": 69,
-      "youtube": 210,
-      "web": 5132,
-      "linkedin": 52,
-      "x": 11,
-      "event": 1
+      "blog": 72,
+      "youtube": 233,
+      "web": 5147,
+      "linkedin": 133,
+      "x": 96,
+      "event": 1,
+      "facebook": 4,
+      "instagram": 3
     },
     "guru": {
       "youtube": 4,
-      "web": 606,
+      "web": 612,
       "blog": 3,
       "linkedin": 15,
       "event": 3
     },
     "bloomfire": {
       "blog": 16,
-      "youtube": 23,
-      "web": 10,
-      "linkedin": 63,
+      "youtube": 25,
+      "web": 19,
+      "linkedin": 80,
       "event": 5,
-      "x": 6
+      "x": 8,
+      "facebook": 5,
+      "instagram": 5
     },
     "knowledgeowl": {
-      "web": 18,
+      "web": 24,
       "blog": 7,
-      "linkedin": 47,
-      "youtube": 1
+      "linkedin": 57,
+      "youtube": 2,
+      "x": 2,
+      "instagram": 1,
+      "facebook": 8
     },
-    "helpjuice": {},
-    "helpscout": {},
-    "zendesk": {},
-    "paligo": {},
-    "freshdesk": {},
-    "proprofs": {},
-    "madcapflare": {}
+    "helpjuice": {
+      "web": 8,
+      "linkedin": 4,
+      "x": 2,
+      "instagram": 4,
+      "facebook": 5
+    },
+    "helpscout": {
+      "web": 14,
+      "youtube": 2,
+      "x": 15,
+      "facebook": 1,
+      "instagram": 2
+    },
+    "zendesk": {
+      "web": 28,
+      "youtube": 1,
+      "linkedin": 135,
+      "x": 6,
+      "instagram": 3,
+      "facebook": 3
+    },
+    "paligo": {
+      "web": 9,
+      "linkedin": 20
+    },
+    "freshdesk": {
+      "web": 14,
+      "linkedin": 69,
+      "x": 1,
+      "facebook": 1
+    },
+    "proprofs": {
+      "web": 11,
+      "linkedin": 3,
+      "youtube": 1,
+      "facebook": 5
+    },
+    "madcapflare": {
+      "youtube": 1,
+      "web": 14,
+      "linkedin": 39,
+      "x": 1
+    }
   },
   "gaps": [
     {
       "adapter": "browser_session",
+      "brand_id": "bloomfire",
+      "reason": "browser google_social: Google CAPTCHA / unusual-traffic page — stopped, not bypassed"
+    },
+    {
+      "adapter": "browser_session",
+      "brand_id": "guru",
+      "reason": "browser google: search result with no readable page content"
+    },
+    {
+      "adapter": "browser_session",
+      "brand_id": "bloomfire",
+      "reason": "browser google: search result with no readable page content"
+    },
+    {
+      "adapter": "browser_session",
+      "brand_id": "knowledgeowl",
+      "reason": "browser google: customer-hosted knowledge base page (serviceminder.knowledgeowl.com) — product footprint, not a mention"
+    },
+    {
+      "adapter": "browser_session",
+      "brand_id": "knowledgeowl",
+      "reason": "browser google: customer-hosted knowledge base page (serviceminder.knowledgeowl.com) — product footprint, not a mention"
+    },
+    {
+      "adapter": "browser_session",
+      "brand_id": "helpjuice",
+      "reason": "browser google: customer-hosted knowledge base page (paradox.helpjuice.com) — product footprint, not a mention"
+    },
+    {
+      "adapter": "browser_session",
+      "brand_id": "helpjuice",
+      "reason": "browser google: customer-hosted knowledge base page (infusion.helpjuice.com) — product footprint, not a mention"
+    },
+    {
+      "adapter": "browser_session",
+      "brand_id": "helpjuice",
+      "reason": "browser google: customer-hosted knowledge base page (paradox.helpjuice.com) — product footprint, not a mention"
+    },
+    {
+      "adapter": "browser_session",
+      "brand_id": "helpscout",
+      "reason": "browser google: search result with no readable page content"
+    },
+    {
+      "adapter": "browser_session",
+      "brand_id": "zendesk",
+      "reason": "browser google: customer-hosted knowledge base page (community.zendesk.com) — product footprint, not a mention"
+    },
+    {
+      "adapter": "browser_session",
       "brand_id": "document360",
       "reason": "browser google: customer-hosted knowledge base page (adlumin.document360.io) — product footprint, not a mention"
+    },
+    {
+      "adapter": "browser_session",
+      "brand_id": "document360",
+      "reason": "browser linkedin: text checksum mismatch — altered between page and inbox, rejected"
+    },
+    {
+      "adapter": "browser_session",
+      "brand_id": "mintlify",
+      "reason": "browser x: text too short to audit"
+    },
+    {
+      "adapter": "browser_session",
+      "brand_id": "mintlify",
+      "reason": "browser x: text checksum mismatch — altered between page and inbox, rejected"
+    },
+    {
+      "adapter": "browser_session",
+      "brand_id": "mintlify",
+      "reason": "browser x: text checksum mismatch — altered between page and inbox, rejected"
+    },
+    {
+      "adapter": "browser_session",
+      "brand_id": "mintlify",
+      "reason": "browser x: text too short to audit"
+    },
+    {
+      "adapter": "browser_session",
+      "brand_id": "mintlify",
+      "reason": "browser x: text too short to audit"
+    },
+    {
+      "adapter": "browser_session",
+      "brand_id": "confluence",
+      "reason": "browser x: text checksum mismatch — altered between page and inbox, rejected"
+    },
+    {
+      "adapter": "browser_session",
+      "brand_id": "confluence",
+      "reason": "browser x: text checksum mismatch — altered between page and inbox, rejected"
+    },
+    {
+      "adapter": "browser_session",
+      "brand_id": "knowledgeowl",
+      "reason": "browser x: text too short to audit"
+    },
+    {
+      "adapter": "browser_session",
+      "brand_id": "helpscout",
+      "reason": "browser x: text checksum mismatch — altered between page and inbox, rejected"
+    },
+    {
+      "adapter": "browser_session",
+      "brand_id": "paligo",
+      "reason": "browser x: text too short to audit"
+    },
+    {
+      "adapter": "browser_session",
+      "brand_id": "paligo",
+      "reason": "browser x: text too short to audit"
+    },
+    {
+      "adapter": "browser_session",
+      "brand_id": "mintlify",
+      "reason": "browser x: text too short to audit"
+    },
+    {
+      "adapter": "browser_session",
+      "brand_id": "mintlify",
+      "reason": "browser x: text checksum mismatch — altered between page and inbox, rejected"
+    },
+    {
+      "adapter": "browser_session",
+      "brand_id": "mintlify",
+      "reason": "browser x: text checksum mismatch — altered between page and inbox, rejected"
+    },
+    {
+      "adapter": "browser_session",
+      "brand_id": "mintlify",
+      "reason": "browser x: text too short to audit"
+    },
+    {
+      "adapter": "browser_session",
+      "brand_id": "mintlify",
+      "reason": "browser x: text too short to audit"
+    },
+    {
+      "adapter": "browser_session",
+      "brand_id": "mintlify",
+      "reason": "browser x: text too short to audit"
+    },
+    {
+      "adapter": "browser_session",
+      "brand_id": "mintlify",
+      "reason": "browser x: text too short to audit"
+    },
+    {
+      "adapter": "browser_session",
+      "brand_id": "mintlify",
+      "reason": "browser x: text too short to audit"
+    },
+    {
+      "adapter": "browser_session",
+      "brand_id": "document360",
+      "reason": "browser google: customer-hosted knowledge base page (identity.document360.io) — product footprint, not a mention"
+    },
+    {
+      "adapter": "browser_session",
+      "brand_id": "helpjuice",
+      "reason": "browser google: customer-hosted knowledge base page (paradox.helpjuice.com) — product footprint, not a mention"
+    },
+    {
+      "adapter": "browser_session",
+      "brand_id": "mintlify",
+      "reason": "browser x: text too short to audit"
+    },
+    {
+      "adapter": "browser_session",
+      "brand_id": "mintlify",
+      "reason": "browser x: text checksum mismatch — altered between page and inbox, rejected"
+    },
+    {
+      "adapter": "browser_session",
+      "brand_id": "mintlify",
+      "reason": "browser x: text checksum mismatch — altered between page and inbox, rejected"
+    },
+    {
+      "adapter": "browser_session",
+      "brand_id": "mintlify",
+      "reason": "browser x: text too short to audit"
+    },
+    {
+      "adapter": "browser_session",
+      "brand_id": "mintlify",
+      "reason": "browser x: text too short to audit"
+    },
+    {
+      "adapter": "browser_session",
+      "brand_id": "mintlify",
+      "reason": "browser x: text too short to audit"
+    },
+    {
+      "adapter": "browser_session",
+      "brand_id": "mintlify",
+      "reason": "browser x: text too short to audit"
+    },
+    {
+      "adapter": "browser_session",
+      "brand_id": "gitbook",
+      "reason": "browser x: text too short to audit"
+    },
+    {
+      "adapter": "browser_session",
+      "brand_id": "gitbook",
+      "reason": "browser x: text too short to audit"
+    },
+    {
+      "adapter": "browser_session",
+      "brand_id": "gitbook",
+      "reason": "browser x: text too short to audit"
+    },
+    {
+      "adapter": "browser_session",
+      "brand_id": "gitbook",
+      "reason": "browser x: text too short to audit"
+    },
+    {
+      "adapter": "browser_session",
+      "brand_id": "confluence",
+      "reason": "browser x: text checksum mismatch — altered between page and inbox, rejected"
+    },
+    {
+      "adapter": "browser_session",
+      "brand_id": "confluence",
+      "reason": "browser x: text checksum mismatch — altered between page and inbox, rejected"
+    },
+    {
+      "adapter": "browser_session",
+      "brand_id": "knowledgeowl",
+      "reason": "browser x: text too short to audit"
+    },
+    {
+      "adapter": "browser_session",
+      "brand_id": "helpscout",
+      "reason": "browser x: text checksum mismatch — altered between page and inbox, rejected"
+    },
+    {
+      "adapter": "browser_session",
+      "brand_id": "paligo",
+      "reason": "browser x: text too short to audit"
+    },
+    {
+      "adapter": "browser_session",
+      "brand_id": "paligo",
+      "reason": "browser x: text too short to audit"
+    },
+    {
+      "adapter": "browser_session",
+      "brand_id": "paligo",
+      "reason": "browser x: text too short to audit"
     }
   ],
-  "rejections": [],
-  "rejection_total": 0
+  "rejections": [
+    {
+      "url": "https://m.youtube.com/@getmintlify/videos",
+      "brand_id": "mintlify",
+      "adapter": "browser_session",
+      "reason": "YouTube channel/playlist page, not a video"
+    },
+    {
+      "url": "https://www.youtube.com/@gitbookIO/videos",
+      "brand_id": "gitbook",
+      "adapter": "browser_session",
+      "reason": "YouTube channel/playlist page, not a video"
+    },
+    {
+      "url": "https://www.paligo.net/author/dominik",
+      "brand_id": "paligo",
+      "adapter": "browser_session",
+      "reason": "tag/category/author index page, not an article"
+    },
+    {
+      "url": "https://www.youtube.com/@StructuredContent/search",
+      "brand_id": "paligo",
+      "adapter": "browser_session",
+      "reason": "YouTube channel/playlist page, not a video"
+    },
+    {
+      "url": "https://www.youtube.com/channel/UCVnJkROZVEAORaQl_mnNcvA/about",
+      "brand_id": "proprofs",
+      "adapter": "browser_session",
+      "reason": "YouTube channel/playlist page, not a video"
+    },
+    {
+      "url": "https://www.youtube.com/playlist",
+      "brand_id": "madcapflare",
+      "adapter": "browser_session",
+      "reason": "YouTube channel/playlist page, not a video"
+    },
+    {
+      "url": "https://www.youtube.com/playlist",
+      "brand_id": "document360",
+      "adapter": "browser_session",
+      "reason": "YouTube channel/playlist page, not a video"
+    },
+    {
+      "url": "https://www.youtube.com/playlist",
+      "brand_id": "document360",
+      "adapter": "browser_session",
+      "reason": "YouTube channel/playlist page, not a video"
+    },
+    {
+      "url": "https://www.youtube.com/playlist",
+      "brand_id": "paligo",
+      "adapter": "browser_session",
+      "reason": "YouTube channel/playlist page, not a video"
+    },
+    {
+      "url": "https://www.g2.com/categories/knowledge-base-software",
+      "brand_id": "freshdesk",
+      "adapter": "browser_session",
+      "reason": "tag/category/author index page, not an article"
+    },
+    {
+      "url": "https://www.g2.com/categories/knowledge-base-software",
+      "brand_id": "proprofs",
+      "adapter": "browser_session",
+      "reason": "tag/category/author index page, not an article"
+    },
+    {
+      "url": "https://support.aha.io/aha-roadmaps/account/security-and-system-requirements/export-backup-aha-data~7444656153661520637",
+      "brand_id": "proprofs",
+      "adapter": "browser_session",
+      "reason": "login/account/system page, not content"
+    },
+    {
+      "url": "https://www.youtube.com/@gethousestyle",
+      "brand_id": "madcapflare",
+      "adapter": "browser_session",
+      "reason": "YouTube channel/playlist page, not a video"
+    },
+    {
+      "url": "https://pt.linkedin.com/company/madcap-software",
+      "brand_id": "madcapflare",
+      "adapter": "browser_session",
+      "reason": "LinkedIn company/showcase/product page, not a post"
+    },
+    {
+      "url": "https://www.instagram.com/mahir.tokic",
+      "brand_id": "helpjuice",
+      "adapter": "browser_session",
+      "reason": "Instagram profile/index page, not a post"
+    },
+    {
+      "url": "https://www.facebook.com/trendingtopics.eu/posts/paligo-gegr%C3%BCndet-2025-bringt-schwere-palettenware-wie-holzpellets-mulch-und-baus/1759848229478916",
+      "brand_id": "paligo",
+      "adapter": "browser_session",
+      "reason": "not an article URL (asset host, tracker, or unresolved aggregator token)"
+    },
+    {
+      "url": "https://www.instagram.com/mahir.tokic",
+      "brand_id": "helpjuice",
+      "adapter": "browser_session",
+      "reason": "Instagram profile/index page, not a post"
+    },
+    {
+      "url": "https://www.facebook.com/trendingtopics.eu/posts/paligo-gegr%C3%BCndet-2025-bringt-schwere-palettenware-wie-holzpellets-mulch-und-baus/1759848229478916",
+      "brand_id": "paligo",
+      "adapter": "browser_session",
+      "reason": "not an article URL (asset host, tracker, or unresolved aggregator token)"
+    },
+    {
+      "url": "https://www.mintlify.com/score/browser-use",
+      "brand_id": "mintlify",
+      "adapter": "browser_session",
+      "reason": "no alias in text"
+    },
+    {
+      "url": "https://www.g2.com/products/guru/reviews",
+      "brand_id": "guru",
+      "adapter": "browser_session",
+      "reason": "ambiguous name \"Guru\" with no product context (needed one of: knowledge management, enterprise search, knowledge base, wiki…)"
+    },
+    {
+      "url": "https://www.linkedin.com/posts/getguruin_aavishkaar-foundation-and-next-bharat-ventures-activity-7523434708597100544-0J-w",
+      "brand_id": "guru",
+      "adapter": "browser_session",
+      "reason": "ambiguous name \"Guru\" with no product context (needed one of: knowledge management, enterprise search, knowledge base, wiki…)"
+    },
+    {
+      "url": "https://www.instagram.com/p/Dgc04kzJJf1",
+      "brand_id": "guru",
+      "adapter": "browser_session",
+      "reason": "negative context matched: \"delegate smarter\""
+    },
+    {
+      "url": "https://www.capterra.com/p/136909/Help-Scout",
+      "brand_id": "helpscout",
+      "adapter": "browser_session",
+      "reason": "ambiguous name \"Help Scout\" with no product context (needed one of: helpscout, help desk, helpdesk, shared inbox…)"
+    },
+    {
+      "url": "https://www.g2.com/products/paligo/competitors/alternatives",
+      "brand_id": "paligo",
+      "adapter": "browser_session",
+      "reason": "ambiguous name \"Paligo\" with no product context (needed one of: documentation, technical writing, technical writer, ccms…)"
+    },
+    {
+      "url": "https://community.freshworks.com/ideas/request-to-introduce-a-placeholder-for-individual-time-log-notes-in-freshdesk-automations-47838",
+      "brand_id": "freshdesk",
+      "adapter": "browser_session",
+      "reason": "ambiguous name \"Freshdesk\" with no product context (needed one of: knowledge base, help center, help centre, documentation…)"
+    },
+    {
+      "url": "https://www.instagram.com/p/Df47MxgESBg",
+      "brand_id": "confluence",
+      "adapter": "browser_session",
+      "reason": "ambiguous name \"Confluence\" with no product context (needed one of: atlassian, wiki, knowledge base, documentation…)"
+    },
+    {
+      "url": "https://www.instagram.com/p/DgaCb8pIHDY",
+      "brand_id": "confluence",
+      "adapter": "browser_session",
+      "reason": "ambiguous name \"Confluence\" with no product context (needed one of: atlassian, wiki, knowledge base, documentation…)"
+    },
+    {
+      "url": "https://www.instagram.com/p/DgSa095h3y_",
+      "brand_id": "guru",
+      "adapter": "browser_session",
+      "reason": "no alias in text"
+    },
+    {
+      "url": "https://www.instagram.com/p/DfsPWi-JHDn",
+      "brand_id": "guru",
+      "adapter": "browser_session",
+      "reason": "negative context matched: \"skilled professionals\""
+    },
+    {
+      "url": "https://www.instagram.com/p/DgXn3M9iUgK",
+      "brand_id": "guru",
+      "adapter": "browser_session",
+      "reason": "ambiguous name \"getguru\" with no product context (needed one of: knowledge management, enterprise search, knowledge base, wiki…)"
+    },
+    {
+      "url": "https://www.instagram.com/p/DfUz3a9lkVw",
+      "brand_id": "guru",
+      "adapter": "browser_session",
+      "reason": "negative context matched: \"skilled professionals\""
+    },
+    {
+      "url": "https://www.instagram.com/p/DgITKeaBE_f",
+      "brand_id": "guru",
+      "adapter": "browser_session",
+      "reason": "negative context matched: \"next great hire\""
+    },
+    {
+      "url": "https://www.instagram.com/p/DgaMpWHB2de",
+      "brand_id": "guru",
+      "adapter": "browser_session",
+      "reason": "negative context matched: \"next great hire\""
+    },
+    {
+      "url": "https://www.instagram.com/p/DfXe0DmlqHa",
+      "brand_id": "guru",
+      "adapter": "browser_session",
+      "reason": "no alias in text"
+    },
+    {
+      "url": "https://www.instagram.com/p/DgNXNdThwaK",
+      "brand_id": "guru",
+      "adapter": "browser_session",
+      "reason": "ambiguous name \"Guru\" with no product context (needed one of: knowledge management, enterprise search, knowledge base, wiki…)"
+    },
+    {
+      "url": "https://www.linkedin.com/feed/update/urn:li:share:7529193145771864065/",
+      "brand_id": "zendesk",
+      "adapter": "browser_session",
+      "reason": "ambiguous name \"Zendesk\" with no product context (needed one of: knowledge base, help center, help centre, documentation…)"
+    },
+    {
+      "url": "https://www.linkedin.com/feed/update/urn:li:share:7533507676777967617/",
+      "brand_id": "zendesk",
+      "adapter": "browser_session",
+      "reason": "ambiguous name \"Zendesk\" with no product context (needed one of: knowledge base, help center, help centre, documentation…)"
+    },
+    {
+      "url": "https://www.linkedin.com/feed/update/urn:li:share:7533205046730350592/",
+      "brand_id": "zendesk",
+      "adapter": "browser_session",
+      "reason": "ambiguous name \"Zendesk\" with no product context (needed one of: knowledge base, help center, help centre, documentation…)"
+    },
+    {
+      "url": "https://www.linkedin.com/feed/update/urn:li:share:7531978214374711297/",
+      "brand_id": "zendesk",
+      "adapter": "browser_session",
+      "reason": "ambiguous name \"Zendesk\" with no product context (needed one of: knowledge base, help center, help centre, documentation…)"
+    },
+    {
+      "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7530542993066614799/",
+      "brand_id": "zendesk",
+      "adapter": "browser_session",
+      "reason": "ambiguous name \"Zendesk\" with no product context (needed one of: knowledge base, help center, help centre, documentation…)"
+    },
+    {
+      "url": "https://www.linkedin.com/feed/update/urn:li:share:7530406104455958528/",
+      "brand_id": "zendesk",
+      "adapter": "browser_session",
+      "reason": "ambiguous name \"Zendesk\" with no product context (needed one of: knowledge base, help center, help centre, documentation…)"
+    },
+    {
+      "url": "https://www.linkedin.com/feed/update/urn:li:share:7528803040204587008/",
+      "brand_id": "zendesk",
+      "adapter": "browser_session",
+      "reason": "ambiguous name \"Zendesk\" with no product context (needed one of: knowledge base, help center, help centre, documentation…)"
+    },
+    {
+      "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7528273138233683968/",
+      "brand_id": "zendesk",
+      "adapter": "browser_session",
+      "reason": "ambiguous name \"Zendesk\" with no product context (needed one of: knowledge base, help center, help centre, documentation…)"
+    },
+    {
+      "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7527703413573234689/",
+      "brand_id": "zendesk",
+      "adapter": "browser_session",
+      "reason": "ambiguous name \"Zendesk\" with no product context (needed one of: knowledge base, help center, help centre, documentation…)"
+    },
+    {
+      "url": "https://www.linkedin.com/feed/update/urn:li:share:7526989074017034240/",
+      "brand_id": "zendesk",
+      "adapter": "browser_session",
+      "reason": "ambiguous name \"Zendesk\" with no product context (needed one of: knowledge base, help center, help centre, documentation…)"
+    },
+    {
+      "url": "https://www.linkedin.com/feed/update/urn:li:share:7525914954399391744/",
+      "brand_id": "zendesk",
+      "adapter": "browser_session",
+      "reason": "ambiguous name \"Zendesk\" with no product context (needed one of: knowledge base, help center, help centre, documentation…)"
+    },
+    {
+      "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7534254548488744960/",
+      "brand_id": "helpscout",
+      "adapter": "browser_session",
+      "reason": "no alias in text"
+    },
+    {
+      "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7534240839640817665/",
+      "brand_id": "helpscout",
+      "adapter": "browser_session",
+      "reason": "no alias in text"
+    },
+    {
+      "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7534238597097562115/",
+      "brand_id": "helpscout",
+      "adapter": "browser_session",
+      "reason": "no alias in text"
+    },
+    {
+      "url": "https://www.linkedin.com/feed/update/urn:li:share:7529169691991420928/",
+      "brand_id": "zendesk",
+      "adapter": "browser_session",
+      "reason": "ambiguous name \"Zendesk\" with no product context (needed one of: knowledge base, help center, help centre, documentation…)"
+    },
+    {
+      "url": "https://www.linkedin.com/feed/update/urn:li:share:7534244525591117826/",
+      "brand_id": "helpscout",
+      "adapter": "browser_session",
+      "reason": "no alias in text"
+    },
+    {
+      "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7534239135679766528/",
+      "brand_id": "helpscout",
+      "adapter": "browser_session",
+      "reason": "no alias in text"
+    },
+    {
+      "url": "https://www.linkedin.com/feed/update/urn:li:share:7534046972849192960/",
+      "brand_id": "helpscout",
+      "adapter": "browser_session",
+      "reason": "no alias in text"
+    },
+    {
+      "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7534227867405053952/",
+      "brand_id": "helpscout",
+      "adapter": "browser_session",
+      "reason": "no alias in text"
+    },
+    {
+      "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7534217257955155968/",
+      "brand_id": "helpscout",
+      "adapter": "browser_session",
+      "reason": "no alias in text"
+    },
+    {
+      "url": "https://www.linkedin.com/feed/update/urn:li:share:7534212707403763713/",
+      "brand_id": "helpscout",
+      "adapter": "browser_session",
+      "reason": "no alias in text"
+    },
+    {
+      "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7534212525991596032/",
+      "brand_id": "helpscout",
+      "adapter": "browser_session",
+      "reason": "no alias in text"
+    },
+    {
+      "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7534209507581952001/",
+      "brand_id": "helpscout",
+      "adapter": "browser_session",
+      "reason": "no alias in text"
+    },
+    {
+      "url": "https://www.linkedin.com/feed/update/urn:li:share:7534208865127636992/",
+      "brand_id": "helpscout",
+      "adapter": "browser_session",
+      "reason": "no alias in text"
+    },
+    {
+      "url": "https://www.linkedin.com/feed/update/urn:li:share:7532936845907771392/",
+      "brand_id": "helpscout",
+      "adapter": "browser_session",
+      "reason": "no alias in text"
+    },
+    {
+      "url": "https://www.linkedin.com/feed/update/urn:li:share:7534250312652521474/",
+      "brand_id": "helpscout",
+      "adapter": "browser_session",
+      "reason": "no alias in text"
+    },
+    {
+      "url": "https://www.linkedin.com/feed/update/urn:li:share:7534251388768329729/",
+      "brand_id": "helpscout",
+      "adapter": "browser_session",
+      "reason": "no alias in text"
+    },
+    {
+      "url": "https://www.linkedin.com/feed/update/urn:li:share:7534247646421635072/",
+      "brand_id": "helpscout",
+      "adapter": "browser_session",
+      "reason": "no alias in text"
+    },
+    {
+      "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7531060116046155776/",
+      "brand_id": "helpscout",
+      "adapter": "browser_session",
+      "reason": "no alias in text"
+    },
+    {
+      "url": "https://www.linkedin.com/feed/update/urn:li:share:7534254596924432384/",
+      "brand_id": "helpscout",
+      "adapter": "browser_session",
+      "reason": "no alias in text"
+    },
+    {
+      "url": "https://www.linkedin.com/feed/update/urn:li:share:7533887595957829633/",
+      "brand_id": "helpscout",
+      "adapter": "browser_session",
+      "reason": "no alias in text"
+    },
+    {
+      "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7534207359775277057/",
+      "brand_id": "helpscout",
+      "adapter": "browser_session",
+      "reason": "no alias in text"
+    },
+    {
+      "url": "https://www.linkedin.com/feed/update/urn:li:share:7534246882349346817/",
+      "brand_id": "helpscout",
+      "adapter": "browser_session",
+      "reason": "no alias in text"
+    },
+    {
+      "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7534197572064796672/",
+      "brand_id": "helpscout",
+      "adapter": "browser_session",
+      "reason": "no alias in text"
+    },
+    {
+      "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7534195471859351552/",
+      "brand_id": "helpscout",
+      "adapter": "browser_session",
+      "reason": "no alias in text"
+    },
+    {
+      "url": "https://www.linkedin.com/feed/update/urn:li:share:7534202403760283648/",
+      "brand_id": "helpscout",
+      "adapter": "browser_session",
+      "reason": "no alias in text"
+    },
+    {
+      "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7534196431415525376/",
+      "brand_id": "helpscout",
+      "adapter": "browser_session",
+      "reason": "no alias in text"
+    },
+    {
+      "url": "https://www.linkedin.com/feed/update/urn:li:share:7534238819869511680/",
+      "brand_id": "helpscout",
+      "adapter": "browser_session",
+      "reason": "no alias in text"
+    },
+    {
+      "url": "https://www.linkedin.com/feed/update/urn:li:share:7533876562757111808/",
+      "brand_id": "helpscout",
+      "adapter": "browser_session",
+      "reason": "no alias in text"
+    },
+    {
+      "url": "https://www.linkedin.com/feed/update/urn:li:share:7534187745397669888/",
+      "brand_id": "helpscout",
+      "adapter": "browser_session",
+      "reason": "no alias in text"
+    },
+    {
+      "url": "https://www.linkedin.com/feed/update/urn:li:share:7534170048458883072/",
+      "brand_id": "helpscout",
+      "adapter": "browser_session",
+      "reason": "no alias in text"
+    },
+    {
+      "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7533917538804629505/",
+      "brand_id": "helpscout",
+      "adapter": "browser_session",
+      "reason": "no alias in text"
+    },
+    {
+      "url": "https://www.linkedin.com/feed/update/urn:li:share:7534234000878501888/",
+      "brand_id": "helpscout",
+      "adapter": "browser_session",
+      "reason": "no alias in text"
+    },
+    {
+      "url": "https://www.linkedin.com/feed/update/urn:li:share:7534180357957435392/",
+      "brand_id": "helpscout",
+      "adapter": "browser_session",
+      "reason": "no alias in text"
+    },
+    {
+      "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7534238633160007680/",
+      "brand_id": "helpscout",
+      "adapter": "browser_session",
+      "reason": "no alias in text"
+    },
+    {
+      "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7534234686022246400/",
+      "brand_id": "helpscout",
+      "adapter": "browser_session",
+      "reason": "no alias in text"
+    },
+    {
+      "url": "https://www.linkedin.com/feed/update/urn:li:share:7534189053676527617/",
+      "brand_id": "helpscout",
+      "adapter": "browser_session",
+      "reason": "no alias in text"
+    },
+    {
+      "url": "https://www.linkedin.com/feed/update/urn:li:share:7534191415635902464/",
+      "brand_id": "helpscout",
+      "adapter": "browser_session",
+      "reason": "no alias in text"
+    },
+    {
+      "url": "https://www.linkedin.com/feed/update/urn:li:share:7534233813800128512/",
+      "brand_id": "helpscout",
+      "adapter": "browser_session",
+      "reason": "no alias in text"
+    },
+    {
+      "url": "https://www.linkedin.com/feed/update/urn:li:share:7532474084039892992/",
+      "brand_id": "helpscout",
+      "adapter": "browser_session",
+      "reason": "no alias in text"
+    },
+    {
+      "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7534169777137889280/",
+      "brand_id": "helpscout",
+      "adapter": "browser_session",
+      "reason": "no alias in text"
+    },
+    {
+      "url": "https://www.linkedin.com/feed/update/urn:li:share:7534160002396274688/",
+      "brand_id": "helpscout",
+      "adapter": "browser_session",
+      "reason": "no alias in text"
+    },
+    {
+      "url": "https://www.linkedin.com/feed/update/urn:li:share:7533794571223277569/",
+      "brand_id": "helpscout",
+      "adapter": "browser_session",
+      "reason": "no alias in text"
+    },
+    {
+      "url": "https://www.linkedin.com/feed/update/urn:li:share:7534163332291895297/",
+      "brand_id": "helpscout",
+      "adapter": "browser_session",
+      "reason": "no alias in text"
+    },
+    {
+      "url": "https://www.linkedin.com/feed/update/urn:li:share:7534171856602394625/",
+      "brand_id": "helpscout",
+      "adapter": "browser_session",
+      "reason": "no alias in text"
+    },
+    {
+      "url": "https://www.linkedin.com/feed/update/urn:li:share:7534166432163532800/",
+      "brand_id": "helpscout",
+      "adapter": "browser_session",
+      "reason": "no alias in text"
+    },
+    {
+      "url": "https://www.linkedin.com/feed/update/urn:li:share:7534152983127732224/",
+      "brand_id": "helpscout",
+      "adapter": "browser_session",
+      "reason": "no alias in text"
+    },
+    {
+      "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7534107408139481088/",
+      "brand_id": "helpscout",
+      "adapter": "browser_session",
+      "reason": "no alias in text"
+    },
+    {
+      "url": "https://www.linkedin.com/feed/update/urn:li:share:7534097923094069248/",
+      "brand_id": "helpscout",
+      "adapter": "browser_session",
+      "reason": "ambiguous name \"Help Scout\" with no product context (needed one of: helpscout, help desk, helpdesk, shared inbox…)"
+    },
+    {
+      "url": "https://www.linkedin.com/feed/update/urn:li:share:7534103695454834688/",
+      "brand_id": "helpscout",
+      "adapter": "browser_session",
+      "reason": "no alias in text"
+    },
+    {
+      "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7534119284956962816/",
+      "brand_id": "helpscout",
+      "adapter": "browser_session",
+      "reason": "no alias in text"
+    },
+    {
+      "url": "https://www.linkedin.com/feed/update/urn:li:share:7533188331338395648/",
+      "brand_id": "helpscout",
+      "adapter": "browser_session",
+      "reason": "no alias in text"
+    },
+    {
+      "url": "https://www.linkedin.com/feed/update/urn:li:share:7533434339120791553/",
+      "brand_id": "helpscout",
+      "adapter": "browser_session",
+      "reason": "no alias in text"
+    },
+    {
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7534084349994909696/",
+      "brand_id": "helpscout",
+      "adapter": "browser_session",
+      "reason": "no alias in text"
+    },
+    {
+      "url": "https://www.linkedin.com/feed/update/urn:li:share:7534102788834967552/",
+      "brand_id": "helpscout",
+      "adapter": "browser_session",
+      "reason": "no alias in text"
+    },
+    {
+      "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7534149694453628928/",
+      "brand_id": "helpscout",
+      "adapter": "browser_session",
+      "reason": "no alias in text"
+    },
+    {
+      "url": "https://www.linkedin.com/feed/update/urn:li:share:7534134259129810944/",
+      "brand_id": "helpscout",
+      "adapter": "browser_session",
+      "reason": "no alias in text"
+    },
+    {
+      "url": "https://www.linkedin.com/feed/update/urn:li:share:7534127120529424385/",
+      "brand_id": "helpscout",
+      "adapter": "browser_session",
+      "reason": "no alias in text"
+    },
+    {
+      "url": "https://www.linkedin.com/feed/update/urn:li:share:7533995154932920320/",
+      "brand_id": "helpscout",
+      "adapter": "browser_session",
+      "reason": "no alias in text"
+    },
+    {
+      "url": "https://www.linkedin.com/feed/update/urn:li:share:7534078041518624768/",
+      "brand_id": "helpscout",
+      "adapter": "browser_session",
+      "reason": "no alias in text"
+    },
+    {
+      "url": "https://www.linkedin.com/feed/update/urn:li:share:7534097487205412864/",
+      "brand_id": "helpscout",
+      "adapter": "browser_session",
+      "reason": "no alias in text"
+    },
+    {
+      "url": "https://www.linkedin.com/feed/update/urn:li:share:7534089113701117952/",
+      "brand_id": "helpscout",
+      "adapter": "browser_session",
+      "reason": "no alias in text"
+    },
+    {
+      "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7533841674762985472/",
+      "brand_id": "helpscout",
+      "adapter": "browser_session",
+      "reason": "no alias in text"
+    },
+    {
+      "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7533809373425389568/",
+      "brand_id": "helpscout",
+      "adapter": "browser_session",
+      "reason": "no alias in text"
+    },
+    {
+      "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7534078596701904896/",
+      "brand_id": "helpscout",
+      "adapter": "browser_session",
+      "reason": "no alias in text"
+    },
+    {
+      "url": "https://www.linkedin.com/feed/update/urn:li:share:7534065196143702016/",
+      "brand_id": "helpscout",
+      "adapter": "browser_session",
+      "reason": "no alias in text"
+    },
+    {
+      "url": "https://www.linkedin.com/feed/update/urn:li:share:7534063773783904256/",
+      "brand_id": "helpscout",
+      "adapter": "browser_session",
+      "reason": "ambiguous name \"Help Scout\" with no product context (needed one of: helpscout, help desk, helpdesk, shared inbox…)"
+    },
+    {
+      "url": "https://www.linkedin.com/feed/update/urn:li:share:7534047274457432064/",
+      "brand_id": "helpscout",
+      "adapter": "browser_session",
+      "reason": "no alias in text"
+    },
+    {
+      "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7534063961361559552/",
+      "brand_id": "helpscout",
+      "adapter": "browser_session",
+      "reason": "no alias in text"
+    },
+    {
+      "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7534073619946299392/",
+      "brand_id": "helpscout",
+      "adapter": "browser_session",
+      "reason": "no alias in text"
+    },
+    {
+      "url": "https://www.linkedin.com/feed/update/urn:li:share:7534073675277512704/",
+      "brand_id": "helpscout",
+      "adapter": "browser_session",
+      "reason": "no alias in text"
+    },
+    {
+      "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7534054204823482368/",
+      "brand_id": "helpscout",
+      "adapter": "browser_session",
+      "reason": "no alias in text"
+    },
+    {
+      "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7534070080792469505/",
+      "brand_id": "helpscout",
+      "adapter": "browser_session",
+      "reason": "no alias in text"
+    },
+    {
+      "url": "https://www.linkedin.com/feed/update/urn:li:share:7534056874816638976/",
+      "brand_id": "helpscout",
+      "adapter": "browser_session",
+      "reason": "no alias in text"
+    },
+    {
+      "url": "https://www.linkedin.com/feed/update/urn:li:share:7534047405743255552/",
+      "brand_id": "helpscout",
+      "adapter": "browser_session",
+      "reason": "no alias in text"
+    },
+    {
+      "url": "https://www.linkedin.com/feed/update/urn:li:share:7534045792425381889/",
+      "brand_id": "helpscout",
+      "adapter": "browser_session",
+      "reason": "no alias in text"
+    },
+    {
+      "url": "https://www.linkedin.com/feed/update/urn:li:share:7534028825232478209/",
+      "brand_id": "helpscout",
+      "adapter": "browser_session",
+      "reason": "no alias in text"
+    },
+    {
+      "url": "https://www.linkedin.com/feed/update/urn:li:share:7534044069359017984/",
+      "brand_id": "helpscout",
+      "adapter": "browser_session",
+      "reason": "no alias in text"
+    },
+    {
+      "url": "https://www.linkedin.com/feed/update/urn:li:share:7534028258661756928/",
+      "brand_id": "helpscout",
+      "adapter": "browser_session",
+      "reason": "no alias in text"
+    },
+    {
+      "url": "https://www.linkedin.com/feed/update/urn:li:share:7534028672044015616/",
+      "brand_id": "helpscout",
+      "adapter": "browser_session",
+      "reason": "no alias in text"
+    },
+    {
+      "url": "https://www.linkedin.com/feed/update/urn:li:share:7534031603220721664/",
+      "brand_id": "helpscout",
+      "adapter": "browser_session",
+      "reason": "no alias in text"
+    },
+    {
+      "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7534031889133633536/",
+      "brand_id": "helpscout",
+      "adapter": "browser_session",
+      "reason": "no alias in text"
+    },
+    {
+      "url": "https://www.linkedin.com/feed/update/urn:li:share:7534070184064589824/",
+      "brand_id": "helpscout",
+      "adapter": "browser_session",
+      "reason": "no alias in text"
+    },
+    {
+      "url": "https://www.linkedin.com/feed/update/urn:li:share:7534028704520404992/",
+      "brand_id": "helpscout",
+      "adapter": "browser_session",
+      "reason": "no alias in text"
+    },
+    {
+      "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7534027575468208128/",
+      "brand_id": "helpscout",
+      "adapter": "browser_session",
+      "reason": "no alias in text"
+    },
+    {
+      "url": "https://www.linkedin.com/feed/update/urn:li:share:7533984071094370305/",
+      "brand_id": "helpscout",
+      "adapter": "browser_session",
+      "reason": "no alias in text"
+    },
+    {
+      "url": "https://www.linkedin.com/feed/update/urn:li:share:7534017048813826048/",
+      "brand_id": "helpscout",
+      "adapter": "browser_session",
+      "reason": "no alias in text"
+    },
+    {
+      "url": "https://www.linkedin.com/feed/update/urn:li:share:7534017042148970496/",
+      "brand_id": "helpscout",
+      "adapter": "browser_session",
+      "reason": "no alias in text"
+    },
+    {
+      "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7534022521243811841/",
+      "brand_id": "helpscout",
+      "adapter": "browser_session",
+      "reason": "no alias in text"
+    },
+    {
+      "url": "https://www.linkedin.com/feed/update/urn:li:share:7534021048757817344/",
+      "brand_id": "helpscout",
+      "adapter": "browser_session",
+      "reason": "no alias in text"
+    },
+    {
+      "url": "https://www.linkedin.com/feed/update/urn:li:share:7534004958027923456/",
+      "brand_id": "helpscout",
+      "adapter": "browser_session",
+      "reason": "no alias in text"
+    },
+    {
+      "url": "https://www.linkedin.com/feed/update/urn:li:share:7534015762513010688/",
+      "brand_id": "helpscout",
+      "adapter": "browser_session",
+      "reason": "no alias in text"
+    },
+    {
+      "url": "https://www.linkedin.com/feed/update/urn:li:share:7534023137257013249/",
+      "brand_id": "helpscout",
+      "adapter": "browser_session",
+      "reason": "no alias in text"
+    },
+    {
+      "url": "https://www.linkedin.com/feed/update/urn:li:share:7534016805456195584/",
+      "brand_id": "helpscout",
+      "adapter": "browser_session",
+      "reason": "no alias in text"
+    },
+    {
+      "url": "https://www.linkedin.com/feed/update/urn:li:share:7534013721229307904/",
+      "brand_id": "helpscout",
+      "adapter": "browser_session",
+      "reason": "no alias in text"
+    },
+    {
+      "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7534016219260268544/",
+      "brand_id": "helpscout",
+      "adapter": "browser_session",
+      "reason": "no alias in text"
+    },
+    {
+      "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7534225103409250304/",
+      "brand_id": "helpscout",
+      "adapter": "browser_session",
+      "reason": "no alias in text"
+    },
+    {
+      "url": "https://www.linkedin.com/feed/update/urn:li:share:7534227497027031040/",
+      "brand_id": "helpscout",
+      "adapter": "browser_session",
+      "reason": "no alias in text"
+    },
+    {
+      "url": "https://www.linkedin.com/feed/update/urn:li:share:7529169691991420928/",
+      "brand_id": "freshdesk",
+      "adapter": "browser_session",
+      "reason": "ambiguous name \"Freshdesk\" with no product context (needed one of: knowledge base, help center, help centre, documentation…)"
+    },
+    {
+      "url": "https://www.linkedin.com/feed/update/urn:li:share:7528803040204587008/",
+      "brand_id": "freshdesk",
+      "adapter": "browser_session",
+      "reason": "ambiguous name \"Freshdesk\" with no product context (needed one of: knowledge base, help center, help centre, documentation…)"
+    },
+    {
+      "url": "https://www.linkedin.com/feed/update/urn:li:share:7533795164398542849/",
+      "brand_id": "paligo",
+      "adapter": "browser_session",
+      "reason": "ambiguous name \"Paligo\" with no product context (needed one of: documentation, technical writing, technical writer, ccms…)"
+    },
+    {
+      "url": "https://www.linkedin.com/feed/update/urn:li:share:7533589954321518592/",
+      "brand_id": "paligo",
+      "adapter": "browser_session",
+      "reason": "ambiguous name \"Paligo\" with no product context (needed one of: documentation, technical writing, technical writer, ccms…)"
+    },
+    {
+      "url": "https://www.linkedin.com/feed/update/urn:li:share:7533859392891437056/",
+      "brand_id": "paligo",
+      "adapter": "browser_session",
+      "reason": "ambiguous name \"Paligo\" with no product context (needed one of: documentation, technical writing, technical writer, ccms…)"
+    },
+    {
+      "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7533562348641595393/",
+      "brand_id": "paligo",
+      "adapter": "browser_session",
+      "reason": "ambiguous name \"Paligo\" with no product context (needed one of: documentation, technical writing, technical writer, ccms…)"
+    },
+    {
+      "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7533553811198566400/",
+      "brand_id": "paligo",
+      "adapter": "browser_session",
+      "reason": "no alias in text"
+    },
+    {
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7533185127217176576/",
+      "brand_id": "paligo",
+      "adapter": "browser_session",
+      "reason": "ambiguous name \"Paligo\" with no product context (needed one of: documentation, technical writing, technical writer, ccms…)"
+    },
+    {
+      "url": "https://www.linkedin.com/feed/update/urn:li:share:7533226647756587008/",
+      "brand_id": "paligo",
+      "adapter": "browser_session",
+      "reason": "ambiguous name \"Paligo\" with no product context (needed one of: documentation, technical writing, technical writer, ccms…)"
+    },
+    {
+      "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7532021905080360960/",
+      "brand_id": "paligo",
+      "adapter": "browser_session",
+      "reason": "ambiguous name \"Paligo\" with no product context (needed one of: documentation, technical writing, technical writer, ccms…)"
+    },
+    {
+      "url": "https://www.linkedin.com/feed/update/urn:li:share:7529105387959185408/",
+      "brand_id": "paligo",
+      "adapter": "browser_session",
+      "reason": "ambiguous name \"Paligo\" with no product context (needed one of: documentation, technical writing, technical writer, ccms…)"
+    },
+    {
+      "url": "https://www.linkedin.com/feed/update/urn:li:share:7529569426925355009/",
+      "brand_id": "paligo",
+      "adapter": "browser_session",
+      "reason": "ambiguous name \"Paligo\" with no product context (needed one of: documentation, technical writing, technical writer, ccms…)"
+    },
+    {
+      "url": "https://www.linkedin.com/feed/update/urn:li:share:7527471068035383296/",
+      "brand_id": "paligo",
+      "adapter": "browser_session",
+      "reason": "ambiguous name \"Paligo\" with no product context (needed one of: documentation, technical writing, technical writer, ccms…)"
+    },
+    {
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7527471071156023296/",
+      "brand_id": "paligo",
+      "adapter": "browser_session",
+      "reason": "ambiguous name \"Paligo\" with no product context (needed one of: documentation, technical writing, technical writer, ccms…)"
+    },
+    {
+      "url": "https://www.linkedin.com/feed/update/urn:li:share:7527068014827982848/",
+      "brand_id": "paligo",
+      "adapter": "browser_session",
+      "reason": "ambiguous name \"Paligo\" with no product context (needed one of: documentation, technical writing, technical writer, ccms…)"
+    },
+    {
+      "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7528033289065062400/",
+      "brand_id": "paligo",
+      "adapter": "browser_session",
+      "reason": "no alias in text"
+    },
+    {
+      "url": "https://www.linkedin.com/feed/update/urn:li:share:7527420346258337794/",
+      "brand_id": "paligo",
+      "adapter": "browser_session",
+      "reason": "ambiguous name \"Paligo\" with no product context (needed one of: documentation, technical writing, technical writer, ccms…)"
+    },
+    {
+      "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7528388492289241088/",
+      "brand_id": "paligo",
+      "adapter": "browser_session",
+      "reason": "ambiguous name \"Paligo\" with no product context (needed one of: documentation, technical writing, technical writer, ccms…)"
+    },
+    {
+      "url": "https://www.linkedin.com/feed/update/urn:li:share:7526803531727523841/",
+      "brand_id": "paligo",
+      "adapter": "browser_session",
+      "reason": "ambiguous name \"Paligo\" with no product context (needed one of: documentation, technical writing, technical writer, ccms…)"
+    },
+    {
+      "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7526330727546929152/",
+      "brand_id": "paligo",
+      "adapter": "browser_session",
+      "reason": "ambiguous name \"Paligo\" with no product context (needed one of: documentation, technical writing, technical writer, ccms…)"
+    },
+    {
+      "url": "https://www.linkedin.com/feed/update/urn:li:share:7526964052489695232/",
+      "brand_id": "paligo",
+      "adapter": "browser_session",
+      "reason": "ambiguous name \"Paligo\" with no product context (needed one of: documentation, technical writing, technical writer, ccms…)"
+    },
+    {
+      "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7526644054953000963/",
+      "brand_id": "paligo",
+      "adapter": "browser_session",
+      "reason": "ambiguous name \"Paligo\" with no product context (needed one of: documentation, technical writing, technical writer, ccms…)"
+    },
+    {
+      "url": "https://www.linkedin.com/feed/update/urn:li:share:7526638545697132544/",
+      "brand_id": "paligo",
+      "adapter": "browser_session",
+      "reason": "ambiguous name \"Paligo\" with no product context (needed one of: documentation, technical writing, technical writer, ccms…)"
+    },
+    {
+      "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7524145702671933442/",
+      "brand_id": "paligo",
+      "adapter": "browser_session",
+      "reason": "ambiguous name \"Paligo\" with no product context (needed one of: documentation, technical writing, technical writer, ccms…)"
+    },
+    {
+      "url": "https://www.linkedin.com/feed/update/urn:li:share:7528444049473712131/",
+      "brand_id": "paligo",
+      "adapter": "browser_session",
+      "reason": "ambiguous name \"Paligo\" with no product context (needed one of: documentation, technical writing, technical writer, ccms…)"
+    },
+    {
+      "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7524425883990790144/",
+      "brand_id": "paligo",
+      "adapter": "browser_session",
+      "reason": "ambiguous name \"Paligo\" with no product context (needed one of: documentation, technical writing, technical writer, ccms…)"
+    },
+    {
+      "url": "https://www.linkedin.com/feed/update/urn:li:share:7525566129914826753/",
+      "brand_id": "paligo",
+      "adapter": "browser_session",
+      "reason": "ambiguous name \"Paligo\" with no product context (needed one of: documentation, technical writing, technical writer, ccms…)"
+    },
+    {
+      "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7524285907621830656/",
+      "brand_id": "paligo",
+      "adapter": "browser_session",
+      "reason": "ambiguous name \"Paligo\" with no product context (needed one of: documentation, technical writing, technical writer, ccms…)"
+    },
+    {
+      "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7524763609378508801/",
+      "brand_id": "paligo",
+      "adapter": "browser_session",
+      "reason": "ambiguous name \"Paligo\" with no product context (needed one of: documentation, technical writing, technical writer, ccms…)"
+    },
+    {
+      "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7524762504737251328/",
+      "brand_id": "paligo",
+      "adapter": "browser_session",
+      "reason": "ambiguous name \"Paligo\" with no product context (needed one of: documentation, technical writing, technical writer, ccms…)"
+    },
+    {
+      "url": "https://www.linkedin.com/feed/update/urn:li:share:7524090244904882177/",
+      "brand_id": "paligo",
+      "adapter": "browser_session",
+      "reason": "ambiguous name \"Paligo\" with no product context (needed one of: documentation, technical writing, technical writer, ccms…)"
+    },
+    {
+      "url": "https://www.linkedin.com/feed/update/urn:li:share:7523746560594079746/",
+      "brand_id": "paligo",
+      "adapter": "browser_session",
+      "reason": "ambiguous name \"Paligo\" with no product context (needed one of: documentation, technical writing, technical writer, ccms…)"
+    },
+    {
+      "url": "https://www.linkedin.com/feed/update/urn:li:share:7525465112074391553/",
+      "brand_id": "paligo",
+      "adapter": "browser_session",
+      "reason": "ambiguous name \"Paligo\" with no product context (needed one of: documentation, technical writing, technical writer, ccms…)"
+    },
+    {
+      "url": "https://www.linkedin.com/feed/update/urn:li:share:7533213527042609152/",
+      "brand_id": "madcapflare",
+      "adapter": "browser_session",
+      "reason": "no alias in text"
+    },
+    {
+      "url": "https://x.com/tonychang430/status/2128218260063883428",
+      "brand_id": "mintlify",
+      "adapter": "browser_session",
+      "reason": "no alias in text"
+    },
+    {
+      "url": "https://x.com/kallasmaa/status/2128176802954965253",
+      "brand_id": "mintlify",
+      "adapter": "browser_session",
+      "reason": "no alias in text"
+    },
+    {
+      "url": "https://x.com/mintlify/status/2128172550723432952",
+      "brand_id": "mintlify",
+      "adapter": "browser_session",
+      "reason": "no alias in text"
+    },
+    {
+      "url": "https://x.com/mintlify/status/2128172535670006270",
+      "brand_id": "mintlify",
+      "adapter": "browser_session",
+      "reason": "no alias in text"
+    },
+    {
+      "url": "https://x.com/Protonnd/status/2126612478779965775",
+      "brand_id": "confluence",
+      "adapter": "browser_session",
+      "reason": "no alias in text"
+    },
+    {
+      "url": "https://x.com/eyeHorus333/status/2128029387802976669",
+      "brand_id": "knowledgeowl",
+      "adapter": "browser_session",
+      "reason": "no alias in text"
+    },
+    {
+      "url": "https://x.com/eyeHorus333/status/2126927622013907343",
+      "brand_id": "knowledgeowl",
+      "adapter": "browser_session",
+      "reason": "no alias in text"
+    },
+    {
+      "url": "https://x.com/eyeHorus333/status/2126775178612949004",
+      "brand_id": "knowledgeowl",
+      "adapter": "browser_session",
+      "reason": "no alias in text"
+    },
+    {
+      "url": "https://x.com/eyeHorus333/status/2126774256780669001",
+      "brand_id": "knowledgeowl",
+      "adapter": "browser_session",
+      "reason": "no alias in text"
+    },
+    {
+      "url": "https://x.com/eyeHorus333/status/2126774687388615055",
+      "brand_id": "knowledgeowl",
+      "adapter": "browser_session",
+      "reason": "no alias in text"
+    },
+    {
+      "url": "https://x.com/bigremotejob/status/2128203288814203023",
+      "brand_id": "helpscout",
+      "adapter": "browser_session",
+      "reason": "ambiguous name \"Help Scout\" with no product context (needed one of: helpscout, help desk, helpdesk, shared inbox…)"
+    },
+    {
+      "url": "https://x.com/eyeHorus333/status/2118200544779252221",
+      "brand_id": "knowledgeowl",
+      "adapter": "browser_session",
+      "reason": "no alias in text"
+    },
+    {
+      "url": "https://x.com/Jobspresso/status/2128223111862538417",
+      "brand_id": "helpscout",
+      "adapter": "browser_session",
+      "reason": "ambiguous name \"Help Scout\" with no product context (needed one of: helpscout, help desk, helpdesk, shared inbox…)"
+    },
+    {
+      "url": "https://x.com/eyeHorus333/status/2123745708348252174",
+      "brand_id": "knowledgeowl",
+      "adapter": "browser_session",
+      "reason": "no alias in text"
+    },
+    {
+      "url": "https://x.com/eyeHorus333/status/2120719233797779558",
+      "brand_id": "knowledgeowl",
+      "adapter": "browser_session",
+      "reason": "no alias in text"
+    },
+    {
+      "url": "https://x.com/eyeHorus333/status/2120631644822630783",
+      "brand_id": "knowledgeowl",
+      "adapter": "browser_session",
+      "reason": "no alias in text"
+    },
+    {
+      "url": "https://x.com/eyeHorus333/status/2121482803984339323",
+      "brand_id": "knowledgeowl",
+      "adapter": "browser_session",
+      "reason": "no alias in text"
+    },
+    {
+      "url": "https://x.com/eyeHorus333/status/2121088328019624007",
+      "brand_id": "knowledgeowl",
+      "adapter": "browser_session",
+      "reason": "no alias in text"
+    },
+    {
+      "url": "https://x.com/eyeHorus333/status/2121486742427730300",
+      "brand_id": "knowledgeowl",
+      "adapter": "browser_session",
+      "reason": "no alias in text"
+    },
+    {
+      "url": "https://x.com/eyeHorus333/status/2122546917590609996",
+      "brand_id": "knowledgeowl",
+      "adapter": "browser_session",
+      "reason": "no alias in text"
+    },
+    {
+      "url": "https://x.com/eyeHorus333/status/2125458923045966182",
+      "brand_id": "knowledgeowl",
+      "adapter": "browser_session",
+      "reason": "no alias in text"
+    },
+    {
+      "url": "https://x.com/bigremotejob/status/2127704547338445164",
+      "brand_id": "helpscout",
+      "adapter": "browser_session",
+      "reason": "ambiguous name \"Help Scout\" with no product context (needed one of: helpscout, help desk, helpdesk, shared inbox…)"
+    },
+    {
+      "url": "https://x.com/inclam0/status/2126664052847910940",
+      "brand_id": "helpscout",
+      "adapter": "browser_session",
+      "reason": "ambiguous name \"Help Scout\" with no product context (needed one of: helpscout, help desk, helpdesk, shared inbox…)"
+    },
+    {
+      "url": "https://x.com/iam_akash_29/status/2127662981739852270",
+      "brand_id": "helpscout",
+      "adapter": "browser_session",
+      "reason": "no alias in text"
+    },
+    {
+      "url": "https://x.com/SpaceCapital/status/2127785979989655739",
+      "brand_id": "helpscout",
+      "adapter": "browser_session",
+      "reason": "ambiguous name \"Help Scout\" with no product context (needed one of: helpscout, help desk, helpdesk, shared inbox…)"
+    },
+    {
+      "url": "https://x.com/LorraineEvanoff/status/2127207534855409947",
+      "brand_id": "helpscout",
+      "adapter": "browser_session",
+      "reason": "ambiguous name \"Help Scout\" with no product context (needed one of: helpscout, help desk, helpdesk, shared inbox…)"
+    },
+    {
+      "url": "https://x.com/SovMichael/status/2127227427269034015",
+      "brand_id": "helpscout",
+      "adapter": "browser_session",
+      "reason": "ambiguous name \"Help Scout\" with no product context (needed one of: helpscout, help desk, helpdesk, shared inbox…)"
+    },
+    {
+      "url": "https://x.com/UnknownF___/status/2127765772021928269",
+      "brand_id": "helpscout",
+      "adapter": "browser_session",
+      "reason": "no alias in text"
+    },
+    {
+      "url": "https://x.com/GoodBoy1680457/status/2127584011593855453",
+      "brand_id": "helpscout",
+      "adapter": "browser_session",
+      "reason": "ambiguous name \"Help Scout\" with no product context (needed one of: helpscout, help desk, helpdesk, shared inbox…)"
+    },
+    {
+      "url": "https://x.com/TIGER88004/status/2127248984708419791",
+      "brand_id": "helpscout",
+      "adapter": "browser_session",
+      "reason": "no alias in text"
+    },
+    {
+      "url": "https://x.com/bigremotejob/status/2127372494159913221",
+      "brand_id": "helpscout",
+      "adapter": "browser_session",
+      "reason": "ambiguous name \"Help Scout\" with no product context (needed one of: helpscout, help desk, helpdesk, shared inbox…)"
+    },
+    {
+      "url": "https://x.com/shreyasnivas/status/2127677022482866311",
+      "brand_id": "helpscout",
+      "adapter": "browser_session",
+      "reason": "no alias in text"
+    },
+    {
+      "url": "https://x.com/docrussjackson/status/2127095478181392553",
+      "brand_id": "helpscout",
+      "adapter": "browser_session",
+      "reason": "ambiguous name \"Help Scout\" with no product context (needed one of: helpscout, help desk, helpdesk, shared inbox…)"
+    },
+    {
+      "url": "https://x.com/heyrimsha/status/2127704882417455398",
+      "brand_id": "helpscout",
+      "adapter": "browser_session",
+      "reason": "ambiguous name \"Help Scout\" with no product context (needed one of: helpscout, help desk, helpdesk, shared inbox…)"
+    },
+    {
+      "url": "https://x.com/SumanMishra_/status/2127217768223432757",
+      "brand_id": "helpscout",
+      "adapter": "browser_session",
+      "reason": "no alias in text"
+    },
+    {
+      "url": "https://x.com/braddemo/status/2126515478621262100",
+      "brand_id": "helpscout",
+      "adapter": "browser_session",
+      "reason": "ambiguous name \"Help Scout\" with no product context (needed one of: helpscout, help desk, helpdesk, shared inbox…)"
+    },
+    {
+      "url": "https://x.com/savekshbh/status/2126356534435483851",
+      "brand_id": "helpscout",
+      "adapter": "browser_session",
+      "reason": "ambiguous name \"Help Scout\" with no product context (needed one of: helpscout, help desk, helpdesk, shared inbox…)"
+    },
+    {
+      "url": "https://x.com/CapXGold/status/2125980879449428166",
+      "brand_id": "helpscout",
+      "adapter": "browser_session",
+      "reason": "no alias in text"
+    },
+    {
+      "url": "https://x.com/Jobspresso/status/2126003636341973412",
+      "brand_id": "helpscout",
+      "adapter": "browser_session",
+      "reason": "ambiguous name \"Help Scout\" with no product context (needed one of: helpscout, help desk, helpdesk, shared inbox…)"
+    },
+    {
+      "url": "https://x.com/fqcurious1232/status/2124570588195008983",
+      "brand_id": "helpscout",
+      "adapter": "browser_session",
+      "reason": "no alias in text"
+    },
+    {
+      "url": "https://x.com/jleda_x/status/2125385611401965679",
+      "brand_id": "helpscout",
+      "adapter": "browser_session",
+      "reason": "ambiguous name \"Help Scout\" with no product context (needed one of: helpscout, help desk, helpdesk, shared inbox…)"
+    },
+    {
+      "url": "https://x.com/Cutie_queenA/status/2125951500761301373",
+      "brand_id": "helpscout",
+      "adapter": "browser_session",
+      "reason": "ambiguous name \"Help Scout\" with no product context (needed one of: helpscout, help desk, helpdesk, shared inbox…)"
+    },
+    {
+      "url": "https://x.com/karri_tweets/status/2126310196481831395",
+      "brand_id": "helpscout",
+      "adapter": "browser_session",
+      "reason": "ambiguous name \"Help Scout\" with no product context (needed one of: helpscout, help desk, helpdesk, shared inbox…)"
+    },
+    {
+      "url": "https://x.com/fqcurious1232/status/2124570153954521191",
+      "brand_id": "helpscout",
+      "adapter": "browser_session",
+      "reason": "no alias in text"
+    },
+    {
+      "url": "https://x.com/Jobspresso/status/2126003163303989497",
+      "brand_id": "helpscout",
+      "adapter": "browser_session",
+      "reason": "ambiguous name \"Help Scout\" with no product context (needed one of: helpscout, help desk, helpdesk, shared inbox…)"
+    },
+    {
+      "url": "https://x.com/fikayofamakinwa/status/2126400528708198765",
+      "brand_id": "helpscout",
+      "adapter": "browser_session",
+      "reason": "no alias in text"
+    },
+    {
+      "url": "https://x.com/JCJINKEY/status/2118741778350162050",
+      "brand_id": "helpscout",
+      "adapter": "browser_session",
+      "reason": "ambiguous name \"Help Scout\" with no product context (needed one of: helpscout, help desk, helpdesk, shared inbox…)"
+    },
+    {
+      "url": "https://x.com/fqcurious1232/status/2124569989575585963",
+      "brand_id": "helpscout",
+      "adapter": "browser_session",
+      "reason": "no alias in text"
+    },
+    {
+      "url": "https://x.com/fqcurious1232/status/2124569006023794770",
+      "brand_id": "helpscout",
+      "adapter": "browser_session",
+      "reason": "ambiguous name \"Help Scout\" with no product context (needed one of: helpscout, help desk, helpdesk, shared inbox…)"
+    },
+    {
+      "url": "https://x.com/NateWILL570/status/2118014889222402165",
+      "brand_id": "helpscout",
+      "adapter": "browser_session",
+      "reason": "ambiguous name \"Help Scout\" with no product context (needed one of: helpscout, help desk, helpdesk, shared inbox…)"
+    },
+    {
+      "url": "https://x.com/Bhaveshlivelife/status/2118074585736519918",
+      "brand_id": "helpscout",
+      "adapter": "browser_session",
+      "reason": "ambiguous name \"Help Scout\" with no product context (needed one of: helpscout, help desk, helpdesk, shared inbox…)"
+    },
+    {
+      "url": "https://x.com/xansilog/status/2125950876926058957",
+      "brand_id": "paligo",
+      "adapter": "browser_session",
+      "reason": "ambiguous name \"Paligo\" with no product context (needed one of: documentation, technical writing, technical writer, ccms…)"
+    },
+    {
+      "url": "https://x.com/audiumcp/status/2127665438943559791",
+      "brand_id": "paligo",
+      "adapter": "browser_session",
+      "reason": "ambiguous name \"Paligo\" with no product context (needed one of: documentation, technical writing, technical writer, ccms…)"
+    },
+    {
+      "url": "https://x.com/CuriousJesicca/status/2128163479689527438",
+      "brand_id": "paligo",
+      "adapter": "browser_session",
+      "reason": "no alias in text"
+    },
+    {
+      "url": "https://x.com/twishya_/status/2126309660252913811",
+      "brand_id": "paligo",
+      "adapter": "browser_session",
+      "reason": "ambiguous name \"Paligo\" with no product context (needed one of: documentation, technical writing, technical writer, ccms…)"
+    },
+    {
+      "url": "https://x.com/manyak1241052/status/2128105829090144611",
+      "brand_id": "paligo",
+      "adapter": "browser_session",
+      "reason": "ambiguous name \"Paligo\" with no product context (needed one of: documentation, technical writing, technical writer, ccms…)"
+    },
+    {
+      "url": "https://x.com/bkenashly/status/2128081174665007605",
+      "brand_id": "paligo",
+      "adapter": "browser_session",
+      "reason": "ambiguous name \"Paligo\" with no product context (needed one of: documentation, technical writing, technical writer, ccms…)"
+    },
+    {
+      "url": "https://x.com/FelyMones/status/2127645337909408032",
+      "brand_id": "paligo",
+      "adapter": "browser_session",
+      "reason": "no alias in text"
+    },
+    {
+      "url": "https://x.com/heeliosphere/status/2127017390320075032",
+      "brand_id": "paligo",
+      "adapter": "browser_session",
+      "reason": "ambiguous name \"Paligo\" with no product context (needed one of: documentation, technical writing, technical writer, ccms…)"
+    },
+    {
+      "url": "https://x.com/jeongwoovky3/status/2126336675857272862",
+      "brand_id": "paligo",
+      "adapter": "browser_session",
+      "reason": "ambiguous name \"Paligo\" with no product context (needed one of: documentation, technical writing, technical writer, ccms…)"
+    },
+    {
+      "url": "https://x.com/uRshaiiiigHoUrL/status/2125971061942706268",
+      "brand_id": "paligo",
+      "adapter": "browser_session",
+      "reason": "no alias in text"
+    },
+    {
+      "url": "https://x.com/CristyMToledo4/status/2127378044331729140",
+      "brand_id": "paligo",
+      "adapter": "browser_session",
+      "reason": "ambiguous name \"Paligo\" with no product context (needed one of: documentation, technical writing, technical writer, ccms…)"
+    },
+    {
+      "url": "https://x.com/ShinReiK07/status/2126006729435713838",
+      "brand_id": "paligo",
+      "adapter": "browser_session",
+      "reason": "ambiguous name \"Paligo\" with no product context (needed one of: documentation, technical writing, technical writer, ccms…)"
+    },
+    {
+      "url": "https://x.com/yy0pip/status/2127422387411202087",
+      "brand_id": "paligo",
+      "adapter": "browser_session",
+      "reason": "ambiguous name \"Paligo\" with no product context (needed one of: documentation, technical writing, technical writer, ccms…)"
+    },
+    {
+      "url": "https://x.com/skyswishes/status/2127722586411028874",
+      "brand_id": "paligo",
+      "adapter": "browser_session",
+      "reason": "ambiguous name \"Paligo\" with no product context (needed one of: documentation, technical writing, technical writer, ccms…)"
+    },
+    {
+      "url": "https://x.com/nanyantokki/status/2127746084336480765",
+      "brand_id": "paligo",
+      "adapter": "browser_session",
+      "reason": "no alias in text"
+    },
+    {
+      "url": "https://x.com/Nict000/status/2127173088387432530",
+      "brand_id": "paligo",
+      "adapter": "browser_session",
+      "reason": "no alias in text"
+    },
+    {
+      "url": "https://x.com/MzRhyme/status/2120781925757694088",
+      "brand_id": "paligo",
+      "adapter": "browser_session",
+      "reason": "ambiguous name \"Paligo\" with no product context (needed one of: documentation, technical writing, technical writer, ccms…)"
+    },
+    {
+      "url": "https://x.com/heath_cruz26022/status/2120830985990541763",
+      "brand_id": "paligo",
+      "adapter": "browser_session",
+      "reason": "ambiguous name \"Paligo\" with no product context (needed one of: documentation, technical writing, technical writer, ccms…)"
+    },
+    {
+      "url": "https://x.com/aster_riisks/status/2122866447810724039",
+      "brand_id": "paligo",
+      "adapter": "browser_session",
+      "reason": "ambiguous name \"Paligo\" with no product context (needed one of: documentation, technical writing, technical writer, ccms…)"
+    },
+    {
+      "url": "https://x.com/iamvincent232/status/2122183584538865725",
+      "brand_id": "paligo",
+      "adapter": "browser_session",
+      "reason": "no alias in text"
+    },
+    {
+      "url": "https://x.com/kiomilio/status/2121886621956194333",
+      "brand_id": "paligo",
+      "adapter": "browser_session",
+      "reason": "ambiguous name \"Paligo\" with no product context (needed one of: documentation, technical writing, technical writer, ccms…)"
+    },
+    {
+      "url": "https://x.com/ArEySMR/status/2118277641966874726",
+      "brand_id": "paligo",
+      "adapter": "browser_session",
+      "reason": "ambiguous name \"Paligo\" with no product context (needed one of: documentation, technical writing, technical writer, ccms…)"
+    },
+    {
+      "url": "https://x.com/javimosch/status/2128218692555321496",
+      "brand_id": "mintlify",
+      "adapter": "browser_session",
+      "reason": "no alias in text"
+    },
+    {
+      "url": "https://x.com/mintlify/status/2128172509329858588",
+      "brand_id": "mintlify",
+      "adapter": "browser_session",
+      "reason": "no alias in text"
+    },
+    {
+      "url": "https://x.com/mintlify/status/2128172468116611475",
+      "brand_id": "mintlify",
+      "adapter": "browser_session",
+      "reason": "no alias in text"
+    },
+    {
+      "url": "https://x.com/kkkeric_ai/status/2120735815760552417",
+      "brand_id": "document360",
+      "adapter": "browser_session",
+      "reason": "no alias in text"
+    },
+    {
+      "url": "https://x.com/mintlify/status/2128172487406207293",
+      "brand_id": "mintlify",
+      "adapter": "browser_session",
+      "reason": "no alias in text"
+    },
+    {
+      "url": "https://x.com/FarbodMemarian_/status/2123638478139515381",
+      "brand_id": "mintlify",
+      "adapter": "browser_session",
+      "reason": "no alias in text"
+    },
+    {
+      "url": "https://docs.helpscout.com/article/1598-connect-linear-with-help-scout-to-link-conversations-and-issues",
+      "brand_id": "helpscout",
+      "adapter": "browser_session",
+      "reason": "ambiguous name \"Help Scout\" with no product context (needed one of: helpscout, help desk, helpdesk, shared inbox…)"
+    },
+    {
+      "url": "https://seedtable.com/companies/paligo",
+      "brand_id": "paligo",
+      "adapter": "browser_session",
+      "reason": "ambiguous name \"Paligo\" with no product context (needed one of: documentation, technical writing, technical writer, ccms…)"
+    },
+    {
+      "url": "https://yespress.io/stonly-paligo-cost-walking-away",
+      "brand_id": "paligo",
+      "adapter": "browser_session",
+      "reason": "ambiguous name \"Paligo\" with no product context (needed one of: documentation, technical writing, technical writer, ccms…)"
+    },
+    {
+      "url": "https://docs.helpscout.com/article/1740-whats-new-with-company-management",
+      "brand_id": "helpscout",
+      "adapter": "browser_session",
+      "reason": "no alias in text"
+    },
+    {
+      "url": "https://www.linkedin.com/posts/paligo_enterpriseai-aigovernance-context-activity-7531017982316314624-72KD",
+      "brand_id": "paligo",
+      "adapter": "browser_session",
+      "reason": "ambiguous name \"Paligo\" with no product context (needed one of: documentation, technical writing, technical writer, ccms…)"
+    },
+    {
+      "url": "https://www.facebook.com/FreshworksInc/posts/break-down-channel-silos-bring-conversations-insights-and-ai-into-into-the-fresh/1819134040215676",
+      "brand_id": "freshdesk",
+      "adapter": "browser_session",
+      "reason": "ambiguous name \"Freshdesk\" with no product context (needed one of: knowledge base, help center, help centre, documentation…)"
+    },
+    {
+      "url": "https://www.youtube.com/watch",
+      "brand_id": "freshdesk",
+      "adapter": "browser_session",
+      "reason": "ambiguous name \"Freshdesk\" with no product context (needed one of: knowledge base, help center, help centre, documentation…)"
+    },
+    {
+      "url": "https://www.instagram.com/reel/Dgf_HMxNPSP",
+      "brand_id": "helpscout",
+      "adapter": "browser_session",
+      "reason": "ambiguous name \"Help Scout\" with no product context (needed one of: helpscout, help desk, helpdesk, shared inbox…)"
+    },
+    {
+      "url": "https://www.instagram.com/p/DgcgTY0DGj1",
+      "brand_id": "helpscout",
+      "adapter": "browser_session",
+      "reason": "ambiguous name \"Help Scout\" with no product context (needed one of: helpscout, help desk, helpdesk, shared inbox…)"
+    },
+    {
+      "url": "https://www.instagram.com/p/DfXEBgul7gm",
+      "brand_id": "helpscout",
+      "adapter": "browser_session",
+      "reason": "ambiguous name \"Help Scout\" with no product context (needed one of: helpscout, help desk, helpdesk, shared inbox…)"
+    },
+    {
+      "url": "https://www.facebook.com/eazybi/posts/help-scout-support-analytics-are-now-available-in-eazybi-take-a-look-at-the-shor/1796169272009385",
+      "brand_id": "helpscout",
+      "adapter": "browser_session",
+      "reason": "ambiguous name \"Help Scout\" with no product context (needed one of: helpscout, help desk, helpdesk, shared inbox…)"
+    },
+    {
+      "url": "https://finance.yahoo.com/technology/ai/articles/ai-errors-hitting-business-finances-103000436.html",
+      "brand_id": "paligo",
+      "adapter": "browser_session",
+      "reason": "ambiguous name \"Paligo\" with no product context (needed one of: documentation, technical writing, technical writer, ccms…)"
+    },
+    {
+      "url": "https://www.facebook.com/gopomelothailand/posts/cut-tool-sprawl-cut-costs-%EF%B8%8Fmany-it-leaders-are-consolidating-service-tools-acros/1685134326958195",
+      "brand_id": "zendesk",
+      "adapter": "browser_session",
+      "reason": "ambiguous name \"Zendesk\" with no product context (needed one of: knowledge base, help center, help centre, documentation…)"
+    },
+    {
+      "url": "https://www.instagram.com/p/DffFQCWjppT",
+      "brand_id": "zendesk",
+      "adapter": "browser_session",
+      "reason": "ambiguous name \"Zendesk\" with no product context (needed one of: knowledge base, help center, help centre, documentation…)"
+    },
+    {
+      "url": "https://www.instagram.com/p/DfiWiIOSO2S",
+      "brand_id": "helpscout",
+      "adapter": "browser_session",
+      "reason": "ambiguous name \"Help Scout\" with no product context (needed one of: helpscout, help desk, helpdesk, shared inbox…)"
+    },
+    {
+      "url": "https://www.facebook.com/signalzen/posts/is-your-teams-knowledge-stored-somewhereor-ready-to-help-answer-customer-questio/1834680761995014",
+      "brand_id": "zendesk",
+      "adapter": "browser_session",
+      "reason": "ambiguous name \"Zendesk\" with no product context (needed one of: knowledge base, help center, help centre, documentation…)"
+    },
+    {
+      "url": "https://www.facebook.com/p/Paligo-John-61596297669630",
+      "brand_id": "paligo",
+      "adapter": "browser_session",
+      "reason": "ambiguous name \"Paligo\" with no product context (needed one of: documentation, technical writing, technical writer, ccms…)"
+    },
+    {
+      "url": "https://www.facebook.com/[BLOCKED: JWT token]",
+      "brand_id": "paligo",
+      "adapter": "browser_session",
+      "reason": "ambiguous name \"Paligo\" with no product context (needed one of: documentation, technical writing, technical writer, ccms…)"
+    },
+    {
+      "url": "https://www.instagram.com/p/DgOLb-GjTH8",
+      "brand_id": "paligo",
+      "adapter": "browser_session",
+      "reason": "ambiguous name \"Paligo\" with no product context (needed one of: documentation, technical writing, technical writer, ccms…)"
+    },
+    {
+      "url": "https://www.instagram.com/p/DgKFoBko56m",
+      "brand_id": "paligo",
+      "adapter": "browser_session",
+      "reason": "ambiguous name \"Paligo\" with no product context (needed one of: documentation, technical writing, technical writer, ccms…)"
+    },
+    {
+      "url": "https://www.instagram.com/p/DfzE9ftlag8",
+      "brand_id": "paligo",
+      "adapter": "browser_session",
+      "reason": "ambiguous name \"Paligo\" with no product context (needed one of: documentation, technical writing, technical writer, ccms…)"
+    },
+    {
+      "url": "https://www.instagram.com/p/DgRMZ2mDmPi",
+      "brand_id": "paligo",
+      "adapter": "browser_session",
+      "reason": "ambiguous name \"Paligo\" with no product context (needed one of: documentation, technical writing, technical writer, ccms…)"
+    },
+    {
+      "url": "https://www.instagram.com/p/Df8UiJooZuk",
+      "brand_id": "paligo",
+      "adapter": "browser_session",
+      "reason": "ambiguous name \"Paligo\" with no product context (needed one of: documentation, technical writing, technical writer, ccms…)"
+    },
+    {
+      "url": "https://www.facebook.com/charity.nwachendu/posts/my-digital-witch-learning-journey-freshdesk-another-day-another-digital-skill-ad/29583719737911237",
+      "brand_id": "freshdesk",
+      "adapter": "browser_session",
+      "reason": "ambiguous name \"Freshdesk\" with no product context (needed one of: knowledge base, help center, help centre, documentation…)"
+    },
+    {
+      "url": "https://www.facebook.com/[BLOCKED: JWT token]/posts/among-all-the-crm-tools-weve-been-taught-so-far-in-digital-witch-support-team-fr/1684719330027712",
+      "brand_id": "freshdesk",
+      "adapter": "browser_session",
+      "reason": "ambiguous name \"Freshdesk\" with no product context (needed one of: knowledge base, help center, help centre, documentation…)"
+    },
+    {
+      "url": "https://www.facebook.com/[BLOCKED: JWT token]/posts/day-4-of-my-learning-experience-at-digital-witch-support-team-we-were-introduced/1697967941842680",
+      "brand_id": "freshdesk",
+      "adapter": "browser_session",
+      "reason": "ambiguous name \"Freshdesk\" with no product context (needed one of: knowledge base, help center, help centre, documentation…)"
+    },
+    {
+      "url": "https://www.instagram.com/reel/DfqTPSrs-Hh",
+      "brand_id": "freshdesk",
+      "adapter": "browser_session",
+      "reason": "ambiguous name \"Freshdesk\" with no product context (needed one of: knowledge base, help center, help centre, documentation…)"
+    },
+    {
+      "url": "https://www.facebook.com/[BLOCKED: JWT token]/posts/hello-people-its-my-day-14-with-digital-witch-support-team-and-im-here-again-to/1689133599586285",
+      "brand_id": "freshdesk",
+      "adapter": "browser_session",
+      "reason": "ambiguous name \"Freshdesk\" with no product context (needed one of: knowledge base, help center, help centre, documentation…)"
+    },
+    {
+      "url": "https://www.facebook.com/[BLOCKED: JWT token]/posts/i-have-used-freshdesk-for-a-long-time-and-i-still-found-something-new-while-work/2231786101549018",
+      "brand_id": "freshdesk",
+      "adapter": "browser_session",
+      "reason": "ambiguous name \"Freshdesk\" with no product context (needed one of: knowledge base, help center, help centre, documentation…)"
+    },
+    {
+      "url": "https://www.instagram.com/p/DgH62PlCFEW",
+      "brand_id": "paligo",
+      "adapter": "browser_session",
+      "reason": "ambiguous name \"Paligo\" with no product context (needed one of: documentation, technical writing, technical writer, ccms…)"
+    },
+    {
+      "url": "https://www.instagram.com/p/DgAewMMIC0z",
+      "brand_id": "freshdesk",
+      "adapter": "browser_session",
+      "reason": "ambiguous name \"Freshdesk\" with no product context (needed one of: knowledge base, help center, help centre, documentation…)"
+    },
+    {
+      "url": "https://www.facebook.com/photo.php",
+      "brand_id": "freshdesk",
+      "adapter": "browser_session",
+      "reason": "ambiguous name \"Freshdesk\" with no product context (needed one of: knowledge base, help center, help centre, documentation…)"
+    },
+    {
+      "url": "https://x.com/itsnoahd/status/2128708552055283734",
+      "brand_id": "mintlify",
+      "adapter": "browser_session",
+      "reason": "no alias in text"
+    },
+    {
+      "url": "https://x.com/RuhanPonnada/status/2128564681849881039",
+      "brand_id": "mintlify",
+      "adapter": "browser_session",
+      "reason": "no alias in text"
+    },
+    {
+      "url": "https://x.com/nicholasdbrady/status/2128696759266529329",
+      "brand_id": "mintlify",
+      "adapter": "browser_session",
+      "reason": "no alias in text"
+    },
+    {
+      "url": "https://x.com/handotdev/status/2128707056739942732",
+      "brand_id": "mintlify",
+      "adapter": "browser_session",
+      "reason": "no alias in text"
+    },
+    {
+      "url": "https://x.com/askar1/status/2128706497958019373",
+      "brand_id": "mintlify",
+      "adapter": "browser_session",
+      "reason": "no alias in text"
+    },
+    {
+      "url": "https://x.com/GitBookIO/status/2126240194974060773",
+      "brand_id": "gitbook",
+      "adapter": "browser_session",
+      "reason": "no alias in text"
+    },
+    {
+      "url": "https://x.com/bibiInvests/status/2124840819693928802",
+      "brand_id": "confluence",
+      "adapter": "browser_session",
+      "reason": "no alias in text"
+    },
+    {
+      "url": "https://x.com/eyeHorus333/status/2128494693633978389",
+      "brand_id": "knowledgeowl",
+      "adapter": "browser_session",
+      "reason": "no alias in text"
+    },
+    {
+      "url": "https://x.com/DawsonDellz/status/2128625393674408068",
+      "brand_id": "helpscout",
+      "adapter": "browser_session",
+      "reason": "ambiguous name \"Help Scout\" with no product context (needed one of: helpscout, help desk, helpdesk, shared inbox…)"
+    },
+    {
+      "url": "https://x.com/shu93608/status/2127789242428612872",
+      "brand_id": "helpscout",
+      "adapter": "browser_session",
+      "reason": "ambiguous name \"Help Scout\" with no product context (needed one of: helpscout, help desk, helpdesk, shared inbox…)"
+    },
+    {
+      "url": "https://x.com/georgina_hawley/status/2128174442169721138",
+      "brand_id": "helpscout",
+      "adapter": "browser_session",
+      "reason": "ambiguous name \"Help Scout\" with no product context (needed one of: helpscout, help desk, helpdesk, shared inbox…)"
+    },
+    {
+      "url": "https://x.com/gator_enjoyer14/status/2123597998005395613",
+      "brand_id": "helpscout",
+      "adapter": "browser_session",
+      "reason": "ambiguous name \"Help Scout\" with no product context (needed one of: helpscout, help desk, helpdesk, shared inbox…)"
+    },
+    {
+      "url": "https://x.com/vibewth_me_here/status/2123463419449979335",
+      "brand_id": "helpscout",
+      "adapter": "browser_session",
+      "reason": "ambiguous name \"Help Scout\" with no product context (needed one of: helpscout, help desk, helpdesk, shared inbox…)"
+    },
+    {
+      "url": "https://x.com/TaiyabaSiddiqui/status/2123210396383465494",
+      "brand_id": "helpscout",
+      "adapter": "browser_session",
+      "reason": "ambiguous name \"Help Scout\" with no product context (needed one of: helpscout, help desk, helpdesk, shared inbox…)"
+    },
+    {
+      "url": "https://x.com/Odysseusdfk/status/2124685055767539924",
+      "brand_id": "helpscout",
+      "adapter": "browser_session",
+      "reason": "no alias in text"
+    },
+    {
+      "url": "https://x.com/forcevrrk/status/2128176656573669396",
+      "brand_id": "helpscout",
+      "adapter": "browser_session",
+      "reason": "ambiguous name \"Help Scout\" with no product context (needed one of: helpscout, help desk, helpdesk, shared inbox…)"
+    },
+    {
+      "url": "https://x.com/rizaardiyanto/status/2127790766810615862",
+      "brand_id": "helpscout",
+      "adapter": "browser_session",
+      "reason": "ambiguous name \"Help Scout\" with no product context (needed one of: helpscout, help desk, helpdesk, shared inbox…)"
+    },
+    {
+      "url": "https://x.com/manjunath_virat/status/2124898754285433243",
+      "brand_id": "helpscout",
+      "adapter": "browser_session",
+      "reason": "ambiguous name \"Help Scout\" with no product context (needed one of: helpscout, help desk, helpdesk, shared inbox…)"
+    },
+    {
+      "url": "https://x.com/MeHarshit01/status/2124532902633541734",
+      "brand_id": "helpscout",
+      "adapter": "browser_session",
+      "reason": "ambiguous name \"Help Scout\" with no product context (needed one of: helpscout, help desk, helpdesk, shared inbox…)"
+    },
+    {
+      "url": "https://x.com/MoinSayiid/status/2128524798833852540",
+      "brand_id": "helpscout",
+      "adapter": "browser_session",
+      "reason": "no alias in text"
+    },
+    {
+      "url": "https://x.com/aayushshah216/status/2120976353109684284",
+      "brand_id": "helpscout",
+      "adapter": "browser_session",
+      "reason": "no alias in text"
+    },
+    {
+      "url": "https://x.com/Jobspresso/status/2121997351741243412",
+      "brand_id": "helpscout",
+      "adapter": "browser_session",
+      "reason": "ambiguous name \"Help Scout\" with no product context (needed one of: helpscout, help desk, helpdesk, shared inbox…)"
+    },
+    {
+      "url": "https://x.com/ZeynabDay/status/2121998479790928139",
+      "brand_id": "helpscout",
+      "adapter": "browser_session",
+      "reason": "no alias in text"
+    },
+    {
+      "url": "https://x.com/scoutopzaxp/status/2122717115237233127",
+      "brand_id": "helpscout",
+      "adapter": "browser_session",
+      "reason": "no alias in text"
+    },
+    {
+      "url": "https://x.com/forcevrrk/status/2121839426166997060",
+      "brand_id": "helpscout",
+      "adapter": "browser_session",
+      "reason": "no alias in text"
+    },
+    {
+      "url": "https://x.com/official_cumi/status/2122767682575695997",
+      "brand_id": "helpscout",
+      "adapter": "browser_session",
+      "reason": "ambiguous name \"Help Scout\" with no product context (needed one of: helpscout, help desk, helpdesk, shared inbox…)"
+    },
+    {
+      "url": "https://x.com/kudata286/status/2122410141018706247",
+      "brand_id": "helpscout",
+      "adapter": "browser_session",
+      "reason": "ambiguous name \"Help Scout\" with no product context (needed one of: helpscout, help desk, helpdesk, shared inbox…)"
+    },
+    {
+      "url": "https://x.com/Zubi41763540335/status/2121005166031937809",
+      "brand_id": "helpscout",
+      "adapter": "browser_session",
+      "reason": "ambiguous name \"Help Scout\" with no product context (needed one of: helpscout, help desk, helpdesk, shared inbox…)"
+    },
+    {
+      "url": "https://x.com/ScOut_fc__/status/2121644014172832061",
+      "brand_id": "helpscout",
+      "adapter": "browser_session",
+      "reason": "ambiguous name \"Help Scout\" with no product context (needed one of: helpscout, help desk, helpdesk, shared inbox…)"
+    },
+    {
+      "url": "https://x.com/r00k/status/2121225746169430437",
+      "brand_id": "helpscout",
+      "adapter": "browser_session",
+      "reason": "no alias in text"
+    },
+    {
+      "url": "https://x.com/kkkeric_ai/status/2120735815760552417",
+      "brand_id": "helpscout",
+      "adapter": "browser_session",
+      "reason": "ambiguous name \"Help Scout\" with no product context (needed one of: helpscout, help desk, helpdesk, shared inbox…)"
+    },
+    {
+      "url": "https://x.com/aayushshah216/status/2120975551989170262",
+      "brand_id": "helpscout",
+      "adapter": "browser_session",
+      "reason": "ambiguous name \"Help Scout\" with no product context (needed one of: helpscout, help desk, helpdesk, shared inbox…)"
+    },
+    {
+      "url": "https://x.com/Piyushqd7q/status/2120802062321746256",
+      "brand_id": "helpscout",
+      "adapter": "browser_session",
+      "reason": "ambiguous name \"Help Scout\" with no product context (needed one of: helpscout, help desk, helpdesk, shared inbox…)"
+    },
+    {
+      "url": "https://x.com/Chioma__Amadi/status/2121145026243690518",
+      "brand_id": "helpscout",
+      "adapter": "browser_session",
+      "reason": "no alias in text"
+    },
+    {
+      "url": "https://x.com/jihcez/status/2128728499569770738",
+      "brand_id": "paligo",
+      "adapter": "browser_session",
+      "reason": "ambiguous name \"Paligo\" with no product context (needed one of: documentation, technical writing, technical writer, ccms…)"
+    },
+    {
+      "url": "https://x.com/jnextd0or/status/2126914585081081927",
+      "brand_id": "paligo",
+      "adapter": "browser_session",
+      "reason": "ambiguous name \"Paligo\" with no product context (needed one of: documentation, technical writing, technical writer, ccms…)"
+    },
+    {
+      "url": "https://x.com/exoerissi/status/2126495814252110024",
+      "brand_id": "paligo",
+      "adapter": "browser_session",
+      "reason": "no alias in text"
+    },
+    {
+      "url": "https://x.com/UseChatflow/status/2119880074094854620",
+      "brand_id": "helpscout",
+      "adapter": "browser_session",
+      "reason": "ambiguous name \"Help Scout\" with no product context (needed one of: helpscout, help desk, helpdesk, shared inbox…)"
+    },
+    {
+      "url": "https://x.com/UseChatflow/status/2118794687678959791",
+      "brand_id": "helpscout",
+      "adapter": "browser_session",
+      "reason": "ambiguous name \"Help Scout\" with no product context (needed one of: helpscout, help desk, helpdesk, shared inbox…)"
+    },
+    {
+      "url": "https://x.com/pdqminh1/status/2120268222654292366",
+      "brand_id": "helpscout",
+      "adapter": "browser_session",
+      "reason": "ambiguous name \"Help Scout\" with no product context (needed one of: helpscout, help desk, helpdesk, shared inbox…)"
+    },
+    {
+      "url": "https://x.com/lexine_xoxo/status/2126550868938179014",
+      "brand_id": "paligo",
+      "adapter": "browser_session",
+      "reason": "ambiguous name \"Paligo\" with no product context (needed one of: documentation, technical writing, technical writer, ccms…)"
+    },
+    {
+      "url": "https://x.com/psatra25/status/2118757181034307802",
+      "brand_id": "helpscout",
+      "adapter": "browser_session",
+      "reason": "ambiguous name \"Help Scout\" with no product context (needed one of: helpscout, help desk, helpdesk, shared inbox…)"
+    },
+    {
+      "url": "https://x.com/henneytotga/status/2128643386592923685",
+      "brand_id": "paligo",
+      "adapter": "browser_session",
+      "reason": "ambiguous name \"Paligo\" with no product context (needed one of: documentation, technical writing, technical writer, ccms…)"
+    }
+  ],
+  "rejection_total": 331
 }

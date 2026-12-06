@@ -53,6 +53,39 @@
       "status": "ok",
       "updated_at": "2026-12-03T12:31:05.841Z",
       "finished_at": "2026-12-03T12:31:05.843Z"
+    },
+    {
+      "date": "2026-12-06",
+      "started_at": "2026-12-06T15:25:35.712Z",
+      "steps": [
+        {
+          "name": "apply_sentiment",
+          "ok": true,
+          "at": "2026-12-06T15:25:36.446Z",
+          "detail": "Applied 1013 classification(s)"
+        },
+        {
+          "name": "build_data",
+          "ok": true,
+          "at": "2026-12-06T15:25:39.195Z",
+          "detail": "data/ rebuilt"
+        },
+        {
+          "name": "daily_analysis",
+          "ok": true,
+          "at": "2026-12-06T15:25:39.537Z",
+          "detail": "✓ data/daily-latest.json, data/daily/2026-12-06.{json,md}"
+        },
+        {
+          "name": "final_status_marker",
+          "ok": true,
+          "at": "2026-12-06T15:25:39.539Z",
+          "detail": "push attempt 1",
+          "skipped": true
+        }
+      ],
+      "status": "ok",
+      "updated_at": "2026-12-06T15:25:39.539Z"
     }
   ]
 }
