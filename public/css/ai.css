@@ -443,3 +443,8 @@ tr.gaprow td { background: color-mix(in srgb, var(--warn) 5%, transparent); }
   .aiq-go { width: 100%; }
   .aim-v { font-size: 18px; }
 }
+
+/* Freshness line under the live sweep, and the chip on records shown before they are saved. */
+.refresher .refresh-txt .refresh-fresh { display: block; margin-top: 6px; }
+.refresher .refresh-txt .refresh-fresh b { display: inline; font-size: inherit; margin: 0; }
+.chip.live { background: rgba(59,130,246,.12); color: #2563eb; margin-right: 4px; }

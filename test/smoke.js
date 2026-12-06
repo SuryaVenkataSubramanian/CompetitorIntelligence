@@ -1325,6 +1325,51 @@ setTimeout(async () => {
   const missing = [...used].filter(c => !defined.has(c) && !c.endsWith("-"));
   t("every static class the app renders is defined in CSS", missing.length === 0, missing.join(", ") || "none");
 
-  console.log(`\n${fail ? `${fail} FAILED, ` : ""}${pass} passed\n`);
-  process.exit(fail ? 1 : 0);
+  /* ------------------------------------------- 4. LIVE REFRESH (Refresh → latest data) */
+  section("Live refresh keeps the screen current");
+  {
+    const src = fs.readFileSync(P("public", "js", "app.js"), "utf8").replace(/\r\n/g, "\n");
+    const a = src.indexOf("/* ------------------------------------------------ keeping the view current");
+    const b = src.indexOf("/**\n * Live refresh for the Mentions feed.");
+    t("the live-refresh block is present", a >= 0 && b > a);
+    const ctx = {
+      DATA: null, STATE: { brand: "gitbook", range: 7, channels: [], view: "mentions" }, URL,
+      window: { scrollY: 0, scrollTo() {} }, document: { activeElement: null, querySelectorAll: () => [] },
+      $: () => null, render() {}, renderFoot() {}, fmtDateTime: x => x, Date,
+      setInterval: f => { ctx.__tick = f; return 1; }, clearInterval: () => { ctx.__tick = null; },
+      fetch: async u => ctx.__resp(u),
+    };
+    vm.createContext(ctx);
+    vm.runInContext(src.slice(a, b) + "\nthis.api={canonUrl,mergeLive,reloadIfNewer,watchForNewBuild,setLiveNote,get LIVE(){return LIVE},set LIVE(v){LIVE=v},mentionKey,get NOTE(){return NOTES.get(`${STATE.brand}|${STATE.range}|`)},WATCH};", ctx);
+    const A = ctx.api;
+    const { canonicalUrl } = require(P("collectors", "lib", "verify.js"));
+    const samples = ["https://a.com/p/?utm_source=x&id=2#top", "https://a.com/p?ref=hn&si=1", "https://www.linkedin.com/feed/update/urn:li:activity:1/", "not a url", ""];
+    let stored = []; try { stored = Object.values(JSON.parse(fs.readFileSync(P("data", "brands.json"), "utf8"))).flatMap(x => (x.mentions || []).slice(0, 200).map(m => m.url)); } catch (_) {}
+    const diff = samples.concat(stored).filter(u => A.canonUrl(u) !== canonicalUrl(u));
+    t("client canonUrl matches the store's canonicalUrl", diff.length === 0, `${samples.length + stored.length} URLs${diff.length ? "; differs: " + diff.slice(0, 3).join(" ") : ""}`);
+
+    ctx.DATA = { meta: { built_at: "b1" }, brands: { document360: { mentions: [{ brand: "document360", url: "https://x.com/a" }] }, gitbook: { mentions: [{ brand: "gitbook", url: "https://y.com/p/" }] } } };
+    A.LIVE = [{ brand: "gitbook", url: "https://x.com/a", live_unsaved: true }, { brand: "gitbook", url: "https://y.com/p?utm_source=z", live_unsaved: true }];
+    A.mergeLive();
+    t("a live row shares a URL with another brand's stored row and is still shown", ctx.DATA.brands.gitbook.mentions.some(m => m.url === "https://x.com/a"));
+    t("a live row that the build already has (spelled differently) is not shown twice", ctx.DATA.brands.gitbook.mentions.length === 2 && A.LIVE.length === 1);
+
+    let pending = (async () => {
+      const keys = new Set(A.LIVE.map(A.mentionKey));
+      A.setLiveNote("sweep done", "ok", undefined, keys);
+      A.watchForNewBuild(undefined, keys);
+      ctx.__resp = async u => u === "/api/version" ? { ok: true, json: async () => ({ built_at: "b2" }) }
+        : { ok: true, json: async () => ({ meta: { built_at: "b2" }, brands: { document360: { mentions: [] }, gitbook: { mentions: [{ brand: "gitbook", url: "https://x.com/a" }] } } }) };
+      await A.reloadIfNewer({ background: true });
+      t("a focus reload that brings the live rows in ends the watch with a success note", A.WATCH.timer === null && A.LIVE.length === 0 && /Latest data loaded/.test(A.NOTE.text));
+      ctx.__resp = async () => ({ ok: false, json: async () => { throw new Error("html"); } });
+      t("a signed-out version check is a quiet no-op", (await A.reloadIfNewer({ background: true })) === false);
+    })();
+    global.__liveRefreshPending = pending;
+  }
+
+  Promise.resolve(global.__liveRefreshPending).then(() => {
+    console.log(`\n${fail ? `${fail} FAILED, ` : ""}${pass} passed\n`);
+    process.exit(fail ? 1 : 0);
+  });
 }, 400);

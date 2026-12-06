@@ -309,6 +309,19 @@ async function handleRequest(req, res) {
     try { return json(res, 200, buildData()); }
     catch (e) { return json(res, 500, { error: String(e) }); }
   }
+  /* Which build of the data this deployment is serving — a few bytes, so an
+   * open dashboard can poll it after a sweep and reload the moment a newer
+   * build (the runner's commit -> redeploy, or the daily browser sweep's
+   * publish) goes live, instead of re-downloading /api/data every 30 s. */
+  if (url === "/api/version") {
+    const meta = readData("meta.json", null) || {};
+    const daily = readData("daily-latest.json", null) || {};
+    return json(res, 200, {
+      built_at: meta.built_at || null,
+      store_updated_at: meta.store_updated_at || null,
+      daily_generated_at: daily.generated_at || null,
+    });
+  }
   if (url === "/api/audit") {
     return json(res, 200, readData("audit.json", { excluded_unverified: [] }));
   }
@@ -561,6 +574,19 @@ async function handleRequest(req, res) {
     const log = m => { lines.push(String(m)); console.log("  [refresh]" + m); };
     try {
       const live = require("./collectors/lib/live-refresh");
+      // Was the store already ahead of the served build BEFORE this sweep (an
+      // earlier sweep saved records but its rebuild failed)? Judged by the
+      // store file's mtime against built_at — cheap, and unlike updated_at it
+      // is not bumped by this sweep's own write. Writable hosts only.
+      let storeAheadBefore = false;
+      if (deployment.capabilities().persistent_writes) {
+        try {
+          const st = require("./collectors/lib/store");
+          const meta = readData("meta.json", null) || {};
+          const mt = fs.statSync(st.readPathFor(st.MENTIONS)).mtimeMs;
+          storeAheadBefore = !!(meta.built_at && mt > Date.parse(meta.built_at));
+        } catch (e) { /* unknown: leave the build alone */ }
+      }
       // force:true — a person is watching this request. The metered routes
       // pace themselves for the 2-hourly cron, and a human pressing Refresh
       // must not be told to come back in nineteen hours.
@@ -568,8 +594,12 @@ async function handleRequest(req, res) {
 
       // Rebuild so the whole dashboard — matrix, counts, briefs — reflects the
       // new records. Skipped where it cannot run; the records still come back.
+      //
+      // Also rebuild when nothing was ADDED but the store has changed since the
+      // served build — e.g. records saved by an earlier sweep whose rebuild
+      // failed come back as "updated", and would otherwise never be built in.
       let rebuilt = null;
-      if (r.persisted && r.added_to_store > 0) {
+      if ((r.persisted && r.added_to_store > 0) || storeAheadBefore) {
         rebuilt = await live.rebuild({ log });
       }
 
@@ -597,6 +627,49 @@ async function handleRequest(req, res) {
       // The full record set is large, and the browser re-reads /api/data after
       // a successful rebuild, so only a preview travels here.
       delete payload.records;
+      /* WHERE NOTHING COULD BE SAVED, SHOW IT ANYWAY. On a read-only host the
+       * verified records used to be counted and then discarded, so pressing
+       * Refresh changed nothing on screen. They now travel in the same wire
+       * shape the build emits (one shared implementation, lib/wire.js), and the
+       * open dashboard merges them in, marked as not yet saved, until the
+       * runner's commit redeploys and they arrive for real. Verified only:
+       * the same gate as every other path.
+       *
+       * Also sent whenever this request did not produce a new build — records
+       * saved but the rebuild failed or was skipped, or records already saved by
+       * an earlier sweep whose rebuild failed (they count as "updated", not
+       * "added") — otherwise they sit in the store, invisible, while the page
+       * reports a successful sweep. The client drops any the served build has. A mapping failure here must
+       * never turn a successful sweep into a 500, so it degrades to "no overlay". */
+      const rebuildLanded = !!(rebuilt && rebuilt.ok && !rebuilt.skipped);
+      if (!rebuildLanded) {
+        try {
+          const { isVerified, recordKey } = require("./collectors/lib/record");
+          const { toWire } = require("./collectors/lib/wire");
+          const nowMs = Date.now();
+          // Where the records were saved, show the STORED record — the store
+          // merges a re-found record over what it already knew (first_seen, a
+          // date only an earlier fetch proved, Claude's sentiment). The fresh
+          // pipeline record would misdate it and show the wrong sentiment.
+          let stored = null;
+          if (r.persisted) {
+            try {
+              stored = new Map(require("./collectors/lib/store").loadMentions().records.map(x => [recordKey(x), x]));
+            } catch (e) { stored = null; }
+          }
+          payload.live_mentions = (r.records || []).map(x => (stored && stored.get(recordKey(x))) || x)
+            .filter(isVerified).slice(0, 400).map(x => {
+            const w = toWire(Object.assign({ first_seen: new Date(nowMs).toISOString() }, x), nowMs);
+            w.live_unsaved = true;
+            // The store's identity is brand + canonical URL; the client matches on it.
+            w.canonical_url = x.canonical_url || null;
+            return w;
+          });
+        } catch (e) {
+          log("live overlay skipped: " + String(e.message || e));
+          payload.live_mentions = [];
+        }
+      }
       payload.preview = (r.records || []).slice(0, 12).map(x => ({
         brand_id: x.brand_id, channel: x.channel, url: x.url, title: x.title,
         published_at: x.published_at, author: x.author, source_adapter: x.source_adapter,

@@ -464,6 +464,12 @@ function dateCell(m) {
  *   unverified
  */
 function verifChip(m) {
+  if (m.live_unsaved) {
+    return '<span class="chip live" title="Found and verified by the sweep you just ran. It is shown now; the collection runner is saving it, and it becomes a regular row after the redeploy.">live · saving</span>' + verifChipBase(m);
+  }
+  return verifChipBase(m);
+}
+function verifChipBase(m) {
   const s = m.verification_status;
   if (s === "verified") {
     return '<span class="chip ok" title="We fetched this URL and confirmed the brand appears in the page text.">verified</span>';
@@ -490,6 +496,246 @@ const PER_PAGE = 10;
  * tiles, no donut, no bar chart — the matrix already answers "who leads where",
  * and the list answers "what was actually said".
  */
+/* ------------------------------------------------ keeping the view current
+ *
+ * "I pressed Refresh and nothing changed" had three causes, all fixed here:
+ *
+ *  1. On the hosted (read-only) deployment the sweep's verified records were
+ *     counted and thrown away. They now come back in the build's own wire shape
+ *     (server: lib/wire.js) and are merged into DATA, marked "live · saving",
+ *     so the matrix, feed and per-view counts — computed client-side from
+ *     DATA.brands[*].mentions — include them immediately. The same happens on a
+ *     writable host whenever the sweep could not produce a new build.
+ *  2. The page never re-read /api/data unless a LOCAL save added records, so a
+ *     newer build already deployed (the runner's commit, or the daily browser
+ *     sweep's publish) stayed invisible until a manual reload. Every sweep now
+ *     checks /api/version and reloads when the served build is newer.
+ *  3. After a read-only sweep asks the runner to save, nothing watched for the
+ *     redeploy. The page now polls /api/version until the live rows arrive for
+ *     real — and the same check runs whenever the tab or window regains focus.
+ *
+ * Reloads never interrupt the user: background ones wait while a sweep or
+ * another long action runs or a text field has focus, they never stack, and
+ * every reload keeps the scroll position, form state and per-tab choices.
+ */
+let LIVE = [];          // wire records shown before the served build contains them
+const NOTES = new Map(); // scope -> {text, kind, keys} — one per selection, survives re-renders
+let SWEEPING = false;   // a sweep request (and its follow-up reload) is in flight
+let RELOADING = null;   // the in-flight /api/data reload, shared by every caller
+const WATCH = { timer: null, until: 0, reloaded: false, deferred: false, scopes: new Map() };   // scopes: selection -> keys it waits for
+
+/** Same canonical form the store keys on. KEEP IDENTICAL to
+ *  collectors/lib/verify.js canonicalUrl (a test asserts they agree). */
+function canonUrl(u) {
+  try {
+    const url = new URL(u);
+    url.hash = "";
+    const strip = [/^utm_/i, /^fbclid$/i, /^gclid$/i, /^ref$/i, /^source$/i, /^mc_cid$/i, /^mc_eid$/i, /^igshid$/i, /^si$/i];
+    for (const k of [...url.searchParams.keys()]) if (strip.some(re => re.test(k))) url.searchParams.delete(k);
+    return url.toString().replace(/\/$/, "");
+  } catch (e) { return String(u || ""); }
+}
+/** Store identity: one record per brand per canonical URL (record.js recordKey). */
+const mentionKey = m => `${m.brand}::${m.canonical_url || canonUrl(m.url)}`;
+
+/** Merge unsaved live records into DATA; drop any the served build now has. */
+function mergeLive() {
+  if (!DATA || !DATA.brands || !LIVE.length) return 0;
+  const served = new Set();
+  for (const id in DATA.brands) for (const m of DATA.brands[id].mentions || []) if (!m.live_unsaved) served.add(mentionKey(m));
+  LIVE = LIVE.filter(m => !served.has(mentionKey(m)));
+  for (const m of LIVE) {
+    const b = DATA.brands[m.brand];
+    if (!b) continue;
+    b.mentions = b.mentions || [];
+    const k = mentionKey(m);
+    if (!b.mentions.some(x => mentionKey(x) === k)) b.mentions.unshift(m);
+  }
+  return liveShownCount();
+}
+
+/** Live rows actually on screen (a row for a brand the build lacks is not). */
+function liveShownCount(keys) {
+  if (!DATA || !DATA.brands) return 0;
+  return LIVE.filter(m => DATA.brands[m.brand] && (!keys || keys.has(mentionKey(m)))).length;
+}
+
+/** The current brand/range/channel selection — a sweep's note belongs to one. */
+const sweepScope = () => `${STATE.brand}|${STATE.range}|${(STATE.channels || []).join(",")}`;
+
+/**
+ * Record a note for one selection (with the live rows it is about, if any), and
+ * write it into the bar only if that selection is the one on screen.
+ */
+function setLiveNote(text, kind, scope, keys, waiting) {
+  const sc = scope || sweepScope();
+  if (text) NOTES.set(sc, { text, kind: kind || "", keys: keys && keys.size ? keys : null, waiting: !!waiting });
+  else NOTES.delete(sc);
+  if (sc !== sweepScope()) return;
+  const msg = $("#mentionRefreshMsg");
+  if (msg) { msg.textContent = text || ""; msg.className = "login-msg " + (kind || ""); }
+}
+
+/** True while a background reload would interrupt something the user is doing. */
+function userBusy() {
+  if (SWEEPING) return true;
+  const a = document.activeElement;
+  // Typing in progress. Field values are preserved across a reload, but a
+  // re-render would still drop the caret mid-word.
+  if (a && (a.tagName === "TEXTAREA" || (a.tagName === "INPUT" && !/^(checkbox|radio|button|submit|range|color|file)$/i.test(a.type)))) return true;
+  // A paid AI probe's answers live only in the DOM; a re-render would wipe them.
+  if (STATE.view === "ai" && document.querySelector("#aiProbeResult > *")) return true;
+  // Another long action (opportunity scan, directory audit, AI measurement…) disables
+  // its button and relabels it "…ing…" while it runs. Pagination buttons are disabled
+  // too, but never relabelled, so the label is what marks work in progress.
+  return [...document.querySelectorAll(".view button[disabled]")].some(b => /(…|\.\.\.)\s*$/.test(b.textContent || ""));
+}
+
+/**
+ * Re-render the open view without losing the user's place: scroll position and
+ * every form control's state (typed text, ticked boxes, chosen options) come
+ * back as they were. render() alone rebuilds the view from its template.
+ */
+function rerender() {
+  const fields = () => [...document.querySelectorAll(".view input, .view textarea, .view select")];
+  const sig = el => [el.tagName, el.type || "", el.id || "", el.name || "", Object.keys(el.dataset || {}).join(",")].join("|");
+  const y = window.scrollY;
+  const before = fields().map(el => ({ sig: sig(el), value: el.value, checked: el.checked }));
+  render();
+  const after = fields();
+  if (after.length === before.length) {
+    after.forEach((el, i) => {
+      const s = before[i];
+      if (s.sig !== sig(el)) return;
+      if (el.type === "checkbox" || el.type === "radio") el.checked = s.checked;
+      else if (el.type !== "file") el.value = s.value;
+    });
+  }
+  window.scrollTo(0, y);
+}
+
+/**
+ * Re-read the whole dashboard (counts are build-time; never patch them piecemeal).
+ * The single place a new build lands, so it also tells the notes and the watch.
+ * Concurrent callers share one download: /api/data is large.
+ */
+function reloadData(opts) {
+  // A background download in flight may decline to apply (user busy); a foreground
+  // caller then needs its own attempt, so it only reuses a result that landed.
+  if (RELOADING) return RELOADING.then(ok => (ok || (opts && opts.background)) ? ok : reloadData(opts));
+  RELOADING = (async () => {
+    const d = await (await fetch("/api/data", { cache: "no-store" })).json();
+    if (!d || d.error || !d.meta) return false;
+    // The user may have started typing during a long download.
+    if (opts && opts.background && userBusy()) { WATCH.deferred = true; return false; }
+    const prev = DATA && DATA.meta ? DATA.meta.built_at : null;
+    DATA = d;
+    // Side payloads computed from the old build. The open tab keeps its own (a
+    // refetch would reset its window and scroll) but is marked stale, so it is
+    // recomputed on the next visit; any other tab's is dropped now.
+    if (window.__d360_opps) {
+      window.__d360_opps_days = window.__d360_opps.window_days || window.__d360_opps_days;
+      if (STATE.view === "opportunities") window.__d360_opps_stale = window.__d360_opps;
+      else window.__d360_opps = null;
+    }
+    if (STATE.view !== "competitors") window.__d360_dirs_loaded = false;
+    mergeLive();
+    rerender();
+    renderFoot();
+    onNewBuild(prev !== DATA.meta.built_at);
+    return true;
+  })().catch(() => false).finally(() => { RELOADING = null; });
+  return RELOADING;
+}
+
+/** Reload only if this deployment now serves a newer build than the one on screen. */
+async function reloadIfNewer(opts) {
+  try {
+    const r = await fetch("/api/version", { cache: "no-store" });
+    if (!r.ok) return false;              // signed out / error page: next check retries
+    const v = await r.json();
+    if (v && v.built_at && DATA && DATA.meta && v.built_at !== DATA.meta.built_at) {
+      if (opts && opts.background && userBusy()) { WATCH.deferred = true; return false; }   // retried on the next tick / focus
+      return await reloadData(opts);
+    }
+  } catch (e) { /* offline, or not JSON — the next check retries */ }
+  return false;
+}
+
+/**
+ * Called after every reload of DATA, whoever triggered it; `changed` = a
+ * different build landed. Any note about live rows whose rows have now all
+ * arrived is replaced by a success note, and a watch waiting for them ends.
+ */
+function onNewBuild(changed) {
+  if (!changed) return;
+  if (WATCH.timer) WATCH.reloaded = true;
+  for (const [scope, n] of [...NOTES]) {
+    if (!n.keys) continue;
+    const left = liveShownCount(n.keys);
+    if (!left) {
+      setLiveNote(`Latest data loaded — built ${fmtDateTime(DATA.meta.built_at)}. Everything from your sweep is now in the dashboard.`, "ok", scope);
+    } else if (n.waiting) {
+      // It promised a redeploy; one landed without these rows. Say so.
+      setLiveNote(notInBuild(left), "warn", scope, n.keys);
+    }
+  }
+  // End the watch once nothing it waits for (any watched selection) is pending.
+  if (WATCH.timer && liveShownCount(watchedKeys()) === 0) {
+    stopWatch();
+    // A watched sweep that added nothing has no note keys; say the build landed.
+    for (const [scope, keys] of WATCH.scopes) {
+      if (!keys.size) setLiveNote(`Latest data loaded — built ${fmtDateTime(DATA.meta.built_at)}.`, "ok", scope);
+    }
+    WATCH.scopes.clear();
+  }
+  // Rows still pending: an unrelated build (scheduled run, daily publish)
+  // landed first. Keep watching for the one that carries them.
+}
+
+const notInBuild = n => `A newer build loaded, but ${n} live mention(s) from your sweep were not in it (the runner re-collects on its own and may not have found them again). They stay on screen until you reload the page; the next scheduled run will retry.`;
+
+/** Union of the keys every watched selection is waiting for. */
+function watchedKeys() {
+  const all = new Set();
+  for (const keys of WATCH.scopes.values()) for (const k of keys) all.add(k);
+  return all;
+}
+
+function stopWatch() { if (WATCH.timer) clearInterval(WATCH.timer); WATCH.timer = null; }
+
+/**
+ * After asking the runner to save, watch for its redeploy (up to 20 minutes
+ * from the latest request). One timer serves every selection that is waiting,
+ * so a second sweep never silently cancels the first one's watch.
+ */
+function watchForNewBuild(scope, keys) {
+  stopWatch();
+  WATCH.until = Date.now() + 20 * 60e3;
+  WATCH.reloaded = false;
+  WATCH.deferred = false;
+  WATCH.scopes.set(scope || sweepScope(), keys || new Set());
+  WATCH.timer = setInterval(async () => {
+    if (Date.now() > WATCH.until) {
+      const reloaded = WATCH.reloaded, deferred = WATCH.deferred;
+      stopWatch();
+      for (const [sc, ks] of WATCH.scopes) {
+        const pending = liveShownCount(ks);
+        if (!pending) continue;   // nothing left to bring in — no news is accurate news
+        // Keyed (and marked waiting), so a later reload corrects or replaces it.
+        if (reloaded) setLiveNote(notInBuild(pending), "warn", sc, ks);
+        else setLiveNote(deferred
+          ? `A newer build is ready but was not loaded while you were busy on this page. It loads the next time this tab is focused; ${pending} live mention(s) stay on screen until then.`
+          : `The runner has not redeployed yet. ${pending} live mention(s) stay on screen, and the saved data will load by itself the next time this tab is focused.`,
+          "warn", sc, ks, true);
+      }
+      WATCH.scopes.clear();
+      return;
+    }
+    await reloadIfNewer({ background: true });
+  }, 30e3);
+}
+
 /**
  * Live refresh for the Mentions feed.
  *
@@ -501,7 +747,9 @@ const PER_PAGE = 10;
  *
  * The button names the channels it will actually cover, because LinkedIn costs
  * a metered SerpAPI query and the rest do not — a reader should know what a
- * click spends before they spend it.
+ * click spends before they spend it. It also says how fresh the data on screen
+ * is, and that the deep LinkedIn / X / Google sweep from the logged-in browser
+ * runs on its own daily schedule — this button cannot reach that browser.
  */
 function liveRefreshBar() {
   const chans = STATE.channels.length ? STATE.channels : null;
@@ -509,6 +757,11 @@ function liveRefreshBar() {
   const meter = (!chans || chans.includes("linkedin"))
     ? " LinkedIn uses one metered SerpAPI query; every other source is keyless."
     : " All sources for this selection are keyless.";
+  const daily = DATA.daily || null;
+  const dailyAt = daily && (daily.generated_at || daily.run_at) || null;
+  const liveCount = liveShownCount();
+  // A note describes one sweep; under another brand or range it would mislead.
+  const note = NOTES.get(sweepScope()) || null;
 
   return `
   <div class="card panel refresher live-refresh" id="mentionRefresh">
@@ -518,35 +771,38 @@ function liveRefreshBar() {
         <span>Queries Google News, Hacker News, DuckDuckGo, YouTube, GitHub, Stack Overflow, Reddit,
         Mastodon, GDELT, vendor status pages and alternatives aggregators for ${esc(scope)}, right now.
         The window ends at this minute, not at the last scheduled run.${meter}</span>
+        <span class="refresh-fresh">Showing data built <b>${fmtDateTime(DATA.meta.built_at)}</b>.
+        Deep LinkedIn · X · Google sweep (logged-in browser, daily 10:00 IST) last published
+        <b>${dailyAt ? fmtDateTime(dailyAt) : "—"}</b>.${liveCount ? ` <b>${liveCount}</b> live mention(s) from your sweeps are shown and still being saved.` : ""}</span>
       </div>
-      <button class="login-btn refresh-go" id="mentionRefreshBtn">Refresh</button>
+      <button class="login-btn refresh-go" id="mentionRefreshBtn"${SWEEPING ? " disabled" : ""}>${SWEEPING ? "Sweeping…" : "Refresh"}</button>
     </div>
-    <div class="login-msg" id="mentionRefreshMsg" style="margin-top:10px"></div>
+    <div class="login-msg ${note ? esc(note.kind) : ""}" id="mentionRefreshMsg" style="margin-top:10px">${note ? esc(note.text) : ""}</div>
     <pre class="refresh-log" id="mentionRefreshLog" hidden></pre>
   </div>`;
 }
 
 /**
- * Run the sweep and re-read the dashboard.
- *
- * Deliberately re-reads /api/data rather than splicing the returned records in:
- * the counts, the brand-by-channel matrix and the briefs are all computed at
- * build time, so patching the feed alone would leave the numbers above it
- * disagreeing with the rows below.
+ * Run the sweep, then make sure the screen shows the newest data there is:
+ * the newest deployed build, plus the sweep's own verified records wherever
+ * they could not be built in yet (read-only host, or a rebuild that did not
+ * land), until a build that contains them arrives.
  */
 async function runMentionRefresh() {
   const btn = $("#mentionRefreshBtn");
-  const msg = $("#mentionRefreshMsg");
-  const logBox = $("#mentionRefreshLog");
-  if (!btn) return;
-  const say = (t, k) => { if (msg) { msg.textContent = t; msg.className = "login-msg " + (k || ""); } };
+  if (!btn || SWEEPING) return;
+  const scope = sweepScope();
+  const say = (t, k, keys) => setLiveNote(t, k, scope, keys);
 
   const days = STATE.range === "all" ? 365 : STATE.range;
+  SWEEPING = true;
   btn.disabled = true;
   btn.textContent = "Sweeping…";
   say(`Querying every live source for ${brandName(STATE.brand)} over the last ${days} day(s). Free sources are rate-limited, so this takes a minute or two — it is a real sweep, not a cache read.`);
-  if (logBox) logBox.hidden = true;
+  const lb0 = $("#mentionRefreshLog");
+  if (lb0) lb0.hidden = true;
 
+  let j = null;
   try {
     const r = await fetch("/api/mentions/refresh", {
       method: "POST",
@@ -557,48 +813,82 @@ async function runMentionRefresh() {
         channels: STATE.channels.length ? STATE.channels : null,
       }),
     });
-    const j = await r.json();
+    j = await r.json();
 
-    if (logBox && (j.log || []).length) { logBox.textContent = j.log.join("\n"); logBox.hidden = false; }
     if (!j.ok) { say(j.error || "The sweep failed. The log is below.", "err"); return; }
 
     const parts = [
       `${j.candidates_found} candidate(s) found`,
       `${j.records_verified} passed verification`,
-      `${j.added_to_store} new`,
     ];
+    if (j.persisted) parts.push(`${j.added_to_store} new`);
     if (j.rejected) parts.push(`${j.rejected} rejected`);
     // A gap is not a failure, but it IS the difference between "none exist"
     // and "we could not look", so it is always reported.
     const gapNote = (j.gaps || []).length
       ? ` ${j.gaps.length} source(s) could not be queried this run — see the log.`
       : "";
+    const built = !!(j.persisted && j.rebuilt && j.rebuilt.ok && !j.rebuilt.skipped);
 
-    if (!j.persisted) {
+    // This sweep's live records first, so the reload below keeps them on screen.
+    // `mine`: every live row this sweep returned; `fresh`: those not already shown.
+    const mine = new Set(), fresh = new Set();
+    if (Array.isArray(j.live_mentions) && j.live_mentions.length) {
+      const known = new Set(LIVE.map(mentionKey));
+      for (const m of j.live_mentions) {
+        const k = mentionKey(m);
+        mine.add(k);
+        if (!known.has(k)) { LIVE.push(m); known.add(k); fresh.add(k); }
+      }
+    }
+
+    // Whatever happened, show the newest build this deployment serves.
+    const reloaded = built ? await reloadData() : await reloadIfNewer();
+    if (!reloaded) { mergeLive(); rerender(); }
+    // Counted after deduping against the build that is now on screen.
+    const added = liveShownCount(fresh);     // new to the screen with this sweep
+    const pending = liveShownCount(mine);    // this sweep's rows still waiting to be built in
+    const earlier = pending - added;
+    const freshNote = reloaded ? ` Loaded the newest build (${fmtDateTime(DATA.meta.built_at)}).` : "";
+    const keys = pending ? mine : null;
+
+    if (j.persisted && pending) {
+      const why = j.rebuilt && j.rebuilt.reason ? ` (${j.rebuilt.reason})` : "";
+      const lead = j.added_to_store > 0
+        ? `They are saved, but the dashboard rebuild did not complete${why}`
+        : `They were saved by an earlier sweep but are not in the dashboard build yet${why}`;
+      say(`${parts.join(", ")} in ${j.duration_seconds}s. ${lead}, so ${pending} are shown marked "live · saving" until the next build.${freshNote}${gapNote}`, "warn", keys);
+    } else if (!j.persisted) {
       /* A read-only host cannot save, so the server asks the collection runner
        * to do the run properly. Say which of those happened — "not stored" on
        * its own leaves the reader with no next step. */
       const d = j.dispatched;
+      const shown = (added ? ` ${added} new mention(s) are shown now, marked "live · saving".` : " Nothing new beyond what is already shown.")
+        + (earlier > 0 ? ` ${earlier} found again from an earlier sweep are still being saved.` : "");
       if (d && d.ok) {
-        say(`${parts.join(", ")}. This host cannot save, so a collection run was started on the runner — it commits the results and redeploys, usually within a few minutes.${gapNote}`, "ok");
+        say(`${parts.join(", ")}.${shown} The runner is ${pending ? "saving them" : "re-collecting"}; this page loads its redeploy by itself when it is live (usually a few minutes).${freshNote}${gapNote}`, "ok", keys);
+        watchForNewBuild(scope, mine);
       } else if (d && d.reason) {
-        say(`${parts.join(", ")}. ${j.persist_note} Could not start a runner collection: ${d.reason}`, "warn");
+        say(`${parts.join(", ")}.${shown} Could not start a runner collection (${d.reason})${pending ? ", so they are not saved yet — the 2-hourly runner will pick them up" : ""}.${freshNote}${gapNote}`, "warn", keys);
       } else {
-        say(`${parts.join(", ")}. ${j.persist_note}${gapNote}`, "warn");
+        say(`${parts.join(", ")}.${shown}${freshNote}${gapNote}`, added ? "ok" : "warn", keys);
       }
     } else if (j.added_to_store > 0) {
-      say(`${parts.join(", ")} in ${j.duration_seconds}s.${gapNote} Reloading…`, "ok");
-      const d = await (await fetch("/api/data")).json();
-      if (!d.error) { DATA = d; render(); }
-      return;
+      say(`${parts.join(", ")} in ${j.duration_seconds}s.${freshNote}${gapNote}`, "ok");
     } else {
-      say(`${parts.join(", ")} in ${j.duration_seconds}s — nothing newer than what is already stored.${gapNote}`, "ok");
+      say(`${parts.join(", ")} in ${j.duration_seconds}s — nothing newer than what is already stored.${freshNote}${gapNote}`, "ok");
     }
   } catch (e) {
     say("Request failed: " + e.message, "err");
   } finally {
+    // Cleared only here: until the follow-up reload finishes, a re-render must
+    // keep the button disabled and background reloads must wait.
+    SWEEPING = false;
     const b = $("#mentionRefreshBtn");
     if (b) { b.disabled = false; b.textContent = "Refresh"; }
+    // Looked up afresh: reloads above re-render the bar.
+    const lb = $("#mentionRefreshLog");
+    if (lb && j && (j.log || []).length && scope === sweepScope()) { lb.textContent = j.log.join("\n"); lb.hidden = false; }
   }
 }
 
@@ -936,8 +1226,7 @@ async function refreshRecs() {
       say(`${n} recommendation${n === 1 ? "" : "s"} from ${j.audit ? j.audit.mentions_considered : "?"} Document360 mention(s) in the window.`, "ok");
     } else {
       say("Re-reading the stored strategic set...");
-      const d = await (await fetch("/api/data")).json();
-      if (!d.error) DATA = d;
+      await reloadData();
       say("Re-read from the evidence store.", "ok");
     }
     render();
@@ -1047,6 +1336,7 @@ function viewSources() {
   return `
   <h1 class="vh">Sources &amp; Integrity</h1>
   <p class="vsub">What was measured, how, and what is missing. ${esc(i.rule)}</p>
+  ${liveShownCount() ? `<p class="vsub"><span class="chip live">live · saving</span> ${liveShownCount()} mention(s) from your live sweeps are shown in the other views but are not yet in the build-time totals on this page.</p>` : ""}
 
   ${dq ? `<div class="istrip">
     <span><b>Last updated</b> ${fmtDateTime(DATA.meta.last_updated)}</span>
@@ -1237,6 +1527,16 @@ async function loadAudit() {
 
 /* ---------------------------------------------------------------- render */
 function render() {
+  // An Opportunities payload kept from an older build (it was on screen when the
+  // build changed) is recomputed once the user leaves the tab — unless the tab
+  // already loaded a fresh one itself (window change, its own Refresh).
+  if (window.__d360_opps_stale) {
+    if (window.__d360_opps !== window.__d360_opps_stale) window.__d360_opps_stale = null;
+    else if (STATE.view !== "opportunities") {
+      window.__d360_opps_days = (window.__d360_opps && window.__d360_opps.window_days) || window.__d360_opps_days;
+      window.__d360_opps = null; window.__d360_opps_stale = null;
+    }
+  }
   $("#tabs").innerHTML = TABS.map(t => {
     const cnt = {
       mentions: filtered().length,
@@ -1309,7 +1609,7 @@ function render() {
     if (!window.__d360_opps) {
       // Fetched on first visit rather than at boot: it is a second pass over
       // the whole brands payload, and most sessions never open this tab.
-      window.D360Opportunities.load(7)
+      window.D360Opportunities.load(window.__d360_opps_days || 7)
         .then(() => { if (STATE.view === "opportunities") render(); })
         .catch(err => console.error("opportunities load failed:", err));
     }
@@ -1436,7 +1736,7 @@ function openDateMenu(btn) {
   m.innerHTML = [...DATA.meta.ranges, "all"].map(d => {
     const n = d === "all" ? t.total : (t.ranges && t.ranges[d] ? t.ranges[d].total : 0);
     return `<button data-range="${d}" aria-selected="${String(STATE.range) === String(d)}">${RANGE_LABELS[d]}<span class="mcount tnum">${n}</span></button>`;
-  }).join("") + `<div class="mdiv"></div><p class="menunote">Counts are all 7 products combined, dated records only. ${t.undated || 0} undated record(s) sit outside every range.</p>`;
+  }).join("") + `<div class="mdiv"></div><p class="menunote">Counts are all 7 products combined, dated records only. ${t.undated || 0} undated record(s) sit outside every range.${liveShownCount() ? ` ${liveShownCount()} live mention(s) from your sweeps are shown in the views but not yet in these counts.` : ""}</p>`;
   m.querySelectorAll("[data-range]").forEach(b => b.onclick = () => {
     STATE.range = b.dataset.range === "all" ? "all" : +b.dataset.range;
     STATE.page = 1; closeMenus(); render();
@@ -1459,19 +1759,9 @@ $("#themeBtn").onclick = () => {
 window.addEventListener("resize", closeMenus);
 
 /* boot */
-async function boot() {
-  applyTheme(store.g("d360ci_theme") || "light");
-  try {
-    DATA = await (await fetch("/api/data")).json();
-  } catch (e) {
-    $("#views").innerHTML = '<div class="empty big"><h3>Could not reach the data API</h3><p>Start the server with <code>npm start</code>.</p></div>';
-    return;
-  }
-  if (DATA.error) {
-    $("#views").innerHTML = `<div class="empty big"><h3>No data built yet</h3><p>${esc(DATA.message)}</p></div>`;
-    return;
-  }
-  try { await window.D360Views.loadWebhook(); } catch (e) { /* settings will show unconfigured */ }
+/** The page footer: build time and record counts of the data on screen. */
+function renderFoot() {
+  if (!DATA || !DATA.meta || !$("#foot")) return;
   const i = DATA.meta.integrity;
   $("#foot").innerHTML = `<b>Document360 Competitive Intelligence</b> — self-owned monitoring across ${DATA.meta.brand_order.length} products and ${DATA.meta.channels.length} channels. No third-party monitoring connector.
     Built ${fmtDateTime(DATA.meta.built_at)} from ${i.verified_records} verified records.
@@ -1486,6 +1776,26 @@ async function boot() {
          grounded quote and ${i.sentiment_classified_by_lexicon} by phrase match anchored to a sentence naming the
          brand — two different strengths of evidence, counted separately.`
       : ""}`;
+}
+
+async function boot() {
+  applyTheme(store.g("d360ci_theme") || "light");
+  try {
+    DATA = await (await fetch("/api/data", { cache: "no-store" })).json();
+  } catch (e) {
+    $("#views").innerHTML = '<div class="empty big"><h3>Could not reach the data API</h3><p>Start the server with <code>npm start</code>.</p></div>';
+    return;
+  }
+  if (DATA.error) {
+    $("#views").innerHTML = `<div class="empty big"><h3>No data built yet</h3><p>${esc(DATA.message)}</p></div>`;
+    return;
+  }
+  try { await window.D360Views.loadWebhook(); } catch (e) { /* settings will show unconfigured */ }
+  renderFoot();
   render();
+  // A tab left open shows yesterday's build forever unless something asks.
+  // Check whenever it comes back into view; reload only if the build changed.
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") reloadIfNewer({ background: true }); });
+  window.addEventListener("focus", () => reloadIfNewer({ background: true }));
 }
 boot();

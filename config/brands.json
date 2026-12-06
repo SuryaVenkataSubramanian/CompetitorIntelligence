@@ -136,7 +136,6 @@
         "Guru.com"
       ],
       "require_context": [
-        "getguru",
         "knowledge management",
         "enterprise search",
         "knowledge base",
@@ -153,10 +152,17 @@
         "growth guru",
         "guru meditation",
         "sales guru",
-        "fitness guru"
+        "fitness guru",
+        "delegate smarter",
+        "skilled professionals",
+        "next great hire",
+        "comment hire",
+        "virtual assistant",
+        "staffing",
+        "outsourc"
       ],
       "ambiguous": true,
-      "ambiguity_note": "'Guru' is a common English noun. require_context plus negative_context keeps 'SEO guru' out of the counts.",
+      "ambiguity_note": "'Guru' is a common English noun. require_context plus negative_context keeps 'SEO guru' out of the counts. \"GetGuru\" is also an unrelated staffing/virtual-assistant firm on Instagram/LinkedIn; the getguru alias alone is not product context.",
       "blog_feed": null,
       "blog_feed_note": "No discoverable RSS/Atom feed — probed 6 candidate paths plus <head> autodiscovery, all 404. Blog coverage comes from SearXNG + GDELT.",
       "youtube_channel_id": "UCo7YCbKTdp1zvEV-SfTpLZQ",
@@ -308,7 +314,22 @@
       "aliases": [
         "Paligo"
       ],
-      "require_context": [],
+      "require_context": [
+        "documentation",
+        "technical writing",
+        "technical writer",
+        "ccms",
+        "component content",
+        "structured authoring",
+        "content management",
+        "dita",
+        "docs",
+        "help center",
+        "knowledge base",
+        "single-source",
+        "single sourcing",
+        "paligo.net"
+      ],
       "negative_context": [],
       "blog_feed": null,
       "blog_feed_note": "Not yet resolved — run `npm run resolve:feeds` to prove an endpoint.",
@@ -320,7 +341,9 @@
       "x_verified": false,
       "github_org": null,
       "added": "2026-12-03",
-      "added_note": "Added on request 2026-12-03."
+      "added_note": "Added on request 2026-12-03.",
+      "ambiguous": true,
+      "ambiguity_note": "\"paligo\" is also a Tagalog word (to bathe). Only documentation/CCMS context counts."
     },
     "freshdesk": {
       "name": "Freshdesk",

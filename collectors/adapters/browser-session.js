@@ -72,7 +72,7 @@ const HOST_CHANNEL = [
 
 const norm = s => String(s || "").toLowerCase().replace(/\s+/g, " ").trim();
 const exact = s => String(s || "").normalize("NFC").replace(/\s+/g, " ").trim();
-const UNIT = { s: 1e3, m: 6e4, h: 36e5, d: 864e5 };
+const UNIT = { s: 1e3, m: 6e4, h: 36e5, d: 864e5, w: 7 * 864e5 };
 
 /** "3h" / "2 days ago" / "45m" -> ISO day; "1w" / "2mo" -> null (too coarse). */
 function relativeToDate(rel, capturedAt) {
@@ -104,11 +104,21 @@ function idTime(it) {
     }
     if (it.platform === "linkedin" && it.urn_parts) {
       const ms = Number(BigInt(it.urn_parts.join("")) >> 22n);
-      const m = String(it.posted_relative || "").match(/^(\d+)\s*(s|m|h|d)/);
+      // "mo" must not be read as minutes: \b stops "2mo" matching "2m".
+      const m = String(it.posted_relative || "").match(/^(\d+)\s*(s|m|h|d|w)\b/);
       if (!m || !it.page_loaded_at) return { problem: "LinkedIn item lacks the shown time needed to check its urn" };
       const age = Date.parse(it.page_loaded_at) - ms;
-      if (age < +m[1] * UNIT[m[2]] || age >= (+m[1] + 1) * UNIT[m[2]]) return { problem: `LinkedIn urn time does not match the shown "${it.posted_relative}"` };
-      return { ms };
+      const lo = +m[1] * UNIT[m[2]], hi = (+m[1] + 1) * UNIT[m[2]];
+      // An id can never be newer than the post it belongs to.
+      if (age < lo - 60e3) return { problem: `LinkedIn urn is newer than the shown "${it.posted_relative}"` };
+      if (age < hi + 60e3) return { ms };
+      // Share ids are minted at draft time; a scheduled post is published later,
+      // so its id may be up to 30 days older than the shown stamp. The id then
+      // says nothing about the publish day — date it from the stamp instead.
+      // (A reshare's id is the original post's, likewise older than the stamp.)
+      // Date it from the middle of the shown stamp's range ("2w" = 14-21 days ago).
+      if (age < hi + 30 * 864e5) return { olderId: true, approx: new Date(Date.parse(it.page_loaded_at) - (lo + hi) / 2).toISOString().slice(0, 10) };
+      return { problem: `LinkedIn urn time does not match the shown "${it.posted_relative}"` };
     }
   } catch (e) { return { problem: "id/time check failed: " + e.message }; }
   return {};
@@ -131,7 +141,8 @@ module.exports = {
   channel: "linkedin",
   requires: ["the daily scheduled browser sweep"],
   coverageLimit:
-    "First results page per brand per platform, once a day, from the user's logged-in Chrome; posts older than ~2 days are skipped. " +
+    "Read from the user's logged-in Chrome. LinkedIn: the full date-sorted content search, scrolled to the end of the window (past-week / past-month). " +
+    "X: the live search scrolled ~10 screens. Google: the first ~20 results per brand. " +
     "Not a firehose: lower-ranked posts, private groups and deleted posts are not seen. Reddit is blocked for the browser agent.",
 
   available() {
@@ -152,20 +163,22 @@ module.exports = {
 
     for (const day of days) {
       const dir = path.join(INBOX, day);
-      const sweepLog = path.join(dir, "sweep-status.json");
-      if (fs.existsSync(sweepLog)) {
+      // items.json (single-writer format) and items.<platform>.json (one per
+      // platform, so parallel platform sweeps never overwrite each other).
+      const files = fs.readdirSync(dir);
+      for (const f of files.filter(f => /^sweep-status(\..+)?\.json$/.test(f))) {
         try {
-          for (const f of (JSON.parse(fs.readFileSync(sweepLog, "utf8")).failures || [])) {
-            gaps.push({ brand_id: f.brand_id || null, reason: `browser ${f.platform}: ${f.reason}` });
+          for (const x of (JSON.parse(fs.readFileSync(path.join(dir, f), "utf8")).failures || [])) {
+            gaps.push({ brand_id: x.brand_id || null, reason: `browser ${x.platform}: ${x.reason}` });
           }
         } catch (_) { /* non-fatal */ }
       }
-      const itemsFile = path.join(dir, "items.json");
-      if (!fs.existsSync(itemsFile)) continue;
-      let items;
-      try { items = JSON.parse(fs.readFileSync(itemsFile, "utf8")); }
-      catch (e) { gaps.push({ reason: `browser-inbox/${day}/items.json is not valid JSON: ${e.message}` }); continue; }
-      if (!Array.isArray(items)) items = items.items || [];
+      let items = [];
+      for (const f of files.filter(f => /^items(\..+)?\.json$/.test(f))) {
+        try { const j = JSON.parse(fs.readFileSync(path.join(dir, f), "utf8")); items.push(...(Array.isArray(j) ? j : j.items || [])); }
+        catch (e) { gaps.push({ reason: `browser-inbox/${day}/${f} is not valid JSON: ${e.message}` }); }
+      }
+      if (!items.length) continue;
 
       const pageCache = {};
       let kept = 0, ungrounded = 0;
@@ -182,10 +195,15 @@ module.exports = {
           try { const h = new URL(url).hostname; for (const [re, ch] of HOST_CHANNEL) if (re.test(h)) channel = ch; } catch (_) {}
         }
         if (!it.text || it.text.length < MIN_TEXT) { why("text too short to audit"); continue; }
+        if (/No information is available for this page/i.test(it.text)) { why("search result with no readable page content"); continue; }
+        try { if (/\/(login|log-in|signin|sign-in|register|signup|sign-up)(\/|$)/i.test(new URL(url).pathname)) { why("sign-in / registration page, not a mention"); continue; } } catch (_) {}
 
         // 1. grounding
         if (it.check != null) {
-          if (fnv(exact(it.text)) !== Number(it.check)) { ungrounded++; why("text checksum mismatch — altered between page and inbox, rejected"); continue; }
+          // The checksum was taken in the page over the exact string sent; older
+          // extractor builds could leave a trailing space after the length cut,
+          // so accept the verbatim string or its normalised form, nothing else.
+          if (fnv(it.text) !== Number(it.check) && fnv(exact(it.text)) !== Number(it.check)) { ungrounded++; why("text checksum mismatch — altered between page and inbox, rejected"); continue; }
         } else {
           const pf = it.page_file ? path.join(dir, "pages", path.basename(it.page_file)) : null;
           if (!pf || !fs.existsSync(pf)) { ungrounded++; why("no checksum and no page dump to ground the text against"); continue; }
@@ -200,7 +218,7 @@ module.exports = {
         const published =
           it.posted_at && /^\d{4}-\d{2}-\d{2}/.test(it.posted_at) ? it.posted_at.slice(0, 10)
             : t.ms ? new Date(t.ms).toISOString().slice(0, 10)
-              : relativeToDate(it.posted_relative, captured);
+              : t.approx || relativeToDate(it.posted_relative, captured);
 
         candidates.push({
           brand_id: it.brand_id,
@@ -211,7 +229,8 @@ module.exports = {
           date_method: !published ? null
             : it.posted_at ? "browser: visible timestamp"
               : t.ms ? "browser: post id creation time"
-                : `browser: relative stamp "${it.posted_relative}"`,
+                : t.approx ? `browser: shown stamp "${it.posted_relative}" (approximate: the post id predates publication — scheduled post or reshare)`
+                  : `browser: relative stamp "${it.posted_relative}"`,
           source_text: it.text,
           // The page rendered in a logged-in browser and the text is checksum-proven to be from it.
           source_verified: true,
