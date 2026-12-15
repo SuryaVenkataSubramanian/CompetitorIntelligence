@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-05T14:51:30.794Z",
+  "checked_at": "2026-12-14T23:46:37.596Z",
   "paid_calls": false,
   "summary": {
     "SKIPPED": 2,
@@ -19,7 +19,7 @@
     {
       "name": "Keyless sources",
       "state": "WORKING",
-      "detail": "14/14 source(s) answered in 30s; 2 returned data, 6 candidate(s) for Document360 over 7d; 6 gap(s) reported",
+      "detail": "14/14 source(s) answered in 30s; 2 returned data, 17 candidate(s) for Document360 over 7d; 5 gap(s) reported",
       "sources": [
         {
           "id": "googlenews_rss",
@@ -45,14 +45,14 @@
         {
           "id": "youtube_week",
           "tier": "primary",
-          "candidates": 4,
+          "candidates": 7,
           "ok": true,
           "error": null
         },
         {
           "id": "github_recent",
           "tier": "secondary",
-          "candidates": 2,
+          "candidates": 10,
           "ok": true,
           "error": null
         },
@@ -142,17 +142,12 @@
           "reason": "arctic-shift: HTTP 400"
         },
         {
-          "source": "x_syndication",
-          "brand_id": "document360",
-          "reason": "X syndication HTTP 429"
-        },
-        {
           "source": "gdelt_recent",
           "brand_id": "document360",
           "reason": "GDELT HTTP 429"
         }
       ],
-      "total_candidates": 6,
+      "total_candidates": 17,
       "fix": null
     },
     {
@@ -206,10 +201,10 @@
     {
       "name": "Claude (local runtime)",
       "state": "DEGRADED",
-      "detail": "sentiment classified on 278/17165 records (2%); queue files absent",
-      "classified": 278,
-      "total": 17165,
-      "pct": 2,
+      "detail": "sentiment classified on 1290/18392 records (7%); queue files absent",
+      "classified": 1290,
+      "total": 18392,
+      "pct": 7,
       "fix": "Run: npm run queue:sentiment, classify in Claude Code, then npm run apply:sentiment"
     },
     {
