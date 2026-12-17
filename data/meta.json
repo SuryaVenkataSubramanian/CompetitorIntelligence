@@ -1,6 +1,6 @@
 {
-  "built_at": "2026-12-16T22:03:21.505Z",
-  "store_updated_at": "2026-12-16T22:03:20.577Z",
+  "built_at": "2026-12-17T04:39:06.607Z",
+  "store_updated_at": "2026-12-17T04:39:05.927Z",
   "brand_order": [
     "document360",
     "mintlify",
@@ -161,19 +161,19 @@
   "data_window": {
     "earliest_dated_mention": "2004-01-01",
     "latest_dated_mention": "2026-12-16",
-    "note": "Range filters operate only on records with a verified publication date. 919 of 18442 verified records have no provable date and are excluded from every range bucket (shown separately as \"undated\")."
+    "note": "Range filters operate only on records with a verified publication date. 928 of 18452 verified records have no provable date and are excluded from every range bucket (shown separately as \"undated\")."
   },
   "integrity": {
-    "verified_records": 18442,
+    "verified_records": 18452,
     "unverified_excluded": 0,
-    "with_exact_date": 17523,
-    "without_date": 919,
-    "links_verified_working": 18106,
+    "with_exact_date": 17524,
+    "without_date": 928,
+    "links_verified_working": 18116,
     "links_broken": 336,
-    "sentiment_classified": 1290,
+    "sentiment_classified": 1292,
     "sentiment_classified_by_claude": 1209,
-    "sentiment_classified_by_lexicon": 81,
-    "sentiment_unclassified": 17152,
+    "sentiment_classified_by_lexicon": 83,
+    "sentiment_unclassified": 17160,
     "classification_engine": "Two grades, counted separately: claude-code with a grounded quote verified against the evidence excerpt, and a phrase lexicon anchored to a sentence that names the brand. Records neither can reach stay unclassified and are shown under the Unclassified filter — never folded into neutral.",
     "rule": "No field in this dataset was produced without either fetched bytes or a mechanically verified Claude judgement."
   },
@@ -243,148 +243,148 @@
     }
   },
   "totals": {
-    "total": 18442,
-    "dated": 17523,
-    "undated": 919,
-    "link_ok": 18106,
+    "total": 18452,
+    "dated": 17524,
+    "undated": 928,
+    "link_ok": 18116,
     "link_broken": 336,
     "by_channel": {
       "linkedin": 1278,
       "x": 462,
-      "youtube": 758,
+      "youtube": 767,
       "instagram": 60,
       "facebook": 39,
-      "blog": 293,
+      "blog": 294,
       "web": 15445,
       "event": 107
     },
     "sentiment": {
       "positive": 276,
-      "negative": 162,
+      "negative": 164,
       "neutral": 852,
-      "unclassified": 17152
+      "unclassified": 17160
     },
     "ranges": {
       "7": {
-        "total": 127,
+        "total": 121,
         "sentiment": {
-          "positive": 1,
-          "negative": 0,
+          "positive": 0,
+          "negative": 2,
           "neutral": 0,
-          "unclassified": 126
+          "unclassified": 119
         },
         "by_channel": {
           "linkedin": 0,
           "x": 0,
-          "youtube": 89,
+          "youtube": 86,
           "instagram": 0,
           "facebook": 0,
-          "blog": 23,
-          "web": 15,
+          "blog": 22,
+          "web": 13,
           "event": 0
         },
         "by_basis": {
-          "published": 46,
-          "discovered": 81
+          "published": 43,
+          "discovered": 78
         },
-        "published_only": 46
+        "published_only": 43
       },
       "30": {
-        "total": 3859,
+        "total": 3668,
         "sentiment": {
-          "positive": 152,
-          "negative": 87,
-          "neutral": 694,
-          "unclassified": 2926
+          "positive": 145,
+          "negative": 88,
+          "neutral": 686,
+          "unclassified": 2749
         },
         "by_channel": {
-          "linkedin": 480,
-          "x": 235,
+          "linkedin": 466,
+          "x": 234,
           "youtube": 362,
           "instagram": 48,
           "facebook": 35,
-          "blog": 51,
-          "web": 2648,
+          "blog": 50,
+          "web": 2473,
           "event": 0
         },
         "by_basis": {
-          "published": 3373,
+          "published": 3182,
           "discovered": 486
         },
-        "published_only": 3373
+        "published_only": 3182
       },
       "90": {
-        "total": 16795,
+        "total": 16725,
         "sentiment": {
-          "positive": 184,
-          "negative": 134,
+          "positive": 182,
+          "negative": 136,
           "neutral": 815,
-          "unclassified": 15662
+          "unclassified": 15592
         },
         "by_channel": {
-          "linkedin": 691,
+          "linkedin": 687,
           "x": 315,
-          "youtube": 638,
+          "youtube": 646,
           "instagram": 48,
           "facebook": 35,
           "blog": 111,
-          "web": 14957,
+          "web": 14883,
           "event": 0
         },
         "by_basis": {
-          "published": 16062,
-          "discovered": 733
+          "published": 15983,
+          "discovered": 742
         },
-        "published_only": 16062
+        "published_only": 15983
       },
       "365": {
-        "total": 18066,
+        "total": 18071,
         "sentiment": {
-          "positive": 248,
-          "negative": 159,
+          "positive": 247,
+          "negative": 161,
           "neutral": 848,
-          "unclassified": 16811
+          "unclassified": 16815
         },
         "by_channel": {
-          "linkedin": 1139,
+          "linkedin": 1136,
           "x": 446,
-          "youtube": 717,
+          "youtube": 726,
           "instagram": 60,
           "facebook": 39,
-          "blog": 262,
-          "web": 15310,
+          "blog": 263,
+          "web": 15308,
           "event": 93
         },
         "by_basis": {
-          "published": 17147,
-          "discovered": 919
+          "published": 17143,
+          "discovered": 928
         },
-        "published_only": 17147
+        "published_only": 17143
       }
     },
     "growth": {
       "7": {
-        "current": 127,
-        "previous": 523,
-        "change_pct": -76,
-        "absolute": -396
+        "current": 121,
+        "previous": 351,
+        "change_pct": -66,
+        "absolute": -230
       },
       "30": {
-        "current": 3859,
-        "previous": 6670,
-        "change_pct": -42,
-        "absolute": -2811
+        "current": 3668,
+        "previous": 6541,
+        "change_pct": -44,
+        "absolute": -2873
       },
       "90": {
-        "current": 16795,
-        "previous": 785,
-        "change_pct": 2039,
-        "absolute": 16010
+        "current": 16725,
+        "previous": 862,
+        "change_pct": 1840,
+        "absolute": 15863
       },
       "365": {
-        "current": 18066,
-        "previous": 196,
-        "change_pct": 9117,
+        "current": 18071,
+        "previous": 201,
+        "change_pct": 8891,
         "absolute": 17870
       }
     },
@@ -409,7 +409,7 @@
       "recommendation": 2
     },
     "by_api_source": {
-      "blogfeed": 220,
+      "blogfeed": 221,
       "hackernews": 168,
       "youtube": 84,
       "legacy-reverified": 43,
@@ -419,7 +419,7 @@
       "newsapi": 23,
       "brightdata": 311,
       "twitterapi.io": 60,
-      "youtube_week": 613,
+      "youtube_week": 622,
       "github_recent": 14491,
       "reddit_rss": 37,
       "duckduckgo_week": 4,
@@ -434,7 +434,7 @@
       "browser_session": 1126
     },
     "by_verification": {
-      "verified": 18106,
+      "verified": 18116,
       "provider": 336,
       "unverified": 0
     },
@@ -454,23 +454,23 @@
   },
   "share_of_voice": {
     "7": {
-      "total": 127,
+      "total": 121,
       "by_brand": {
         "document360": {
-          "mentions": 17,
-          "share_pct": 13.4
+          "mentions": 16,
+          "share_pct": 13.2
         },
         "mintlify": {
-          "mentions": 44,
-          "share_pct": 34.6
+          "mentions": 40,
+          "share_pct": 33.1
         },
         "gitbook": {
-          "mentions": 14,
-          "share_pct": 11
+          "mentions": 13,
+          "share_pct": 10.7
         },
         "confluence": {
           "mentions": 50,
-          "share_pct": 39.4
+          "share_pct": 41.3
         },
         "guru": {
           "mentions": 1,
@@ -515,31 +515,31 @@
       }
     },
     "30": {
-      "total": 3859,
+      "total": 3668,
       "by_brand": {
         "document360": {
-          "mentions": 134,
+          "mentions": 130,
           "share_pct": 3.5
         },
         "mintlify": {
-          "mentions": 792,
-          "share_pct": 20.5
+          "mentions": 757,
+          "share_pct": 20.6
         },
         "gitbook": {
-          "mentions": 1209,
-          "share_pct": 31.3
+          "mentions": 1126,
+          "share_pct": 30.7
         },
         "confluence": {
-          "mentions": 1259,
-          "share_pct": 32.6
+          "mentions": 1209,
+          "share_pct": 33
         },
         "guru": {
-          "mentions": 119,
+          "mentions": 112,
           "share_pct": 3.1
         },
         "bloomfire": {
           "mentions": 32,
-          "share_pct": 0.8
+          "share_pct": 0.9
         },
         "knowledgeowl": {
           "mentions": 22,
@@ -550,52 +550,52 @@
           "share_pct": 0.5
         },
         "helpscout": {
-          "mentions": 29,
+          "mentions": 28,
           "share_pct": 0.8
         },
         "zendesk": {
-          "mentions": 110,
+          "mentions": 105,
           "share_pct": 2.9
         },
         "paligo": {
-          "mentions": 23,
+          "mentions": 21,
           "share_pct": 0.6
         },
         "freshdesk": {
-          "mentions": 56,
-          "share_pct": 1.5
+          "mentions": 53,
+          "share_pct": 1.4
         },
         "proprofs": {
           "mentions": 12,
           "share_pct": 0.3
         },
         "madcapflare": {
-          "mentions": 43,
+          "mentions": 42,
           "share_pct": 1.1
         }
       }
     },
     "90": {
-      "total": 16795,
+      "total": 16725,
       "by_brand": {
         "document360": {
-          "mentions": 264,
+          "mentions": 263,
           "share_pct": 1.6
         },
         "mintlify": {
-          "mentions": 3874,
+          "mentions": 3856,
           "share_pct": 23.1
         },
         "gitbook": {
-          "mentions": 5959,
-          "share_pct": 35.5
+          "mentions": 5929,
+          "share_pct": 35.4
         },
         "confluence": {
-          "mentions": 5604,
+          "mentions": 5587,
           "share_pct": 33.4
         },
         "guru": {
-          "mentions": 604,
+          "mentions": 602,
           "share_pct": 3.6
         },
         "bloomfire": {
@@ -603,7 +603,7 @@
           "share_pct": 0.4
         },
         "knowledgeowl": {
-          "mentions": 37,
+          "mentions": 35,
           "share_pct": 0.2
         },
         "helpjuice": {
@@ -637,22 +637,22 @@
       }
     },
     "365": {
-      "total": 18066,
+      "total": 18071,
       "by_brand": {
         "document360": {
-          "mentions": 663,
+          "mentions": 660,
           "share_pct": 3.7
         },
         "mintlify": {
-          "mentions": 4272,
-          "share_pct": 23.6
+          "mentions": 4277,
+          "share_pct": 23.7
         },
         "gitbook": {
           "mentions": 6142,
           "share_pct": 34
         },
         "confluence": {
-          "mentions": 5723,
+          "mentions": 5726,
           "share_pct": 31.7
         },
         "guru": {
@@ -699,11 +699,11 @@
     }
   },
   "data_quality": {
-    "records_retrieved": 18442,
-    "records_verified": 18106,
+    "records_retrieved": 18452,
+    "records_verified": 18116,
     "records_provider_only": 336,
-    "records_ai_classified": 1290,
-    "records_unclassified": 17152,
+    "records_ai_classified": 1292,
+    "records_unclassified": 17160,
     "duplicates_removed": 109,
     "duplicates_by_reason": {
       "same normalised title (syndicated copy)": 76,
@@ -713,7 +713,7 @@
     "low_relevance_records": 0,
     "missing_urls": 0,
     "uncertain_classifications": 13,
-    "links_verified_working": 18106,
+    "links_verified_working": 18116,
     "links_broken": 336,
     "rejected_this_run": 133,
     "rejected_by_reason": {
@@ -724,7 +724,7 @@
     },
     "api_errors": [],
     "by_api_source": {
-      "blogfeed": 220,
+      "blogfeed": 221,
       "hackernews": 168,
       "youtube": 84,
       "legacy-reverified": 43,
@@ -734,7 +734,7 @@
       "newsapi": 23,
       "brightdata": 311,
       "twitterapi.io": 60,
-      "youtube_week": 613,
+      "youtube_week": 622,
       "github_recent": 14491,
       "reddit_rss": 37,
       "duckduckgo_week": 4,
@@ -749,13 +749,13 @@
       "browser_session": 1126
     },
     "by_verification": {
-      "verified": 18106,
+      "verified": 18116,
       "provider": 336,
       "unverified": 0
     },
     "last_successful_sync": "2026-09-18T03:09:35.218Z",
     "last_sync_window_days": 7,
-    "total_runs_logged": 338,
+    "total_runs_logged": 339,
     "provider_stats": {},
     "credentials": [
       {
@@ -770,28 +770,28 @@
       }
     ]
   },
-  "last_updated": "2026-12-16T22:03:23.354Z",
+  "last_updated": "2026-12-17T04:39:07.873Z",
   "data_freshness": {
     "newest_published": "2026-12-16",
-    "newest_published_age_days": 0,
-    "store_updated_at": "2026-12-16T22:03:20.577Z",
+    "newest_published_age_days": 1,
+    "store_updated_at": "2026-12-17T04:39:05.927Z",
     "last_collector_run": "2026-09-18T03:09:35.218Z",
-    "last_live_sweep": "2026-12-16T22:03:21.155Z",
+    "last_live_sweep": "2026-12-17T04:39:06.364Z",
     "panels": {
       "ai_visibility": {
         "file": "ai.json",
         "as_of": "2026-08-10T13:04:59.763Z",
-        "age_days": 128
+        "age_days": 129
       },
       "recommendations": {
         "file": "recommendations.json",
         "as_of": "2026-08-10T13:09:22.114Z",
-        "age_days": 128
+        "age_days": 129
       },
       "competitors": {
         "file": "competitors.json",
         "as_of": "2026-09-01T11:02:48.245Z",
-        "age_days": 106
+        "age_days": 107
       },
       "directories": {
         "file": "directory-listings.json",
@@ -801,7 +801,7 @@
       "ai_history": {
         "file": "ai-history.json",
         "as_of": "2026-09-01T12:41:42.800Z",
-        "age_days": 106
+        "age_days": 107
       },
       "rank_assets": {
         "file": "rank-assets.json",
