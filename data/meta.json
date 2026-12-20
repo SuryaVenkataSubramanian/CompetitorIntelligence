@@ -1,6 +1,6 @@
 {
-  "built_at": "2026-12-20T09:56:08.252Z",
-  "store_updated_at": "2026-12-20T09:56:07.585Z",
+  "built_at": "2026-12-20T12:12:26.586Z",
+  "store_updated_at": "2026-12-20T11:25:30.197Z",
   "brand_order": [
     "document360",
     "mintlify",
@@ -161,26 +161,26 @@
   "data_window": {
     "earliest_dated_mention": "2004-01-01",
     "latest_dated_mention": "2026-12-20",
-    "note": "Range filters operate only on records with a verified publication date. 974 of 18543 verified records have no provable date and are excluded from every range bucket (shown separately as \"undated\")."
+    "note": "Range filters operate only on records with a verified publication date. 973 of 18562 verified records have no provable date and are excluded from every range bucket (shown separately as \"undated\")."
   },
   "integrity": {
-    "verified_records": 18543,
+    "verified_records": 18562,
     "unverified_excluded": 0,
-    "with_exact_date": 17569,
-    "without_date": 974,
-    "links_verified_working": 18206,
-    "links_broken": 337,
-    "sentiment_classified": 1294,
+    "with_exact_date": 17589,
+    "without_date": 973,
+    "links_verified_working": 18211,
+    "links_broken": 351,
+    "sentiment_classified": 1296,
     "sentiment_classified_by_claude": 1209,
-    "sentiment_classified_by_lexicon": 85,
-    "sentiment_unclassified": 17249,
+    "sentiment_classified_by_lexicon": 87,
+    "sentiment_unclassified": 17266,
     "classification_engine": "Two grades, counted separately: claude-code with a grounded quote verified against the evidence excerpt, and a phrase lexicon anchored to a sentence that names the brand. Records neither can reach stay unclassified and are shown under the Unclassified filter — never folded into neutral.",
     "rule": "No field in this dataset was produced without either fetched bytes or a mechanically verified Claude judgement."
   },
   "caveats": {
     "global": [
-      "Web search for this build was served by the built-in Node metasearch, not SearXNG. built-in metasearch: duckduckgo(10), bing(10). No Docker or Python required, but materially weaker than SearXNG: Intermittent. DuckDuckGo serves a CAPTCHA after roughly 10-15 queries; Bing degrades to unrelated results once it flags the host. Both are detected and discarded rather than stored, so counts are a floor and a thin result set may mean throttling rather than competitor silence. It cannot serve the linkedin, x, event channels at all, because neither engine honours the site: operator or qualifier terms.",
-      "SearXNG is not running, so SERP-based discovery, Google News link resolution, the Events channel and the Web/AI-Overview column are all unavailable. Start it: docker compose -f collectors/searxng/docker-compose.yml up -d"
+      "Web search for this build was served by the built-in Node metasearch, not SearXNG. built-in metasearch: bing(10) — unavailable: duckduckgo (bot challenge served (HTTP 202) and the proxy route could not get past it either (All 3 scraping routes failed for html.duckduckgo.com. direct: html.duckduckgo.co) — this engine has blocked us). No Docker or Python required, but materially weaker than SearXNG: Intermittent. DuckDuckGo serves a CAPTCHA after roughly 10-15 queries; Bing degrades to unrelated results once it flags the host. Both are detected and discarded rather than stored, so counts are a floor and a thin result set may mean throttling rather than competitor silence. It cannot serve the linkedin, x, event channels at all, because neither engine honours the site: operator or qualifier terms.",
+      "GDELT rate-limited 10 request(s) on the last run (it allows 1 req/5s). News coverage from that source is incomplete for this build."
     ],
     "by_range": {
       "7": [],
@@ -193,6 +193,9 @@
       ]
     },
     "by_channel": {
+      "video": [
+        "YouTube's RSS feed returns only the 15 most recent uploads. For 1 brand(s) the whole feed fell inside the window, so video counts are a floor, not a total."
+      ],
       "linkedin": [
         "Not measurable with the current SERP provider (the built-in metasearch does not honour site: or qualifier terms). Run SearXNG — npm run searxng:local — to populate this channel."
       ],
@@ -206,21 +209,11 @@
         "GitBook, Guru, KnowledgeOwl, Helpjuice, Help Scout, Zendesk, Paligo, Freshdesk, ProProfs Knowledge Base, MadCap Flare publish no discoverable RSS feed, so their blog coverage depends on SearXNG/GDELT discovery and is less complete than brands with a feed."
       ]
     },
-    "dormant": [
-      {
-        "adapter": "searxng",
-        "label": "SearXNG metasearch (self-hosted)",
-        "blockers": [
-          "Not probed in the last collector run (2026-09-18T03:09:35.218Z), so its status is unknown. Channels that depend on it — Events, SERP/Web-AI-Overview, Google News resolution — may be stale or empty."
-        ],
-        "how_to_enable": "npm run searxng:up  then  npm run collect",
-        "fallback_in_use": null
-      }
-    ],
+    "dormant": [],
     "serp_provider": {
       "id": "builtin",
       "label": "Built-in Node metasearch (DuckDuckGo + Bing)",
-      "note": "built-in metasearch: duckduckgo(10), bing(10). No Docker or Python required, but materially weaker than SearXNG: Intermittent. DuckDuckGo serves a CAPTCHA after roughly 10-15 queries; Bing degrades to unrelated results once it flags the host. Both are detected and discarded rather than stored, so counts are a floor and a thin result set may mean throttling rather than competitor silence. It cannot serve the linkedin, x, event channels at all, because neither engine honours the site: operator or qualifier terms.",
+      "note": "built-in metasearch: bing(10) — unavailable: duckduckgo (bot challenge served (HTTP 202) and the proxy route could not get past it either (All 3 scraping routes failed for html.duckduckgo.com. direct: html.duckduckgo.co) — this engine has blocked us). No Docker or Python required, but materially weaker than SearXNG: Intermittent. DuckDuckGo serves a CAPTCHA after roughly 10-15 queries; Bing degrades to unrelated results once it flags the host. Both are detected and discarded rather than stored, so counts are a floor and a thin result set may mean throttling rather than competitor silence. It cannot serve the linkedin, x, event channels at all, because neither engine honours the site: operator or qualifier terms.",
       "degraded": true,
       "capabilities": {
         "provider": "builtin",
@@ -243,35 +236,35 @@
     }
   },
   "totals": {
-    "total": 18543,
-    "dated": 17569,
-    "undated": 974,
-    "link_ok": 18206,
-    "link_broken": 337,
+    "total": 18562,
+    "dated": 17589,
+    "undated": 973,
+    "link_ok": 18211,
+    "link_broken": 351,
     "by_channel": {
       "linkedin": 1278,
       "x": 462,
       "youtube": 847,
       "instagram": 60,
       "facebook": 39,
-      "blog": 300,
-      "web": 15450,
+      "blog": 296,
+      "web": 15473,
       "event": 107
     },
     "sentiment": {
       "positive": 278,
-      "negative": 164,
+      "negative": 166,
       "neutral": 852,
-      "unclassified": 17249
+      "unclassified": 17266
     },
     "ranges": {
       "7": {
-        "total": 158,
+        "total": 154,
         "sentiment": {
           "positive": 2,
           "negative": 2,
           "neutral": 0,
-          "unclassified": 154
+          "unclassified": 150
         },
         "by_channel": {
           "linkedin": 0,
@@ -279,23 +272,23 @@
           "youtube": 125,
           "instagram": 0,
           "facebook": 0,
-          "blog": 18,
-          "web": 14,
+          "blog": 15,
+          "web": 13,
           "event": 0
         },
         "by_basis": {
-          "published": 46,
-          "discovered": 112
+          "published": 43,
+          "discovered": 111
         },
-        "published_only": 46
+        "published_only": 43
       },
       "30": {
-        "total": 3041,
+        "total": 3042,
         "sentiment": {
           "positive": 127,
           "negative": 83,
           "neutral": 600,
-          "unclassified": 2231
+          "unclassified": 2232
         },
         "by_channel": {
           "linkedin": 395,
@@ -303,23 +296,23 @@
           "youtube": 407,
           "instagram": 48,
           "facebook": 35,
-          "blog": 50,
-          "web": 1901,
+          "blog": 47,
+          "web": 1905,
           "event": 0
         },
         "by_basis": {
-          "published": 2543,
-          "discovered": 498
+          "published": 2545,
+          "discovered": 497
         },
-        "published_only": 2543
+        "published_only": 2545
       },
       "90": {
-        "total": 16704,
+        "total": 16723,
         "sentiment": {
           "positive": 183,
-          "negative": 136,
+          "negative": 138,
           "neutral": 815,
-          "unclassified": 15570
+          "unclassified": 15587
         },
         "by_channel": {
           "linkedin": 686,
@@ -327,23 +320,23 @@
           "youtube": 726,
           "instagram": 48,
           "facebook": 35,
-          "blog": 116,
-          "web": 14778,
+          "blog": 112,
+          "web": 14801,
           "event": 0
         },
         "by_basis": {
-          "published": 15916,
-          "discovered": 788
+          "published": 15936,
+          "discovered": 787
         },
-        "published_only": 15916
+        "published_only": 15936
       },
       "365": {
-        "total": 18159,
+        "total": 18178,
         "sentiment": {
           "positive": 249,
-          "negative": 161,
+          "negative": 163,
           "neutral": 848,
-          "unclassified": 16901
+          "unclassified": 16918
         },
         "by_channel": {
           "linkedin": 1135,
@@ -351,41 +344,41 @@
           "youtube": 806,
           "instagram": 60,
           "facebook": 39,
-          "blog": 268,
-          "web": 15312,
+          "blog": 264,
+          "web": 15335,
           "event": 93
         },
         "by_basis": {
-          "published": 17185,
-          "discovered": 974
+          "published": 17205,
+          "discovered": 973
         },
-        "published_only": 17185
+        "published_only": 17205
       }
     },
     "growth": {
       "7": {
-        "current": 158,
-        "previous": 264,
-        "change_pct": -40,
-        "absolute": -106
+        "current": 154,
+        "previous": 265,
+        "change_pct": -42,
+        "absolute": -111
       },
       "30": {
-        "current": 3041,
-        "previous": 6417,
+        "current": 3042,
+        "previous": 6435,
         "change_pct": -53,
-        "absolute": -3376
+        "absolute": -3393
       },
       "90": {
-        "current": 16704,
+        "current": 16723,
         "previous": 971,
-        "change_pct": 1620,
-        "absolute": 15733
+        "change_pct": 1622,
+        "absolute": 15752
       },
       "365": {
-        "current": 18159,
+        "current": 18178,
         "previous": 203,
-        "change_pct": 8845,
-        "absolute": 17956
+        "change_pct": 8855,
+        "absolute": 17975
       }
     },
     "by_mention_type": {
@@ -409,9 +402,9 @@
       "recommendation": 2
     },
     "by_api_source": {
-      "blogfeed": 227,
-      "hackernews": 168,
-      "youtube": 84,
+      "blogfeed": 223,
+      "hackernews": 209,
+      "youtube": 85,
       "legacy-reverified": 43,
       "searxng": 723,
       "linkedin_serpapi": 130,
@@ -419,23 +412,23 @@
       "newsapi": 23,
       "brightdata": 311,
       "twitterapi.io": 60,
-      "youtube_week": 702,
+      "youtube_week": 701,
       "github_recent": 14491,
       "reddit_rss": 37,
       "duckduckgo_week": 4,
-      "mastodon": 110,
+      "mastodon": 109,
       "reddit_replica": 141,
       "googlenews": 6,
       "status_page": 12,
       "x_apify": 47,
       "linkedin_apify": 22,
-      "hn_recent": 20,
       "browser_session": 1126,
+      "hn_recent": 3,
       "x_syndication": 1
     },
     "by_verification": {
-      "verified": 18206,
-      "provider": 337,
+      "verified": 18211,
+      "provider": 351,
       "unverified": 0
     },
     "buying_intent": 18,
@@ -454,31 +447,31 @@
   },
   "share_of_voice": {
     "7": {
-      "total": 158,
+      "total": 154,
       "by_brand": {
         "document360": {
-          "mentions": 8,
-          "share_pct": 5.1
+          "mentions": 5,
+          "share_pct": 3.2
         },
         "mintlify": {
-          "mentions": 54,
-          "share_pct": 34.2
+          "mentions": 53,
+          "share_pct": 34.4
         },
         "gitbook": {
           "mentions": 9,
-          "share_pct": 5.7
+          "share_pct": 5.8
         },
         "confluence": {
-          "mentions": 82,
-          "share_pct": 51.9
+          "mentions": 81,
+          "share_pct": 52.6
         },
         "guru": {
           "mentions": 1,
           "share_pct": 0.6
         },
         "bloomfire": {
-          "mentions": 1,
-          "share_pct": 0.6
+          "mentions": 2,
+          "share_pct": 1.3
         },
         "knowledgeowl": {
           "mentions": 0,
@@ -515,14 +508,14 @@
       }
     },
     "30": {
-      "total": 3041,
+      "total": 3042,
       "by_brand": {
         "document360": {
-          "mentions": 115,
-          "share_pct": 3.8
+          "mentions": 112,
+          "share_pct": 3.7
         },
         "mintlify": {
-          "mentions": 645,
+          "mentions": 644,
           "share_pct": 21.2
         },
         "gitbook": {
@@ -530,16 +523,16 @@
           "share_pct": 28.2
         },
         "confluence": {
-          "mentions": 1039,
-          "share_pct": 34.2
+          "mentions": 1043,
+          "share_pct": 34.3
         },
         "guru": {
           "mentions": 93,
           "share_pct": 3.1
         },
         "bloomfire": {
-          "mentions": 31,
-          "share_pct": 1
+          "mentions": 32,
+          "share_pct": 1.1
         },
         "knowledgeowl": {
           "mentions": 21,
@@ -576,10 +569,10 @@
       }
     },
     "90": {
-      "total": 16704,
+      "total": 16723,
       "by_brand": {
         "document360": {
-          "mentions": 265,
+          "mentions": 262,
           "share_pct": 1.6
         },
         "mintlify": {
@@ -587,11 +580,11 @@
           "share_pct": 23.1
         },
         "gitbook": {
-          "mentions": 5906,
+          "mentions": 5923,
           "share_pct": 35.4
         },
         "confluence": {
-          "mentions": 5582,
+          "mentions": 5586,
           "share_pct": 33.4
         },
         "guru": {
@@ -599,7 +592,7 @@
           "share_pct": 3.6
         },
         "bloomfire": {
-          "mentions": 60,
+          "mentions": 61,
           "share_pct": 0.4
         },
         "knowledgeowl": {
@@ -637,22 +630,22 @@
       }
     },
     "365": {
-      "total": 18159,
+      "total": 18178,
       "by_brand": {
         "document360": {
-          "mentions": 664,
-          "share_pct": 3.7
+          "mentions": 661,
+          "share_pct": 3.6
         },
         "mintlify": {
           "mentions": 4310,
           "share_pct": 23.7
         },
         "gitbook": {
-          "mentions": 6146,
-          "share_pct": 33.8
+          "mentions": 6163,
+          "share_pct": 33.9
         },
         "confluence": {
-          "mentions": 5771,
+          "mentions": 5775,
           "share_pct": 31.8
         },
         "guru": {
@@ -660,7 +653,7 @@
           "share_pct": 3.4
         },
         "bloomfire": {
-          "mentions": 160,
+          "mentions": 161,
           "share_pct": 0.9
         },
         "knowledgeowl": {
@@ -699,11 +692,11 @@
     }
   },
   "data_quality": {
-    "records_retrieved": 18543,
-    "records_verified": 18206,
-    "records_provider_only": 337,
-    "records_ai_classified": 1294,
-    "records_unclassified": 17249,
+    "records_retrieved": 18562,
+    "records_verified": 18211,
+    "records_provider_only": 351,
+    "records_ai_classified": 1296,
+    "records_unclassified": 17266,
     "duplicates_removed": 109,
     "duplicates_by_reason": {
       "same normalised title (syndicated copy)": 76,
@@ -713,20 +706,22 @@
     "low_relevance_records": 0,
     "missing_urls": 0,
     "uncertain_classifications": 13,
-    "links_verified_working": 18206,
-    "links_broken": 337,
-    "rejected_this_run": 133,
+    "links_verified_working": 18211,
+    "links_broken": 351,
+    "rejected_this_run": 326,
     "rejected_by_reason": {
-      "no alias in text": 124,
-      "site homepage, not a specific mention": 3,
-      "negative context matched: \"…\"": 1,
-      "ambiguous name \"…\" with no product context (needed one of: getguru, knowledge management, ": 5
+      "no alias in text": 252,
+      "ambiguous name \"…\" with no product context (needed one of: knowledge management, enterpris": 23,
+      "site homepage, not a specific mention": 11,
+      "negative context matched: \"…\"": 15,
+      "ambiguous name \"…\" with no product context (needed one of: atlassian, wiki, knowledge base": 12,
+      "ambiguous name \"…\" with no product context (needed one of: knowledge base, help center, he": 13
     },
     "api_errors": [],
     "by_api_source": {
-      "blogfeed": 227,
-      "hackernews": 168,
-      "youtube": 84,
+      "blogfeed": 223,
+      "hackernews": 209,
+      "youtube": 85,
       "legacy-reverified": 43,
       "searxng": 723,
       "linkedin_serpapi": 130,
@@ -734,28 +729,28 @@
       "newsapi": 23,
       "brightdata": 311,
       "twitterapi.io": 60,
-      "youtube_week": 702,
+      "youtube_week": 701,
       "github_recent": 14491,
       "reddit_rss": 37,
       "duckduckgo_week": 4,
-      "mastodon": 110,
+      "mastodon": 109,
       "reddit_replica": 141,
       "googlenews": 6,
       "status_page": 12,
       "x_apify": 47,
       "linkedin_apify": 22,
-      "hn_recent": 20,
       "browser_session": 1126,
+      "hn_recent": 3,
       "x_syndication": 1
     },
     "by_verification": {
-      "verified": 18206,
-      "provider": 337,
+      "verified": 18211,
+      "provider": 351,
       "unverified": 0
     },
-    "last_successful_sync": "2026-09-18T03:09:35.218Z",
-    "last_sync_window_days": 7,
-    "total_runs_logged": 353,
+    "last_successful_sync": "2026-12-20T11:54:37.209Z",
+    "last_sync_window_days": 90,
+    "total_runs_logged": 354,
     "provider_stats": {},
     "credentials": [
       {
@@ -770,13 +765,13 @@
       }
     ]
   },
-  "last_updated": "2026-12-20T09:56:09.915Z",
+  "last_updated": "2026-12-20T12:12:27.919Z",
   "data_freshness": {
     "newest_published": "2026-12-20",
     "newest_published_age_days": 0,
-    "store_updated_at": "2026-12-20T09:56:07.585Z",
-    "last_collector_run": "2026-09-18T03:09:35.218Z",
-    "last_live_sweep": "2026-12-20T09:56:07.931Z",
+    "store_updated_at": "2026-12-20T11:25:30.197Z",
+    "last_collector_run": "2026-12-20T11:54:37.209Z",
+    "last_live_sweep": "2026-10-22T12:53:24.209Z",
     "panels": {
       "ai_visibility": {
         "file": "ai.json",
