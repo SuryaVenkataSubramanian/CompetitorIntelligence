@@ -1,6 +1,6 @@
 {
-  "built_at": "2026-12-20T23:06:53.518Z",
-  "store_updated_at": "2026-12-20T23:06:53.005Z",
+  "built_at": "2026-12-21T03:56:35.344Z",
+  "store_updated_at": "2026-12-21T03:56:34.532Z",
   "brand_order": [
     "document360",
     "mintlify",
@@ -161,19 +161,19 @@
   "data_window": {
     "earliest_dated_mention": "2004-01-01",
     "latest_dated_mention": "2026-12-20",
-    "note": "Range filters operate only on records with a verified publication date. 987 of 18558 verified records have no provable date and are excluded from every range bucket (shown separately as \"undated\")."
+    "note": "Range filters operate only on records with a verified publication date. 991 of 18562 verified records have no provable date and are excluded from every range bucket (shown separately as \"undated\")."
   },
   "integrity": {
-    "verified_records": 18558,
+    "verified_records": 18562,
     "unverified_excluded": 0,
     "with_exact_date": 17571,
-    "without_date": 987,
-    "links_verified_working": 18181,
-    "links_broken": 377,
+    "without_date": 991,
+    "links_verified_working": 18216,
+    "links_broken": 346,
     "sentiment_classified": 1294,
     "sentiment_classified_by_claude": 1209,
     "sentiment_classified_by_lexicon": 85,
-    "sentiment_unclassified": 17264,
+    "sentiment_unclassified": 17268,
     "classification_engine": "Two grades, counted separately: claude-code with a grounded quote verified against the evidence excerpt, and a phrase lexicon anchored to a sentence that names the brand. Records neither can reach stay unclassified and are shown under the Unclassified filter — never folded into neutral.",
     "rule": "No field in this dataset was produced without either fetched bytes or a mechanically verified Claude judgement."
   },
@@ -243,15 +243,15 @@
     }
   },
   "totals": {
-    "total": 18558,
+    "total": 18562,
     "dated": 17571,
-    "undated": 987,
-    "link_ok": 18181,
-    "link_broken": 377,
+    "undated": 991,
+    "link_ok": 18216,
+    "link_broken": 346,
     "by_channel": {
       "linkedin": 1278,
       "x": 463,
-      "youtube": 861,
+      "youtube": 865,
       "instagram": 60,
       "facebook": 39,
       "blog": 299,
@@ -262,21 +262,21 @@
       "positive": 278,
       "negative": 164,
       "neutral": 852,
-      "unclassified": 17264
+      "unclassified": 17268
     },
     "ranges": {
       "7": {
-        "total": 172,
+        "total": 170,
         "sentiment": {
           "positive": 2,
           "negative": 1,
           "neutral": 0,
-          "unclassified": 169
+          "unclassified": 167
         },
         "by_channel": {
           "linkedin": 0,
           "x": 2,
-          "youtube": 139,
+          "youtube": 137,
           "instagram": 0,
           "facebook": 0,
           "blog": 18,
@@ -284,71 +284,71 @@
           "event": 0
         },
         "by_basis": {
-          "published": 47,
-          "discovered": 125
+          "published": 46,
+          "discovered": 124
         },
-        "published_only": 47
+        "published_only": 46
       },
       "30": {
-        "total": 3055,
+        "total": 2817,
         "sentiment": {
-          "positive": 127,
-          "negative": 82,
-          "neutral": 600,
-          "unclassified": 2246
+          "positive": 121,
+          "negative": 79,
+          "neutral": 580,
+          "unclassified": 2037
         },
         "by_channel": {
-          "linkedin": 395,
-          "x": 206,
-          "youtube": 421,
+          "linkedin": 373,
+          "x": 200,
+          "youtube": 406,
           "instagram": 48,
           "facebook": 35,
           "blog": 50,
-          "web": 1900,
+          "web": 1705,
           "event": 0
         },
         "by_basis": {
-          "published": 2544,
-          "discovered": 511
+          "published": 2321,
+          "discovered": 496
         },
-        "published_only": 2544
+        "published_only": 2321
       },
       "90": {
-        "total": 16719,
+        "total": 16573,
         "sentiment": {
           "positive": 183,
           "negative": 136,
           "neutral": 815,
-          "unclassified": 15585
+          "unclassified": 15439
         },
         "by_channel": {
           "linkedin": 686,
           "x": 316,
-          "youtube": 740,
+          "youtube": 741,
           "instagram": 48,
           "facebook": 35,
-          "blog": 115,
-          "web": 14779,
+          "blog": 113,
+          "web": 14634,
           "event": 0
         },
         "by_basis": {
-          "published": 15918,
-          "discovered": 801
+          "published": 15771,
+          "discovered": 802
         },
-        "published_only": 15918
+        "published_only": 15771
       },
       "365": {
-        "total": 18174,
+        "total": 18178,
         "sentiment": {
           "positive": 249,
           "negative": 161,
           "neutral": 848,
-          "unclassified": 16916
+          "unclassified": 16920
         },
         "by_channel": {
           "linkedin": 1135,
           "x": 447,
-          "youtube": 820,
+          "youtube": 824,
           "instagram": 60,
           "facebook": 39,
           "blog": 267,
@@ -357,35 +357,35 @@
         },
         "by_basis": {
           "published": 17187,
-          "discovered": 987
+          "discovered": 991
         },
         "published_only": 17187
       }
     },
     "growth": {
       "7": {
-        "current": 172,
-        "previous": 264,
-        "change_pct": -35,
-        "absolute": -92
+        "current": 170,
+        "previous": 105,
+        "change_pct": 62,
+        "absolute": 65
       },
       "30": {
-        "current": 3055,
-        "previous": 6418,
-        "change_pct": -52,
-        "absolute": -3363
+        "current": 2817,
+        "previous": 6386,
+        "change_pct": -56,
+        "absolute": -3569
       },
       "90": {
-        "current": 16719,
-        "previous": 971,
-        "change_pct": 1622,
-        "absolute": 15748
+        "current": 16573,
+        "previous": 1115,
+        "change_pct": 1386,
+        "absolute": 15458
       },
       "365": {
-        "current": 18174,
+        "current": 18178,
         "previous": 203,
-        "change_pct": 8853,
-        "absolute": 17971
+        "change_pct": 8855,
+        "absolute": 17975
       }
     },
     "by_mention_type": {
@@ -415,7 +415,7 @@
       "legacy-reverified": 43,
       "searxng": 721,
       "linkedin_serpapi": 130,
-      "youtube_week": 717,
+      "youtube_week": 721,
       "octolens": 55,
       "newsapi": 23,
       "brightdata": 311,
@@ -434,8 +434,8 @@
       "x_syndication": 2
     },
     "by_verification": {
-      "verified": 18181,
-      "provider": 377,
+      "verified": 18216,
+      "provider": 346,
       "unverified": 0
     },
     "buying_intent": 18,
@@ -454,23 +454,23 @@
   },
   "share_of_voice": {
     "7": {
-      "total": 172,
+      "total": 170,
       "by_brand": {
         "document360": {
           "mentions": 8,
           "share_pct": 4.7
         },
         "mintlify": {
-          "mentions": 59,
-          "share_pct": 34.3
+          "mentions": 57,
+          "share_pct": 33.5
         },
         "gitbook": {
           "mentions": 11,
-          "share_pct": 6.4
+          "share_pct": 6.5
         },
         "confluence": {
           "mentions": 88,
-          "share_pct": 51.2
+          "share_pct": 51.8
         },
         "guru": {
           "mentions": 1,
@@ -494,7 +494,7 @@
         },
         "zendesk": {
           "mentions": 3,
-          "share_pct": 1.7
+          "share_pct": 1.8
         },
         "paligo": {
           "mentions": 0,
@@ -515,31 +515,31 @@
       }
     },
     "30": {
-      "total": 3055,
+      "total": 2817,
       "by_brand": {
         "document360": {
-          "mentions": 115,
-          "share_pct": 3.8
+          "mentions": 112,
+          "share_pct": 4
         },
         "mintlify": {
-          "mentions": 650,
-          "share_pct": 21.3
+          "mentions": 589,
+          "share_pct": 20.9
         },
         "gitbook": {
-          "mentions": 859,
-          "share_pct": 28.1
+          "mentions": 768,
+          "share_pct": 27.3
         },
         "confluence": {
-          "mentions": 1045,
-          "share_pct": 34.2
+          "mentions": 981,
+          "share_pct": 34.8
         },
         "guru": {
-          "mentions": 93,
-          "share_pct": 3
+          "mentions": 87,
+          "share_pct": 3.1
         },
         "bloomfire": {
           "mentions": 32,
-          "share_pct": 1
+          "share_pct": 1.1
         },
         "knowledgeowl": {
           "mentions": 21,
@@ -547,55 +547,55 @@
         },
         "helpjuice": {
           "mentions": 19,
-          "share_pct": 0.6
+          "share_pct": 0.7
         },
         "helpscout": {
-          "mentions": 28,
-          "share_pct": 0.9
+          "mentions": 27,
+          "share_pct": 1
         },
         "zendesk": {
-          "mentions": 82,
-          "share_pct": 2.7
+          "mentions": 79,
+          "share_pct": 2.8
         },
         "paligo": {
-          "mentions": 19,
+          "mentions": 18,
           "share_pct": 0.6
         },
         "freshdesk": {
-          "mentions": 43,
+          "mentions": 40,
           "share_pct": 1.4
         },
         "proprofs": {
-          "mentions": 12,
+          "mentions": 11,
           "share_pct": 0.4
         },
         "madcapflare": {
-          "mentions": 37,
+          "mentions": 33,
           "share_pct": 1.2
         }
       }
     },
     "90": {
-      "total": 16719,
+      "total": 16573,
       "by_brand": {
         "document360": {
-          "mentions": 265,
+          "mentions": 264,
           "share_pct": 1.6
         },
         "mintlify": {
-          "mentions": 3869,
+          "mentions": 3835,
           "share_pct": 23.1
         },
         "gitbook": {
-          "mentions": 5908,
+          "mentions": 5855,
           "share_pct": 35.3
         },
         "confluence": {
-          "mentions": 5588,
+          "mentions": 5535,
           "share_pct": 33.4
         },
         "guru": {
-          "mentions": 598,
+          "mentions": 593,
           "share_pct": 3.6
         },
         "bloomfire": {
@@ -637,14 +637,14 @@
       }
     },
     "365": {
-      "total": 18174,
+      "total": 18178,
       "by_brand": {
         "document360": {
           "mentions": 664,
           "share_pct": 3.7
         },
         "mintlify": {
-          "mentions": 4316,
+          "mentions": 4317,
           "share_pct": 23.7
         },
         "gitbook": {
@@ -652,7 +652,7 @@
           "share_pct": 33.8
         },
         "confluence": {
-          "mentions": 5777,
+          "mentions": 5780,
           "share_pct": 31.8
         },
         "guru": {
@@ -699,11 +699,11 @@
     }
   },
   "data_quality": {
-    "records_retrieved": 18558,
-    "records_verified": 18181,
-    "records_provider_only": 377,
+    "records_retrieved": 18562,
+    "records_verified": 18216,
+    "records_provider_only": 346,
     "records_ai_classified": 1294,
-    "records_unclassified": 17264,
+    "records_unclassified": 17268,
     "duplicates_removed": 109,
     "duplicates_by_reason": {
       "same normalised title (syndicated copy)": 76,
@@ -713,8 +713,8 @@
     "low_relevance_records": 0,
     "missing_urls": 0,
     "uncertain_classifications": 13,
-    "links_verified_working": 18181,
-    "links_broken": 377,
+    "links_verified_working": 18216,
+    "links_broken": 346,
     "rejected_this_run": 133,
     "rejected_by_reason": {
       "no alias in text": 124,
@@ -730,7 +730,7 @@
       "legacy-reverified": 43,
       "searxng": 721,
       "linkedin_serpapi": 130,
-      "youtube_week": 717,
+      "youtube_week": 721,
       "octolens": 55,
       "newsapi": 23,
       "brightdata": 311,
@@ -749,13 +749,13 @@
       "x_syndication": 2
     },
     "by_verification": {
-      "verified": 18181,
-      "provider": 377,
+      "verified": 18216,
+      "provider": 346,
       "unverified": 0
     },
     "last_successful_sync": "2026-09-18T03:09:35.218Z",
     "last_sync_window_days": 7,
-    "total_runs_logged": 356,
+    "total_runs_logged": 357,
     "provider_stats": {},
     "credentials": [
       {
@@ -770,23 +770,23 @@
       }
     ]
   },
-  "last_updated": "2026-12-20T23:06:54.886Z",
+  "last_updated": "2026-12-21T03:56:37.123Z",
   "data_freshness": {
     "newest_published": "2026-12-20",
-    "newest_published_age_days": 0,
-    "store_updated_at": "2026-12-20T23:06:53.005Z",
+    "newest_published_age_days": 1,
+    "store_updated_at": "2026-12-21T03:56:34.532Z",
     "last_collector_run": "2026-09-18T03:09:35.218Z",
-    "last_live_sweep": "2026-12-20T23:06:53.271Z",
+    "last_live_sweep": "2026-12-21T03:56:35.015Z",
     "panels": {
       "ai_visibility": {
         "file": "ai.json",
         "as_of": "2026-08-10T13:04:59.763Z",
-        "age_days": 132
+        "age_days": 133
       },
       "recommendations": {
         "file": "recommendations.json",
         "as_of": "2026-08-10T13:09:22.114Z",
-        "age_days": 132
+        "age_days": 133
       },
       "competitors": {
         "file": "competitors.json",
@@ -801,7 +801,7 @@
       "ai_history": {
         "file": "ai-history.json",
         "as_of": "2026-09-01T12:41:42.800Z",
-        "age_days": 110
+        "age_days": 111
       },
       "rank_assets": {
         "file": "rank-assets.json",
