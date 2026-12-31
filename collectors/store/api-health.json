@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-29T14:09:35.823Z",
+  "checked_at": "2026-12-31T13:38:27.553Z",
   "paid_calls": false,
   "summary": {
     "SKIPPED": 2,
@@ -19,7 +19,7 @@
     {
       "name": "Keyless sources",
       "state": "WORKING",
-      "detail": "14/14 source(s) answered in 37s; 2 returned data, 13 candidate(s) for Document360 over 7d; 5 gap(s) reported",
+      "detail": "14/14 source(s) answered in 31s; 2 returned data, 8 candidate(s) for Document360 over 7d; 6 gap(s) reported",
       "sources": [
         {
           "id": "googlenews_rss",
@@ -45,14 +45,14 @@
         {
           "id": "youtube_week",
           "tier": "primary",
-          "candidates": 5,
+          "candidates": 4,
           "ok": true,
           "error": null
         },
         {
           "id": "github_recent",
           "tier": "secondary",
-          "candidates": 8,
+          "candidates": 4,
           "ok": true,
           "error": null
         },
@@ -139,15 +139,20 @@
         {
           "source": "reddit_replica",
           "brand_id": "document360",
-          "reason": "arctic-shift: HTTP 301"
+          "reason": "arctic-shift: HTTP 500"
         },
         {
           "source": "x_syndication",
           "brand_id": "document360",
           "reason": "X syndication HTTP 429"
+        },
+        {
+          "source": "gdelt_recent",
+          "brand_id": "document360",
+          "reason": "GDELT HTTP 429"
         }
       ],
-      "total_candidates": 13,
+      "total_candidates": 8,
       "fix": null
     },
     {
@@ -201,9 +206,9 @@
     {
       "name": "Claude (local runtime)",
       "state": "DEGRADED",
-      "detail": "sentiment classified on 1294/18685 records (7%); queue files absent",
-      "classified": 1294,
-      "total": 18685,
+      "detail": "sentiment classified on 1293/18707 records (7%); queue files absent",
+      "classified": 1293,
+      "total": 18707,
       "pct": 7,
       "fix": "Run: npm run queue:sentiment, classify in Claude Code, then npm run apply:sentiment"
     },
